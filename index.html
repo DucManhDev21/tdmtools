@@ -131,6 +131,12 @@ p{margin:0 0 12px}
 .keypanel{margin-top:20px;display:grid;grid-template-columns:1fr 1.1fr;gap:18px;align-items:center}
 .keyform{display:flex;gap:10px}
 .keyform input{text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+.keybox{display:grid;gap:10px;padding:14px;border-radius:16px;background:rgba(5,8,14,.35);border:1px solid var(--line)}
+.keybox .keyform{flex-wrap:wrap}
+.keybox .keyform input{flex:1;min-width:180px}
+.pending{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 18px;margin-bottom:20px}
+.pending b{display:block;font-weight:600}
+.pending small{color:var(--muted);font-size:13px}
 @media (max-width:700px){.keypanel{grid-template-columns:1fr}}
 
 /* Lưới công cụ */
@@ -534,6 +540,48 @@ function toggleSave(id) {
   writeJSON(`kct_saved_${userKey()}`, [...s]);
 }
 
+const PENDING_TTL_MS = 30 * 60 * 1000; // key có hiệu lực 30 phút
+
+function getPending() {
+  const p = readJSON("kct_pending", null);
+  if (!p || Date.now() - p.ts > PENDING_TTL_MS) {
+    localStorage.removeItem("kct_pending");
+    return null;
+  }
+  return p;
+}
+
+function fmtCountdown(ms) {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
+}
+
+function pendingCountdownHTML(toolId) {
+  const p = getPending();
+  if (p && p.toolId === toolId) {
+    return `Bạn vừa vượt link. Key còn hiệu lực <span class="cd" data-until="${p.ts + PENDING_TTL_MS}">--:--</span>. Dán key vào đây.`;
+  }
+  return "Đã vượt link và có key? Dán key vào đây để mở link tải.";
+}
+
+function tickCountdowns() {
+  const now = Date.now();
+  const p = readJSON("kct_pending", null);
+  if (p && now - p.ts > PENDING_TTL_MS) {
+    localStorage.removeItem("kct_pending");
+    render();
+    return;
+  }
+  document.querySelectorAll(".cd[data-until]").forEach(el => {
+    el.textContent = fmtCountdown(Number(el.dataset.until) - now);
+  });
+}
+
+function clearPending(toolId) {
+  const p = readJSON("kct_pending", null);
+  if (!toolId || (p && p.toolId === toolId)) localStorage.removeItem("kct_pending");
+}
+
 function recordHistory(t) {
   const h = readJSON(histKey(), []);
   h.unshift({ id: t.id, name: t.name, ts: Date.now() });
@@ -575,7 +623,8 @@ function render() {
   const r = route();
   setNav(r.name);
   const app = $("#app");
-  app.innerHTML = bootError ? notice("Không khởi động được", `Không kết nối được Firebase: ${esc(bootError.message || "lỗi không xác định")}.`) : view(r);
+  const banner = pendingBannerHTML(r);
+  app.innerHTML = banner + (bootError ? notice("Không khởi động được", `Không kết nối được Firebase: ${esc(bootError.message || "lỗi không xác định")}.`) : view(r));
   if (location.hash !== lastHash) {
     lastHash = location.hash;
     window.scrollTo(0, 0);
@@ -584,6 +633,16 @@ function render() {
     app.classList.add("page");
   }
   if (!bootError) afterRender(r);
+}
+
+function pendingBannerHTML(r) {
+  const p = getPending();
+  if (!p || !user) return "";
+  if (r.name === "cong-cu" && r.id === p.toolId) return "";
+  return `<div class="pending glass">
+    <div><b>Đang chờ key cho ${esc(p.name)}</b><small>Key còn hiệu lực <span class="cd" data-until="${p.ts + PENDING_TTL_MS}">--:--</span>. Nhập key trong trang công cụ đó.</small></div>
+    <a class="btn btn-primary btn-sm" href="#/cong-cu/${esc(encodeURIComponent(p.toolId))}">Nhập key</a>
+  </div>`;
 }
 
 function view(r) {
@@ -668,7 +727,7 @@ function viewHome() {
   <section class="hero glass">
     <p class="eyebrow">Kho công cụ</p>
     <h1>Công cụ gọn gàng,<br>dễ tìm đúng việc cần làm</h1>
-    <p class="lead">Tìm theo tên hoặc duyệt theo danh mục. Một số công cụ cần vượt link ngắn để lấy key, sau đó nhập key ở trang này.</p>
+    <p class="lead">Tìm theo tên hoặc duyệt theo danh mục. Một số công cụ cần vượt link ngắn để lấy key. Key nhập ngay trong trang của công cụ đó.</p>
     <form class="searchbar" data-form="search" role="search">
       ${ICON.search}
       <input name="q" type="search" placeholder="Tìm công cụ, ví dụ: dọn rác, LUT, JSON" autocomplete="off" aria-label="Tìm công cụ">
@@ -680,7 +739,6 @@ function viewHome() {
       <div><b>${latest[0] ? fmtDate(toMs(latest[0].createdAt)) : "—"}</b><span>cập nhật gần nhất</span></div>
     </div>
   </section>
-  ${keyPanelHTML()}
   <div class="section-head">
     <h2>Mới cập nhật</h2>
     <a class="link-more" href="#/cong-cu">Xem tất cả ${ICON.arrow}</a>
@@ -746,6 +804,17 @@ function paintGrid(animate = false) {
 }
 
 // ===================== CHI TIẾT =====================
+function keyBoxHTML(t) {
+  if (!user) return `<p class="hint">${ICON.lock}<span>Đăng nhập để nhập key.</span></p>`;
+  return `<div class="keybox">
+    <p class="kv">${pendingCountdownHTML(t.id)}</p>
+    <form class="keyform" data-form="redeem" data-tool="${esc(t.id)}">
+      <input name="key" autocomplete="off" maxlength="32" placeholder="Nhập key" aria-label="Key">
+      <button class="btn btn-primary" type="submit">Lấy link tải</button>
+    </form>
+  </div>`;
+}
+
 function viewDetail(id) {
   const st = listState();
   if (st) return `<div class="narrow">${st}</div>`;
@@ -769,8 +838,8 @@ function viewDetail(id) {
         <button class="btn btn-primary" type="button" data-action="download" data-id="${esc(t.id)}">${ICON.download}<span>${label}</span></button>
         <button class="btn btn-ghost" type="button" data-action="save" data-id="${esc(t.id)}">${ICON.bookmark}<span>${saved ? "Đã lưu" : "Lưu lại"}</span></button>
       </div>
-      ${t.gated ? `<p class="hint">${ICON.lock}<span>Sau khi vượt link, copy key rồi nhập ở trang chủ.</span></p>` : ""}
-      ${user ? "" : `<p class="hint">${ICON.lock}<span>Cần đăng nhập để tải file.</span></p>`}
+      ${t.gated ? `<p class="hint">${ICON.lock}<span>Sau khi vượt link, copy key rồi dán vào ô bên dưới.</span></p>` : ""}
+      ${t.gated ? keyBoxHTML(t) : (user ? "" : `<p class="hint">${ICON.lock}<span>Cần đăng nhập để tải file.</span></p>`)}
     </div>
   </article>`;
 }
@@ -796,7 +865,8 @@ async function startDownload(id) {
       const res = await callGas({ action: "start", toolId: id });
       if (!res.ok) throw new Error(res.error || "Không tạo được link vượt");
       goTab(w, res.url);
-      toast("Vượt link xong, copy key rồi quay lại trang chủ để nhập", "ok");
+      writeJSON("kct_pending", { toolId: id, name: t.name, ts: Date.now() });
+      toast("Vượt link xong, copy key rồi quay lại đây để nhập", "ok");
     }
   } catch (e) {
     dropTab(w);
@@ -814,12 +884,13 @@ async function redeemFromForm(form) {
   if (!key) { toast("Nhập key trước", "warn"); return; }
   const w = openTab();
   try {
-    const res = await callGas({ action: "redeem", key });
+    const res = await callGas({ action: "redeem", key, toolId: form.dataset.tool || "" });
     if (!res.ok) throw new Error(res.error || "Key không hợp lệ");
     goTab(w, res.url);
     const t = (tools || []).find(x => x.id === res.toolId);
     if (t) recordHistory(t);
     form.reset();
+    clearPending(res.toolId);
     toast("Đã mở link tải", "ok");
   } catch (e) {
     dropTab(w);
@@ -1436,6 +1507,7 @@ async function boot() {
   document.addEventListener("change", onChange);
   document.addEventListener("keydown", e => { if (e.key === "Escape") { closeModal(); closeMenu(); } });
   window.addEventListener("hashchange", render);
+  setInterval(tickCountdowns, 1000);
   render();
 
   if (!FIREBASE_READY) {
