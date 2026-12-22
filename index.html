@@ -934,7 +934,7 @@ function viewAdmin() {
 
   const t = ui.editId ? (tools || []).find(x => x.id === ui.editId) : null;
   const v = k => esc(t?.[k] ?? "");
-  const opts = CATEGORIES.map(c => `<option ${t?.category === c ? "selected" : ""}>${esc(c)}</option>`).join("");
+  const opts = catOptions(t?.category);
   const preview = pendingImage ?? (t?.image || "");
   const urlVal = t?.image && !t.image.startsWith("data:") ? t.image : "";
   const fileVal = (fileUrls || {})[t?.id] || t?.fileLink || "";
@@ -948,7 +948,7 @@ function viewAdmin() {
       <form class="form-grid" data-form="tool">
         <input type="hidden" name="toolId" value="${esc(t?.id || "")}">
         <label>Tên công cụ<input name="name" required maxlength="120" value="${v("name")}"></label>
-        <label>Danh mục<select name="category">${opts}</select></label>
+        <label>Danh mục<select name="category" id="catSelect" required>${opts}</select></label>
         <div class="full img-field">
           <img id="imgPreview" class="img-preview" alt="" src="${esc(preview)}" ${preview ? "" : "hidden"}>
           <div class="img-actions">
@@ -966,7 +966,7 @@ function viewAdmin() {
     </section>
     <section class="glass pad">
       <h2>Danh sách (${(tools || []).length})</h2>
-      ${toolsAdminList()}
+      <div id="toolsList">${toolsAdminList()}</div>
     </section>
     <section class="glass pad">
       <h2>Danh mục (${CATEGORIES.length})</h2>
@@ -974,7 +974,7 @@ function viewAdmin() {
         <input name="name" required maxlength="40" placeholder="Tên danh mục mới" autocomplete="off" style="text-transform:none;letter-spacing:normal;font-weight:400">
         <button class="btn btn-primary" type="submit">Thêm danh mục</button>
       </form>
-      ${categoriesAdminList()}
+      <div id="catList">${categoriesAdminList()}</div>
     </section>
     <section class="glass pad">
       <h2>Quản lý admin</h2>
@@ -991,6 +991,36 @@ function viewAdmin() {
       <div id="feedbackList"></div>
     </section>
   </div>`;
+}
+
+function catOptions(selected) {
+  if (!CATEGORIES.length) {
+    return `<option value="" selected disabled>Chưa có danh mục, hãy tạo ở mục Danh mục bên dưới</option>`;
+  }
+  const hasSel = CATEGORIES.includes(selected);
+  return `<option value="" ${hasSel ? "" : "selected"} disabled>Chọn danh mục</option>` +
+    CATEGORIES.map(c => `<option value="${esc(c)}" ${selected === c ? "selected" : ""}>${esc(c)}</option>`).join("");
+}
+
+// Form công cụ đang có dữ liệu thì chỉ cập nhật danh sách, không vẽ lại form để tránh mất lựa chọn
+function isAdminFormDirty(form) {
+  const fd = new FormData(form);
+  return ["name", "description", "fileUrl", "imageUrl", "category"].some(k => String(fd.get(k) || "").trim()) || pendingImage !== null;
+}
+
+function paintAdminLists() {
+  const sel = $("#catSelect");
+  if (sel) sel.innerHTML = catOptions(sel.value);
+  const tl = $("#toolsList");
+  if (tl) tl.innerHTML = toolsAdminList();
+  const cl = $("#catList");
+  if (cl) cl.innerHTML = categoriesAdminList();
+}
+
+function refreshAdmin() {
+  const form = document.querySelector('[data-form="tool"]');
+  if (route().name === "admin" && form && isAdminFormDirty(form)) { paintAdminLists(); return; }
+  render();
 }
 
 function categoriesAdminList() {
@@ -1123,8 +1153,8 @@ function startCategoriesListener() {
   unsubCats = api.subscribeCategories(list => {
     catDocs = list;
     CATEGORIES = list.map(c => c.name);
-    render();
-  }, () => { catDocs = []; render(); });
+    refreshAdmin();
+  }, () => { catDocs = []; refreshAdmin(); });
 }
 
 function startToolsListener() {
@@ -1132,7 +1162,7 @@ function startToolsListener() {
   tools = null;
   toolsError = null;
   unsubTools = api.subscribeTools(
-    list => { tools = list; toolsError = null; render(); },
+    list => { tools = list; toolsError = null; refreshAdmin(); },
     err => { toolsError = err; render(); }
   );
 }
@@ -1196,7 +1226,8 @@ async function saveToolForm(form) {
     gated: fd.get("gated") === "on"
   };
   if (!data.name || !data.description) { toast("Điền tên và mô tả", "warn"); return; }
-  if (!data.category) { toast("Chọn danh mục, hoặc tạo danh mục mới ở mục Danh mục", "warn"); return; }
+  if (!CATEGORIES.length) { toast("Chưa có danh mục nào. Tạo danh mục ở mục Danh mục trước", "warn"); return; }
+  if (!data.category) { toast("Chọn danh mục cho công cụ", "warn"); return; }
   if (!/^https?:\/\//.test(fileUrl)) { toast("Link tải file gốc phải bắt đầu bằng http", "warn"); return; }
   if (data.image.length > MAX_IMAGE_CHARS) { toast("Ảnh quá lớn", "warn"); return; }
   try {
@@ -1205,6 +1236,7 @@ async function saveToolForm(form) {
     ui.editId = null;
     pendingImage = null;
     toast(id ? "Đã cập nhật công cụ" : "Đã thêm công cụ", "ok");
+    render();
   } catch (e) {
     toast(e.message || "Không lưu được công cụ", "error");
   }
