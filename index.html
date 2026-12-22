@@ -14,7 +14,7 @@
 *,*::before,*::after{box-sizing:border-box}
 :root{
   --bg:#070A10;--text:#EEF2F7;--soft:#D5DCE6;--muted:#8D9AAE;
-  --line:rgba(255,255,255,.12);--accent:#5EEAD4;--accent-ink:#06201D;--warm:#F5C98A;--danger:#F07A7A;
+  --line:rgba(255,255,255,.12);--accent:#5EEAD4;--accent-ink:#06201D;--warm:#F5C98A;
   --r:20px;--ease:cubic-bezier(.2,.7,.2,1);
 }
 html{-webkit-text-size-adjust:100%}
@@ -25,7 +25,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-/* ---------- Nền ánh sáng chuyển động ---------- */
+/* Nền ánh sáng */
 .blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.42;animation:drift 26s var(--ease) infinite alternate}
 .b1{width:560px;height:560px;background:#1D5F5A;top:-180px;left:-120px}
@@ -34,7 +34,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 @keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(60px,-40px,0) scale(1.12)}}
 @media (max-width:600px){.blob{filter:blur(60px);opacity:.3}}
 
-/* ---------- Thẻ kính ---------- */
+/* Thẻ kính */
 .glass{
   background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.025) 60%,rgba(255,255,255,.04));
   border:1px solid var(--line);border-radius:var(--r);
@@ -43,20 +43,27 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 }
 .wrap{width:min(1120px,calc(100% - 32px));margin:0 auto}
 
-/* ---------- Thanh điều hướng ---------- */
+/* Thanh điều hướng + hamburger */
 .topbar{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px)}
-.topbar .wrap{padding-top:12px}
-.nav{display:flex;align-items:center;gap:14px;min-height:60px;padding:8px 10px 8px 16px;border-radius:999px;background:rgba(12,16,24,.6)}
+.topbar .wrap{position:relative;padding-top:12px}
+.nav{display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 10px 8px 14px;border-radius:999px;background:rgba(12,16,24,.6)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;flex:none;letter-spacing:-.01em}
 .mark{width:30px;height:30px;flex:none}
-.links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none;min-width:0}
-.links::-webkit-scrollbar{display:none}
-.links a{padding:8px 12px;border-radius:999px;color:var(--muted);font-size:14.5px;white-space:nowrap;transition:color .25s,background .25s}
-.links a:hover{color:var(--text);background:rgba(255,255,255,.06)}
-.links a[aria-current="page"]{color:var(--text);background:rgba(255,255,255,.1)}
-@media (max-width:640px){.brand-text{display:none}.nav{gap:8px;padding-left:12px}}
+#navAuth{margin-left:auto;flex:none}
+.burger{width:44px;height:44px;flex:none;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);cursor:pointer;display:grid;place-content:center;gap:5px;padding:0;transition:background .25s}
+.burger:hover{background:rgba(255,255,255,.1)}
+.burger span{display:block;width:18px;height:1.5px;border-radius:2px;background:var(--text);transition:transform .35s var(--ease),opacity .25s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.menu{position:absolute;top:calc(100% + 8px);right:16px;width:min(320px,calc(100% - 32px));padding:8px;display:grid;gap:2px;border-radius:22px;background:rgba(12,16,24,.86);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top right;transition:opacity .25s,transform .35s var(--ease),visibility .35s;box-shadow:0 30px 60px -24px rgba(0,0,0,.9)}
+.menu.open{opacity:1;visibility:visible;transform:none}
+.menu a{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 16px;border-radius:14px;color:var(--soft);font-size:16px;font-weight:500;transition:background .25s,color .25s}
+.menu a:hover{background:rgba(255,255,255,.07);color:var(--text)}
+.menu a[aria-current="page"]{background:rgba(94,234,212,.12);color:var(--text)}
+.menu a[aria-current="page"]::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
 
-/* ---------- Nút & ô nhập ---------- */
+/* Nút & ô nhập */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:14px;border:1px solid transparent;cursor:pointer;font-weight:600;font-size:15px;transition:transform .25s var(--ease),background .25s,border-color .25s,box-shadow .25s;white-space:nowrap;text-decoration:none}
 .btn:active{transform:scale(.97)}
 .btn svg{width:18px;height:18px;flex:none}
@@ -73,8 +80,10 @@ textarea{min-height:120px;resize:vertical;line-height:1.55}
 input:focus,select:focus,textarea:focus{border-color:rgba(94,234,212,.55);box-shadow:0 0 0 4px rgba(94,234,212,.12)}
 select option{background:#0c1119;color:var(--text)}
 label{display:grid;gap:8px;font-size:14px;color:var(--muted)}
+.check{display:flex;align-items:center;gap:10px;color:var(--soft)}
+.check input{width:auto;min-height:0}
 
-/* ---------- Bố cục chung ---------- */
+/* Bố cục */
 main#app{flex:1;padding:36px 0 72px}
 .page{animation:fadeUp .5s var(--ease) both}
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -104,9 +113,9 @@ p{margin:0 0 12px}
 .kv{margin:0;color:var(--muted);font-size:14px;word-break:break-all}
 .fine{font-size:13px;color:var(--muted);margin-top:14px}
 .empty{color:var(--muted);padding:28px;text-align:center;border:1px dashed var(--line);border-radius:var(--r);margin:0}
-code.inline{font-size:13px;background:rgba(255,255,255,.07);padding:2px 6px;border-radius:6px}
+.hint-text{font-size:13px;color:var(--muted);margin:-4px 0 0}
 
-/* ---------- Trang chủ ---------- */
+/* Trang chủ */
 .hero{padding:clamp(28px,6vw,64px);position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;right:-80px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(94,234,212,.2),transparent 70%);pointer-events:none}
 .hero h1{margin-top:12px}
@@ -119,8 +128,12 @@ code.inline{font-size:13px;background:rgba(255,255,255,.07);padding:2px 6px;bord
 .stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:32px}
 .stats b{display:block;font-size:24px;letter-spacing:-.01em}
 .stats span{color:var(--muted);font-size:14px}
+.keypanel{margin-top:20px;display:grid;grid-template-columns:1fr 1.1fr;gap:18px;align-items:center}
+.keyform{display:flex;gap:10px}
+.keyform input{text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+@media (max-width:700px){.keypanel{grid-template-columns:1fr}}
 
-/* ---------- Lưới công cụ ---------- */
+/* Lưới công cụ */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
 .card{display:flex;flex-direction:column;overflow:hidden;transition:transform .45s var(--ease),border-color .3s,box-shadow .45s}
 .card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.22);box-shadow:0 34px 70px -30px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.1)}
@@ -130,10 +143,20 @@ code.inline{font-size:13px;background:rgba(255,255,255,.07);padding:2px 6px;bord
 .card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card-body p{margin:0;color:var(--muted);font-size:14.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tag{display:inline-flex;align-self:flex-start;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;color:#BFF6EC;background:rgba(94,234,212,.1);border:1px solid rgba(94,234,212,.22)}
-.sk{aspect-ratio:16/12;animation:pulse 1.6s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.45}}
+.badge{display:inline-flex;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;color:var(--warm);background:rgba(245,201,138,.1);border:1px solid rgba(245,201,138,.25);margin-left:6px}
+.grid.reveal .card{animation:cardIn .6s var(--ease) backwards}
+.grid.reveal .card:nth-child(2){animation-delay:.06s}
+.grid.reveal .card:nth-child(3){animation-delay:.12s}
+.grid.reveal .card:nth-child(4){animation-delay:.18s}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
 
-/* ---------- Trang danh sách ---------- */
+/* Spinner */
+.loader{display:grid;justify-items:center;gap:14px;padding:72px 0;color:var(--muted);font-size:14px}
+.loader p{margin:0}
+.spinner{width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,255,255,.12);border-top-color:var(--accent);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Trang danh sách */
 .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:24px 0 16px}
 .toolbar .searchbar{flex:1;min-width:220px}
 .toolbar select{width:auto;min-width:170px}
@@ -143,7 +166,7 @@ code.inline{font-size:13px;background:rgba(255,255,255,.07);padding:2px 6px;bord
 .chip:hover{color:var(--text)}
 .chip.on{background:var(--text);color:#0B0F16;border-color:transparent}
 
-/* ---------- Chi tiết công cụ ---------- */
+/* Chi tiết */
 .crumbs{font-size:14px;color:var(--muted);margin:4px 0 16px}
 .crumbs a:hover{color:var(--text)}
 .detail{display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden}
@@ -157,13 +180,13 @@ code.inline{font-size:13px;background:rgba(255,255,255,.07);padding:2px 6px;bord
 .notes li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.7}
 @media (max-width:820px){.detail{grid-template-columns:1fr}.detail-img img{min-height:0;aspect-ratio:16/10}}
 
-/* ---------- Trạng thái: chờ, khóa, trống ---------- */
+/* Trạng thái khóa */
 .gate{padding:40px 28px;text-align:center;display:grid;justify-items:center;gap:10px}
 .gate p{color:var(--muted);margin:0 0 10px;max-width:46ch}
 .gate-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid var(--line);margin-bottom:6px}
 .gate-ic svg{width:24px;height:24px;color:var(--accent)}
 
-/* ---------- Tài khoản ---------- */
+/* Tài khoản */
 .auth{max-width:440px;margin:24px auto 0;padding:clamp(24px,4vw,34px)}
 .auth h1{font-size:28px;text-align:center}
 .seg{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:14px;background:rgba(5,8,14,.5);border:1px solid var(--line);margin:18px 0 22px}
@@ -187,20 +210,21 @@ a.row:hover{background:rgba(255,255,255,.08)}
 .grow{flex:1;min-width:0;display:grid}
 .msg{white-space:pre-wrap;margin:6px 0 0;color:var(--soft);font-size:14.5px}
 
-/* ---------- Liên hệ & Admin ---------- */
+/* Liên hệ & Admin */
 .contact{display:grid;grid-template-columns:1fr 1.25fr;gap:20px;align-items:start;margin-top:24px}
 .admin{display:grid;gap:20px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
 .full{grid-column:1/-1}
 .form-grid .actions{justify-content:flex-end}
+.img-field{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.img-preview{width:168px;aspect-ratio:16/10;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#0d131d}
+.img-preview[hidden]{display:none}
+.img-actions{display:flex;flex-wrap:wrap;gap:10px}
+.file-btn{cursor:pointer;margin:0}
+@media (max-width:600px){.img-field{grid-template-columns:1fr}}
 @media (max-width:860px){.account,.contact,.form-grid{grid-template-columns:1fr}}
 
-/* ---------- Xác nhận Link4M ---------- */
-.confirm{max-width:640px;margin:24px auto 0;padding:clamp(24px,5vw,40px)}
-.progress{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:24px 0 14px}
-.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#5EEAD4,#8AB4FF);transition:width .25s linear;border-radius:99px}
-
-/* ---------- Thông báo, hộp thoại, chân trang ---------- */
+/* Thông báo, hộp thoại, chân trang */
 .toasts{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);display:grid;gap:10px;z-index:90;width:min(420px,calc(100% - 32px));pointer-events:none}
 .toast{padding:14px 18px;border-radius:16px;font-size:14.5px;background:rgba(14,20,30,.88);border:1px solid var(--line);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 20px 40px -18px rgba(0,0,0,.8);opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s var(--ease)}
 .toast.show{opacity:1;transform:none}
@@ -239,9 +263,10 @@ a.row:hover{background:rgba(255,255,255,.08)}
         </svg>
         <span class="brand-text">Kho Công Cụ</span>
       </a>
-      <nav class="links" id="nav" aria-label="Điều hướng"></nav>
       <a class="btn btn-ghost btn-sm" id="navAuth" href="#/tai-khoan">Đăng nhập</a>
+      <button class="burger" id="burger" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     </div>
+    <nav class="menu glass" id="menu" aria-label="Điều hướng"></nav>
   </div>
 </header>
 
@@ -267,7 +292,8 @@ const firebaseConfig = {
   measurementId: "G-NC27RPZSJ6"
 };
 
-// Danh sách admin nằm trong Firestore (collection "admins"), không cần sửa code khi thêm hoặc gỡ admin.
+// DÁN URL WEB APP APPS SCRIPT VÀO ĐÂY (dạng https://script.google.com/macros/s/.../exec)
+const GAS_URL = "";
 
 const CONTACT = {
   email: "hello@example.com",
@@ -276,13 +302,13 @@ const CONTACT = {
   github: "https://github.com/your-account"
 };
 
-const CATEGORIES = ["Thủ thuật Windows", "Code & Dev", "Chỉnh sửa Ảnh/Video", "Tiện ích Mobile", "Khác"];
+let CATEGORIES = []; // danh mục lấy từ Firestore (collection categories), admin tạo và xóa
 const NAV = [["trang-chu", "Trang chủ"], ["cong-cu", "Công cụ"], ["lien-he", "Liên hệ"]];
-const HUES = { "Thủ thuật Windows": 208, "Code & Dev": 168, "Chỉnh sửa Ảnh/Video": 28, "Tiện ích Mobile": 230, "Khác": 200 };
+const hueOf = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
 const FB_SDK = "https://www.gstatic.com/firebasejs/10.12.2";
-const CONFIRM_WAIT_MS = 10000;
-const LINK_TTL_MS = 30 * 60 * 1000;
 const FIREBASE_READY = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
+const GAS_READY = GAS_URL.startsWith("https://script.google.com/");
+const MAX_IMAGE_CHARS = 900000; // Firestore giới hạn 1 MiB cho mỗi document
 
 // ===================== TIỆN ÍCH =====================
 const $ = (s, r = document) => r.querySelector(s);
@@ -290,7 +316,6 @@ const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const toMs = v => !v ? 0 : typeof v.toMillis === "function" ? v.toMillis() : v instanceof Date ? v.getTime() : Number(v) || 0;
 const fmtDate = ms => ms ? new Date(ms).toLocaleDateString("vi-VN") : "—";
 const byNew = (a, b) => toMs(b.createdAt) - toMs(a.createdAt);
-const randToken = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("");
 const readJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const writeJSON = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 const paragraphs = s => String(s || "").split(/\n+/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join("");
@@ -339,7 +364,7 @@ function closeModal() {
 }
 
 function placeholderImage(name, cat) {
-  const hue = HUES[cat] ?? 200;
+  const hue = hueOf(cat);
   const label = esc(name).slice(0, 40);
   const s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${hue} 32% 24%)"/><stop offset="1" stop-color="hsl(${hue} 28% 8%)"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/><circle cx="640" cy="110" r="170" fill="hsl(${hue} 80% 65%)" fill-opacity=".16"/><circle cx="120" cy="460" r="200" fill="hsl(${hue} 60% 50%)" fill-opacity=".08"/><text x="56" y="410" font-family="Arial,sans-serif" font-size="58" font-weight="700" fill="#fff" fill-opacity=".88">${label}</text></svg>`;
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s);
@@ -354,6 +379,36 @@ function makeEmitter() {
   };
 }
 const plain = u => u ? { uid: u.uid, email: u.email || "", displayName: u.displayName || "" } : null;
+
+// Gọi Apps Script bằng JSONP để tránh lỗi CORS
+function callGas(params) {
+  return new Promise((resolve, reject) => {
+    if (!GAS_READY) { reject(new Error("Chưa cấu hình máy chủ lấy key")); return; }
+    const cb = "kctCb" + Math.random().toString(36).slice(2);
+    const qs = new URLSearchParams({ ...params, callback: cb });
+    const s = document.createElement("script");
+    const timer = setTimeout(() => { cleanup(); reject(new Error("Máy chủ không phản hồi, thử lại sau")); }, 20000);
+    function cleanup() { clearTimeout(timer); delete window[cb]; s.remove(); }
+    window[cb] = data => { cleanup(); resolve(data); };
+    s.onerror = () => { cleanup(); reject(new Error("Không kết nối được máy chủ lấy key")); };
+    s.src = `${GAS_URL}?${qs}`;
+    document.head.appendChild(s);
+  });
+}
+
+// Mở tab trống ngay trong lúc bấm để trình duyệt không chặn popup
+function openTab() {
+  const w = window.open("", "_blank");
+  if (w) w.opener = null;
+  return w;
+}
+function goTab(w, url) {
+  if (w && !w.closed) w.location.href = url;
+  else window.open(url, "_blank", "noopener,noreferrer");
+}
+function dropTab(w) {
+  try { w?.close(); } catch {}
+}
 
 // ===================== API: FIREBASE =====================
 async function createFirebaseApi() {
@@ -384,6 +439,7 @@ async function createFirebaseApi() {
     },
     async signInGoogle() { await A.signInWithPopup(auth, provider); },
     async signOut() { await A.signOut(auth); },
+
     subscribeTools(cb, onErr) {
       return F.onSnapshot(
         F.query(toolsCol, F.orderBy("createdAt", "desc")),
@@ -391,12 +447,41 @@ async function createFirebaseApi() {
         onErr
       );
     },
-    saveTool(data, id) {
-      return id
-        ? F.updateDoc(F.doc(db, "tools", id), data)
-        : F.addDoc(toolsCol, { ...data, createdAt: F.serverTimestamp() });
+    async saveTool(data, id, createdAt) {
+      const ref = id ? F.doc(db, "tools", id) : F.doc(toolsCol);
+      await F.setDoc(ref, { ...data, createdAt: createdAt || F.serverTimestamp() });
+      return ref.id;
     },
-    deleteTool(id) { return F.deleteDoc(F.doc(db, "tools", id)); },
+    async deleteTool(id) {
+      await Promise.all([F.deleteDoc(F.doc(db, "tools", id)), F.deleteDoc(F.doc(db, "files", id))]);
+    },
+    async saveFile(id, url) {
+      await F.setDoc(F.doc(db, "files", id), { url, updatedAt: F.serverTimestamp() });
+    },
+    async getFile(id) {
+      const s = await F.getDoc(F.doc(db, "files", id));
+      return s.exists() ? s.data().url : null;
+    },
+    subscribeFiles(cb, onErr) {
+      return F.onSnapshot(
+        F.collection(db, "files"),
+        s => cb(Object.fromEntries(s.docs.map(d => [d.id, d.data().url]))),
+        onErr
+      );
+    },
+
+    subscribeCategories(cb, onErr) {
+      return F.onSnapshot(
+        F.query(F.collection(db, "categories"), F.orderBy("name")),
+        s => cb(s.docs.map(d => ({ id: d.id, name: d.data().name }))),
+        onErr
+      );
+    },
+    addCategory(name) {
+      return F.addDoc(F.collection(db, "categories"), { name, createdAt: F.serverTimestamp() });
+    },
+    deleteCategory(id) { return F.deleteDoc(F.doc(db, "categories", id)); },
+
     sendFeedback(data) { return F.addDoc(fbCol, { ...data, createdAt: F.serverTimestamp() }); },
     subscribeFeedback(cb, onErr) {
       return F.onSnapshot(
@@ -424,31 +509,35 @@ async function createFirebaseApi() {
 
 // ===================== TRẠNG THÁI =====================
 let api = null;
-let user;              // undefined = đang kiểm tra, null = khách
-let tools = null;      // null = đang tải
-let toolsError = null;
+let user;               // undefined = đang kiểm tra, null = khách
+let tools = null, toolsError = null;
+let fileUrls = null;    // chỉ admin có: { toolId: url }
 let feedback = null, feedbackError = null;
-let unsubTools = null, unsubFb = null, confirmTimer = null;
-let unsubAdminDoc = null, unsubAdmins = null, admins = null, adminsError = null;
+let admins = null, adminsError = null;
+let adminFlag = false, adminChecked = false;
+let unsubTools = null, unsubFb = null, unsubAdminDoc = null, unsubAdmins = null, unsubFiles = null;
 let bootError = null;
+let catDocs = null, unsubCats = null; // catDocs: [{id, name}] từ Firestore
+let pendingImage = null; // ảnh vừa chọn trong form admin: null = không đổi, "" = xóa ảnh
 const ui = { cat: "Tất cả", q: "", sort: "new", authMode: "login", editId: null };
 let lastHash = null;
 
-let adminFlag = false, adminChecked = false;
 const isAdmin = u => Boolean(u) && adminFlag;
 const userKey = () => user?.uid || "guest";
 const savedIds = () => readJSON(`kct_saved_${userKey()}`, []);
 const isSaved = id => savedIds().includes(id);
 const histKey = () => `kct_hist_${userKey()}`;
-const recKey = id => `kct_dl:${id}`;
-function readRec(id) {
-  try { return JSON.parse(sessionStorage.getItem(recKey(id))); } catch { return null; }
-}
 
 function toggleSave(id) {
   const s = new Set(savedIds());
   s.has(id) ? s.delete(id) : s.add(id);
   writeJSON(`kct_saved_${userKey()}`, [...s]);
+}
+
+function recordHistory(t) {
+  const h = readJSON(histKey(), []);
+  h.unshift({ id: t.id, name: t.name, ts: Date.now() });
+  writeJSON(histKey(), h.slice(0, 30));
 }
 
 // ===================== ĐIỀU HƯỚNG =====================
@@ -466,7 +555,7 @@ function route() {
 function setNav(current) {
   const items = [...NAV];
   if (isAdmin(user)) items.push(["admin", "Quản trị"]);
-  $("#nav").innerHTML = items
+  $("#menu").innerHTML = items
     .map(([k, l]) => `<a href="#/${k}" data-nav="${k}"${k === current ? ' aria-current="page"' : ""}>${l}</a>`)
     .join("");
   const ab = $("#navAuth");
@@ -474,12 +563,19 @@ function setNav(current) {
   ab.setAttribute("href", "#/tai-khoan");
 }
 
+function setMenu(open) {
+  $("#menu").classList.toggle("open", open);
+  $("#burger").setAttribute("aria-expanded", String(open));
+  $("#burger").setAttribute("aria-label", open ? "Đóng menu" : "Mở menu");
+}
+const toggleMenu = () => setMenu(!$("#menu").classList.contains("open"));
+const closeMenu = () => setMenu(false);
+
 function render() {
-  clearInterval(confirmTimer);
   const r = route();
   setNav(r.name);
   const app = $("#app");
-  app.innerHTML = bootError ? bootErrorHTML() : view(r);
+  app.innerHTML = bootError ? notice("Không khởi động được", `Không kết nối được Firebase: ${esc(bootError.message || "lỗi không xác định")}.`) : view(r);
   if (location.hash !== lastHash) {
     lastHash = location.hash;
     window.scrollTo(0, 0);
@@ -490,10 +586,6 @@ function render() {
   if (!bootError) afterRender(r);
 }
 
-function bootErrorHTML() {
-  return notice("Không khởi động được", `Không kết nối được Firebase: ${esc(bootError.message || "lỗi không xác định")}. Kiểm tra lại cấu hình và kết nối mạng.`);
-}
-
 function view(r) {
   switch (r.name) {
     case "trang-chu": return viewHome();
@@ -501,21 +593,19 @@ function view(r) {
     case "tai-khoan": return viewAccount();
     case "lien-he": return viewContact();
     case "admin": return viewAdmin();
-    case "xac-nhan-tai": return viewConfirm(r.params);
     default: return notice("Không tìm thấy trang", "Đường dẫn này không tồn tại.", `<a class="btn btn-primary" href="#/trang-chu">Về trang chủ</a>`);
   }
 }
 
 function afterRender(r) {
-  if (r.name === "cong-cu" && !r.id) paintGrid();
-  if (r.name === "xac-nhan-tai") startConfirmTimer(r.params);
-  ensureFeedback();
+  if (r.name === "cong-cu" && !r.id) paintGrid(true);
+  ensureAdminListeners();
   if (r.name === "admin") { paintFeedback(); paintAdmins(); }
 }
 
 // ===================== TRẠNG THÁI DANH SÁCH =====================
 const loadingCard = () => `<div class="narrow glass pad"><p class="kv center">Đang kiểm tra phiên đăng nhập…</p></div>`;
-const skeleton = () => `<div class="grid">${'<div class="glass sk"></div>'.repeat(3)}</div>`;
+const spinner = () => `<div class="loader" role="status"><span class="spinner" aria-hidden="true"></span><p>Đang tải công cụ…</p></div>`;
 
 function gateHTML() {
   return `<div class="gate glass">
@@ -535,7 +625,7 @@ function listState() {
     }
     return `<p class="empty">Không tải được dữ liệu: ${esc(toolsError.message || "lỗi không xác định")}</p>`;
   }
-  if (tools === null) return skeleton();
+  if (tools === null) return spinner();
   return null;
 }
 
@@ -548,18 +638,37 @@ function notice(title, body, actions = "") {
 }
 
 // ===================== TRANG CHỦ =====================
+function keyPanelHTML() {
+  if (!user) {
+    return `<section class="glass pad keypanel">
+      <div><h2>Có key từ Link4M?</h2><p class="kv">Đăng nhập để nhập key và lấy link tải.</p></div>
+      <div class="actions"><a class="btn btn-ghost" href="#/tai-khoan">Đăng nhập</a></div>
+    </section>`;
+  }
+  return `<section class="glass pad keypanel">
+    <div>
+      <h2>Đã vượt link và có key?</h2>
+      <p class="kv">Dán key vào đây để mở link tải. Mỗi key dùng một lần.</p>
+    </div>
+    <form class="keyform" data-form="redeem">
+      <input name="key" autocomplete="off" maxlength="32" placeholder="Nhập key" aria-label="Key">
+      <button class="btn btn-primary" type="submit">Lấy link tải</button>
+    </form>
+  </section>`;
+}
+
 function viewHome() {
   const st = listState();
   const list = tools || [];
   const latest = [...list].sort(byNew).slice(0, 3);
   const featured = st ?? (latest.length
-    ? `<div class="grid">${latest.map(cardHTML).join("")}</div>`
+    ? `<div class="grid reveal">${latest.map(cardHTML).join("")}</div>`
     : `<p class="empty">Chưa có công cụ nào.</p>`);
   return `
   <section class="hero glass">
     <p class="eyebrow">Kho công cụ</p>
     <h1>Công cụ gọn gàng,<br>dễ tìm đúng việc cần làm</h1>
-    <p class="lead">Tìm theo tên hoặc duyệt theo danh mục. Link tải chỉ mở sau một bước xác nhận ngắn, và chỉ dành cho thành viên đã đăng nhập.</p>
+    <p class="lead">Tìm theo tên hoặc duyệt theo danh mục. Một số công cụ cần vượt link ngắn để lấy key, sau đó nhập key ở trang này.</p>
     <form class="searchbar" data-form="search" role="search">
       ${ICON.search}
       <input name="q" type="search" placeholder="Tìm công cụ, ví dụ: dọn rác, LUT, JSON" autocomplete="off" aria-label="Tìm công cụ">
@@ -571,6 +680,7 @@ function viewHome() {
       <div><b>${latest[0] ? fmtDate(toMs(latest[0].createdAt)) : "—"}</b><span>cập nhật gần nhất</span></div>
     </div>
   </section>
+  ${keyPanelHTML()}
   <div class="section-head">
     <h2>Mới cập nhật</h2>
     <a class="link-more" href="#/cong-cu">Xem tất cả ${ICON.arrow}</a>
@@ -620,20 +730,18 @@ function filteredTools() {
     (ui.cat === "Tất cả" || t.category === ui.cat) &&
     (!q || `${t.name} ${t.description} ${t.category}`.toLowerCase().includes(q))
   );
-  arr.sort(ui.sort === "az"
-    ? (a, b) => a.name.localeCompare(b.name, "vi")
-    : byNew);
+  arr.sort(ui.sort === "az" ? (a, b) => a.name.localeCompare(b.name, "vi") : byNew);
   return arr;
 }
 
-function paintGrid() {
+function paintGrid(animate = false) {
   const g = $("#grid");
   if (!g) return;
   const st = listState();
   if (st) { g.innerHTML = st; return; }
   const arr = filteredTools();
   g.innerHTML = arr.length
-    ? `<div class="grid">${arr.map(cardHTML).join("")}</div>`
+    ? `<div class="grid${animate ? " reveal" : ""}">${arr.map(cardHTML).join("")}</div>`
     : `<p class="empty">${tools.length ? 'Không có công cụ phù hợp. Thử từ khóa khác hoặc chọn "Tất cả".' : "Chưa có công cụ nào. Quản trị viên sẽ thêm công cụ vào kho."}</p>`;
 }
 
@@ -644,6 +752,7 @@ function viewDetail(id) {
   const t = tools.find(x => x.id === id);
   if (!t) return notice("Không tìm thấy công cụ", "Công cụ này có thể đã bị xóa hoặc đường dẫn không đúng.", `<a class="btn btn-ghost" href="#/cong-cu">Về danh sách</a>`);
   const saved = isSaved(t.id);
+  const label = t.gated ? "Vượt link lấy key" : "Tải ngay";
   return `
   <nav class="crumbs"><a href="#/cong-cu">Công cụ</a> / ${esc(t.category)}</nav>
   <article class="detail glass">
@@ -657,15 +766,17 @@ function viewDetail(id) {
         <li>Đọc kỹ mô tả để biết yêu cầu hệ điều hành và cách dùng.</li>
       </ul>
       <div class="actions">
-        <button class="btn btn-primary" type="button" data-action="download" data-id="${esc(t.id)}">${ICON.download}<span>Lấy link tải</span></button>
+        <button class="btn btn-primary" type="button" data-action="download" data-id="${esc(t.id)}">${ICON.download}<span>${label}</span></button>
         <button class="btn btn-ghost" type="button" data-action="save" data-id="${esc(t.id)}">${ICON.bookmark}<span>${saved ? "Đã lưu" : "Lưu lại"}</span></button>
       </div>
+      ${t.gated ? `<p class="hint">${ICON.lock}<span>Sau khi vượt link, copy key rồi nhập ở trang chủ.</span></p>` : ""}
       ${user ? "" : `<p class="hint">${ICON.lock}<span>Cần đăng nhập để tải file.</span></p>`}
     </div>
   </article>`;
 }
 
-function startDownload(id) {
+// Tải: công cụ không gated mở link trực tiếp; công cụ gated tạo link Link4M qua Apps Script
+async function startDownload(id) {
   if (!user) {
     sessionStorage.setItem("kct_return", location.hash);
     toast("Vui lòng đăng nhập để tải công cụ", "warn");
@@ -674,79 +785,46 @@ function startDownload(id) {
   }
   const t = (tools || []).find(x => x.id === id);
   if (!t) return;
-  const token = randToken();
-  sessionStorage.setItem(recKey(id), JSON.stringify({ token, ts: Date.now(), revealed: false }));
-  if (t.link4m) window.open(t.link4m, "_blank", "noopener,noreferrer");
-  location.hash = `#/xac-nhan-tai?id=${encodeURIComponent(id)}&token=${encodeURIComponent(token)}`;
-}
-
-// ===================== XÁC NHẬN LINK4M =====================
-function downloadBtn(t) {
-  return `<a class="btn btn-primary" href="${esc(t.fileLink)}" target="_blank" rel="noopener noreferrer">${ICON.download}<span>Tải file gốc</span></a>`;
-}
-
-function viewConfirm(params) {
-  const id = params.get("id") || "";
-  const token = params.get("token") || "";
-  const rec = readRec(id);
-  const back = `<a class="btn btn-ghost" href="#/cong-cu">Về danh sách</a>`;
-  if (!token || !rec || rec.token !== token) {
-    return notice("Liên kết không hợp lệ", "Hãy bấm Lấy link tải lại từ trang công cụ.", back);
+  const w = openTab();
+  try {
+    if (!t.gated) {
+      const url = await api.getFile(id);
+      if (!url) throw new Error("Công cụ này chưa có link tải");
+      goTab(w, url);
+      recordHistory(t);
+    } else {
+      const res = await callGas({ action: "start", toolId: id });
+      if (!res.ok) throw new Error(res.error || "Không tạo được link vượt");
+      goTab(w, res.url);
+      toast("Vượt link xong, copy key rồi quay lại trang chủ để nhập", "ok");
+    }
+  } catch (e) {
+    dropTab(w);
+    toast(e.message || "Không lấy được link tải", "error");
   }
-  if (Date.now() - rec.ts > LINK_TTL_MS) {
-    sessionStorage.removeItem(recKey(id));
-    return notice("Phiên xác nhận đã hết hạn", "Vui lòng lấy link tải lại.", back);
-  }
-  const st = listState();
-  if (st) return `<div class="narrow">${st}</div>`;
-  const t = tools.find(x => x.id === id);
-  if (!t) return notice("Không tìm thấy công cụ", "Công cụ này có thể đã bị xóa.", back);
-
-  const left = Math.max(0, CONFIRM_WAIT_MS - (Date.now() - rec.ts));
-  const pct = rec.revealed ? 100 : Math.min(100, (1 - left / CONFIRM_WAIT_MS) * 100);
-  const ready = rec.revealed || left === 0;
-  let action;
-  if (!ready) action = `<p class="kv">Vui lòng chờ <b id="sec">${Math.ceil(left / 1000)}</b> giây rồi bấm tiếp tục.</p>`;
-  else if (rec.revealed) action = downloadBtn(t);
-  else action = `<button class="btn btn-primary" type="button" data-action="reveal" data-id="${esc(id)}">Hiện link tải</button>`;
-
-  return `<section class="confirm glass">
-    <p class="eyebrow">Bước cuối</p>
-    <h1>${esc(t.name)}</h1>
-    <p class="lead">Nếu bạn đã vượt link ở tab Link4M, hãy quay lại đây. Link file gốc sẽ hiện sau khi hết thời gian chờ.</p>
-    <div class="progress"><span id="bar" style="width:${pct}%"></span></div>
-    <div class="actions">${action}</div>
-    <p class="fine">Trạng thái được giữ trong phiên trình duyệt này để không mất khi tải lại trang. Đây chỉ là lớp kiểm tra phía trình duyệt nên không thể chặn tuyệt đối. Lớp bảo vệ thật nằm ở Firestore Rules.</p>
-  </section>`;
 }
 
-function reveal(id) {
-  const rec = readRec(id);
-  if (!rec) return;
-  if (!rec.revealed && Date.now() - rec.ts < CONFIRM_WAIT_MS) return;
-  rec.revealed = true;
-  sessionStorage.setItem(recKey(id), JSON.stringify(rec));
-  const t = (tools || []).find(x => x.id === id);
-  if (t) {
-    const h = readJSON(histKey(), []);
-    h.unshift({ id, name: t.name, ts: Date.now() });
-    writeJSON(histKey(), h.slice(0, 30));
+async function redeemFromForm(form) {
+  if (!user) {
+    toast("Đăng nhập để nhập key", "warn");
+    location.hash = "#/tai-khoan";
+    return;
   }
-  render();
-}
-
-function startConfirmTimer(params) {
-  const id = params.get("id") || "";
-  const rec = readRec(id);
-  if (!rec || rec.revealed || Date.now() - rec.ts >= CONFIRM_WAIT_MS) return;
-  confirmTimer = setInterval(() => {
-    const left = Math.max(0, CONFIRM_WAIT_MS - (Date.now() - rec.ts));
-    const sec = $("#sec"), bar = $("#bar");
-    if (!sec && !bar) { clearInterval(confirmTimer); return; }
-    if (sec) sec.textContent = Math.ceil(left / 1000);
-    if (bar) bar.style.width = `${Math.min(100, (1 - left / CONFIRM_WAIT_MS) * 100)}%`;
-    if (left <= 0) { clearInterval(confirmTimer); render(); }
-  }, 250);
+  const key = String(new FormData(form).get("key") || "").trim().toUpperCase();
+  if (!key) { toast("Nhập key trước", "warn"); return; }
+  const w = openTab();
+  try {
+    const res = await callGas({ action: "redeem", key });
+    if (!res.ok) throw new Error(res.error || "Key không hợp lệ");
+    goTab(w, res.url);
+    const t = (tools || []).find(x => x.id === res.toolId);
+    if (t) recordHistory(t);
+    form.reset();
+    toast("Đã mở link tải", "ok");
+  } catch (e) {
+    dropTab(w);
+    toast(e.message || "Không nhập được key", "error");
+  }
 }
 
 // ===================== TÀI KHOẢN =====================
@@ -850,7 +928,6 @@ function viewContact() {
 
 // ===================== ADMIN =====================
 function viewAdmin() {
-  if (user === undefined) return loadingCard();
   if (user && !adminChecked) return loadingCard();
   if (!user) return notice("Khu vực quản trị", "Đăng nhập bằng tài khoản admin để tiếp tục.", `<a class="btn btn-primary" href="#/tai-khoan">Đăng nhập</a>`);
   if (!isAdmin(user)) return notice("Không có quyền truy cập", `Tài khoản này chưa nằm trong danh sách admin. UID: <code>${esc(user.uid)}</code>`, `<a class="btn btn-ghost" href="#/tai-khoan">Về tài khoản</a>`);
@@ -858,6 +935,9 @@ function viewAdmin() {
   const t = ui.editId ? (tools || []).find(x => x.id === ui.editId) : null;
   const v = k => esc(t?.[k] ?? "");
   const opts = CATEGORIES.map(c => `<option ${t?.category === c ? "selected" : ""}>${esc(c)}</option>`).join("");
+  const preview = pendingImage ?? (t?.image || "");
+  const urlVal = t?.image && !t.image.startsWith("data:") ? t.image : "";
+  const fileVal = (fileUrls || {})[t?.id] || t?.fileLink || "";
 
   return `<div class="admin">
     <section class="glass pad">
@@ -869,9 +949,17 @@ function viewAdmin() {
         <input type="hidden" name="toolId" value="${esc(t?.id || "")}">
         <label>Tên công cụ<input name="name" required maxlength="120" value="${v("name")}"></label>
         <label>Danh mục<select name="category">${opts}</select></label>
-        <label class="full">Link ảnh (để trống để dùng ảnh mặc định)<input name="image" type="url" value="${v("image")}"></label>
-        <label class="full">Link tải file gốc<input name="fileLink" type="url" required value="${v("fileLink")}"></label>
-        <label class="full">Link Link4M<input name="link4m" type="url" value="${v("link4m")}"></label>
+        <div class="full img-field">
+          <img id="imgPreview" class="img-preview" alt="" src="${esc(preview)}" ${preview ? "" : "hidden"}>
+          <div class="img-actions">
+            <label class="btn btn-ghost btn-sm file-btn">Chọn ảnh từ máy<input type="file" name="imageFile" accept="image/*" hidden></label>
+            <button class="btn btn-ghost btn-sm" type="button" data-action="clear-image">Xóa ảnh</button>
+          </div>
+        </div>
+        <label class="full">Hoặc dán link ảnh<input name="imageUrl" type="url" value="${esc(urlVal)}"></label>
+        <label class="full">Link tải file gốc<input name="fileUrl" type="url" required value="${esc(fileVal)}"></label>
+        <label class="check full"><input type="checkbox" name="gated" ${t?.gated !== false ? "checked" : ""}> Yêu cầu vượt link lấy key</label>
+        <p class="hint-text full">Bật: người dùng phải vượt Link4M và nhập key. Tắt: bấm là tải trực tiếp.</p>
         <label class="full">Mô tả chi tiết<textarea name="description" required maxlength="4000" rows="6">${v("description")}</textarea></label>
         <div class="full actions"><button class="btn btn-primary" type="submit">Lưu công cụ</button></div>
       </form>
@@ -881,8 +969,16 @@ function viewAdmin() {
       ${toolsAdminList()}
     </section>
     <section class="glass pad">
+      <h2>Danh mục (${CATEGORIES.length})</h2>
+      <form class="keyform" data-form="category" style="margin-bottom:14px">
+        <input name="name" required maxlength="40" placeholder="Tên danh mục mới" autocomplete="off" style="text-transform:none;letter-spacing:normal;font-weight:400">
+        <button class="btn btn-primary" type="submit">Thêm danh mục</button>
+      </form>
+      ${categoriesAdminList()}
+    </section>
+    <section class="glass pad">
       <h2>Quản lý admin</h2>
-      <p class="kv">Mỗi admin cần có tài khoản trước, rồi dán UID vào đây. Không cần sửa code hay deploy lại.</p>
+      <p class="kv">Mỗi admin cần có tài khoản trước, rồi dán UID vào đây.</p>
       <form class="form-grid" data-form="admin" style="margin-top:14px">
         <label>UID<input name="uid" required maxlength="128" placeholder="Lấy ở trang Tài khoản"></label>
         <label>Email ghi chú (không bắt buộc)<input name="email" type="email" maxlength="120"></label>
@@ -897,13 +993,39 @@ function viewAdmin() {
   </div>`;
 }
 
+function categoriesAdminList() {
+  if (!catDocs) return `<p class="empty">Đang tải...</p>`;
+  if (!catDocs.length) return `<p class="empty">Chưa có danh mục. Thêm danh mục đầu tiên ở trên.</p>`;
+  return `<div class="list">${catDocs.map(c => `
+    <div class="row">
+      <div class="grow"><b>${esc(c.name)}</b><small>${(tools || []).filter(t => t.category === c.name).length} công cụ</small></div>
+      <button class="btn btn-danger btn-sm" type="button" data-action="delete-category" data-id="${esc(c.id)}">Xóa</button>
+    </div>`).join("")}</div>`;
+}
+
+async function addCategoryForm(form) {
+  const name = String(new FormData(form).get("name") || "").trim().slice(0, 40);
+  if (!name) return;
+  if (CATEGORIES.some(c => c.toLowerCase() === name.toLowerCase())) { toast("Danh mục này đã có", "warn"); return; }
+  try {
+    await api.addCategory(name);
+    form.reset();
+    toast("Đã thêm danh mục", "ok");
+  } catch (e) {
+    toast(e.message || "Không thêm được danh mục", "error");
+  }
+}
+
 function toolsAdminList() {
   const st = listState();
   if (st) return st;
   if (!tools.length) return `<p class="empty">Chưa có công cụ nào.</p>`;
   return `<div class="list">${tools.map(t => `
     <div class="row">
-      <div class="grow"><b>${esc(t.name)}</b><small>${esc(t.category)} · ${fmtDate(toMs(t.createdAt))}</small></div>
+      <div class="grow">
+        <b>${esc(t.name)}<span class="badge">${t.gated !== false ? "Có key" : "Tải trực tiếp"}</span></b>
+        <small>${esc(t.category)} · ${fmtDate(toMs(t.createdAt))}</small>
+      </div>
       <div class="actions tight">
         <button class="btn btn-ghost btn-sm" type="button" data-action="edit" data-id="${esc(t.id)}">Sửa</button>
         <button class="btn btn-danger btn-sm" type="button" data-action="delete" data-id="${esc(t.id)}">Xóa</button>
@@ -945,67 +1067,64 @@ function paintAdmins() {
     : `<p class="empty">Chưa có admin nào.</p>`;
 }
 
-async function addAdminForm(form) {
-  const fd = new FormData(form);
-  const uid = String(fd.get("uid") || "").trim();
-  const email = String(fd.get("email") || "").trim().slice(0, 120);
-  if (!/^[A-Za-z0-9]{6,128}$/.test(uid)) { toast("UID không hợp lệ", "warn"); return; }
-  try {
-    await api.addAdmin(uid, email);
-    form.reset();
-    toast("Đã thêm admin", "ok");
-  } catch (e) {
-    toast(e.message || "Không thêm được admin", "error");
-  }
-}
-
-function ensureFeedback() {
-  if (!isAdmin(user)) {
-    unsubFb?.();
-    unsubFb = null;
-    feedback = null;
-    feedbackError = null;
-    return;
-  }
-  if (unsubFb) return;
-  unsubFb = api.subscribeFeedback(
-    list => { feedback = list; feedbackError = null; paintFeedback(); },
-    err => { feedbackError = err; paintFeedback(); }
-  );
-}
-
-// ===================== DỮ LIỆU: LẮNG NGHE & GHI =====================
+// ===================== LẮNG NGHE DỮ LIỆU =====================
 function watchAdminStatus() {
-  unsubAdminDoc?.();
-  unsubAdmins?.();
-  unsubAdminDoc = null;
-  unsubAdmins = null;
+  unsubAdminDoc?.(); unsubAdminDoc = null;
   adminFlag = false;
   adminChecked = !user;
-  admins = null;
-  adminsError = null;
-  if (!user) return;
+  if (!user) { dropAdminListeners(); return; }
   unsubAdminDoc = api.subscribeIsAdmin(user.uid, ok => {
     const changed = ok !== adminFlag;
     adminFlag = ok;
     adminChecked = true;
-    if (ok && !unsubAdmins) {
-      unsubAdmins = api.subscribeAdmins(
-        list => { admins = list; adminsError = null; paintAdmins(); },
-        err => { adminsError = err; paintAdmins(); }
-      );
-    }
-    if (!ok) {
-      unsubAdmins?.();
-      unsubAdmins = null;
-      admins = null;
-    }
+    if (!ok) dropAdminListeners();
     if (changed) render();
   }, () => {
     adminFlag = false;
     adminChecked = true;
     render();
   });
+}
+
+function dropAdminListeners() {
+  unsubAdmins?.(); unsubAdmins = null;
+  unsubFiles?.(); unsubFiles = null;
+  unsubFb?.(); unsubFb = null;
+  admins = null; adminsError = null;
+  fileUrls = null;
+  feedback = null; feedbackError = null;
+}
+
+// Gọi sau mỗi render: mở đúng các listener khi là admin
+function ensureAdminListeners() {
+  if (!isAdmin(user)) return;
+  if (!unsubAdmins) {
+    unsubAdmins = api.subscribeAdmins(
+      list => { admins = list; adminsError = null; paintAdmins(); },
+      err => { adminsError = err; paintAdmins(); }
+    );
+  }
+  if (!unsubFiles) {
+    unsubFiles = api.subscribeFiles(
+      map => { fileUrls = map; },
+      () => {}
+    );
+  }
+  if (!unsubFb) {
+    unsubFb = api.subscribeFeedback(
+      list => { feedback = list; feedbackError = null; paintFeedback(); },
+      err => { feedbackError = err; paintFeedback(); }
+    );
+  }
+}
+
+function startCategoriesListener() {
+  unsubCats?.();
+  unsubCats = api.subscribeCategories(list => {
+    catDocs = list;
+    CATEGORIES = list.map(c => c.name);
+    render();
+  }, () => { catDocs = []; render(); });
 }
 
 function startToolsListener() {
@@ -1018,27 +1137,90 @@ function startToolsListener() {
   );
 }
 
-async function saveToolForm(form) {
-  const fd = new FormData(form);
-  const data = {
-    name: String(fd.get("name") || "").trim(),
-    category: String(fd.get("category") || CATEGORIES[0]),
-    image: String(fd.get("image") || "").trim(),
-    fileLink: String(fd.get("fileLink") || "").trim(),
-    link4m: String(fd.get("link4m") || "").trim(),
-    description: String(fd.get("description") || "").trim()
-  };
-  if (!data.name || !data.fileLink || !data.description) {
-    toast("Điền đủ tên, link file và mô tả", "warn");
+// ===================== GHI DỮ LIỆU =====================
+function compressImage(file, maxW, quality) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, maxW / img.width);
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      resolve(canvas.toDataURL("image/jpeg", quality));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Không đọc được ảnh")); };
+    img.src = url;
+  });
+}
+
+async function handleImagePick(input) {
+  const file = input.files?.[0];
+  if (!file) return;
+  if (!file.type.startsWith("image/")) {
+    toast("File không phải ảnh", "warn");
+    input.value = "";
     return;
   }
-  const id = String(fd.get("toolId") || "") || null;
   try {
-    await api.saveTool(data, id);
+    let data = await compressImage(file, 720, 0.8);
+    if (data.length > MAX_IMAGE_CHARS) data = await compressImage(file, 480, 0.7);
+    if (data.length > MAX_IMAGE_CHARS) {
+      toast("Ảnh vẫn quá lớn, hãy chọn ảnh khác", "warn");
+      input.value = "";
+      return;
+    }
+    pendingImage = data;
+    const img = $("#imgPreview");
+    if (img) { img.src = data; img.hidden = false; }
+    const u = document.querySelector('input[name="imageUrl"]');
+    if (u) u.value = "";
+  } catch (err) {
+    toast(err.message || "Không xử lý được ảnh", "error");
+  }
+}
+
+async function saveToolForm(form) {
+  const fd = new FormData(form);
+  const id = String(fd.get("toolId") || "") || null;
+  const old = id ? (tools || []).find(x => x.id === id) : null;
+  const urlVal = String(fd.get("imageUrl") || "").trim();
+  const fileUrl = String(fd.get("fileUrl") || "").trim();
+  const data = {
+    name: String(fd.get("name") || "").trim(),
+    category: String(fd.get("category") || ""),
+    image: pendingImage ?? (urlVal || old?.image || ""),
+    description: String(fd.get("description") || "").trim(),
+    gated: fd.get("gated") === "on"
+  };
+  if (!data.name || !data.description) { toast("Điền tên và mô tả", "warn"); return; }
+  if (!data.category) { toast("Chọn danh mục, hoặc tạo danh mục mới ở mục Danh mục", "warn"); return; }
+  if (!/^https?:\/\//.test(fileUrl)) { toast("Link tải file gốc phải bắt đầu bằng http", "warn"); return; }
+  if (data.image.length > MAX_IMAGE_CHARS) { toast("Ảnh quá lớn", "warn"); return; }
+  try {
+    const savedId = await api.saveTool(data, id, old?.createdAt);
+    await api.saveFile(savedId, fileUrl);
     ui.editId = null;
+    pendingImage = null;
     toast(id ? "Đã cập nhật công cụ" : "Đã thêm công cụ", "ok");
   } catch (e) {
     toast(e.message || "Không lưu được công cụ", "error");
+  }
+}
+
+async function addAdminForm(form) {
+  const fd = new FormData(form);
+  const uid = String(fd.get("uid") || "").trim();
+  const email = String(fd.get("email") || "").trim().slice(0, 120);
+  if (!/^[A-Za-z0-9]{6,128}$/.test(uid)) { toast("UID không hợp lệ", "warn"); return; }
+  try {
+    await api.addAdmin(uid, email);
+    form.reset();
+    toast("Đã thêm admin", "ok");
+  } catch (e) {
+    toast(e.message || "Không thêm được admin", "error");
   }
 }
 
@@ -1083,6 +1265,8 @@ async function authForm(kind, form) {
 
 // ===================== SỰ KIỆN =====================
 function onClick(e) {
+  if (e.target.closest("#burger")) { toggleMenu(); return; }
+  if (e.target.closest("#menu a") || !e.target.closest(".topbar")) closeMenu();
   const el = e.target.closest("[data-action],[data-cat],[data-mode]");
   if (!el) return;
   const d = el.dataset;
@@ -1097,7 +1281,6 @@ function onClick(e) {
   const actions = {
     download: () => startDownload(d.id),
     save: () => { toggleSave(d.id); render(); },
-    reveal: () => reveal(d.id),
     logout: async () => { await api.signOut(); toast("Đã đăng xuất"); },
     google: async () => {
       try {
@@ -1114,6 +1297,7 @@ function onClick(e) {
     },
     edit: () => {
       ui.editId = d.id;
+      pendingImage = null;
       render();
       document.querySelector('[data-form="tool"]')?.scrollIntoView({ behavior: "smooth", block: "start" });
     },
@@ -1146,7 +1330,28 @@ function onClick(e) {
         toast("Đã gỡ quyền admin", "ok");
       } catch (err) { toast(err.message || "Không gỡ được", "error"); }
     },
-    "reset-form": () => { ui.editId = null; render(); },
+    "delete-category": () => openModal(`
+      <h3>Xóa danh mục này?</h3>
+      <p>Công cụ đang dùng danh mục này vẫn giữ tên cũ, nhưng không thể chọn danh mục này cho công cụ mới.</p>
+      <div class="actions" style="justify-content:flex-end">
+        <button class="btn btn-ghost" type="button" data-action="close-modal">Hủy</button>
+        <button class="btn btn-danger" type="button" data-action="do-delete-category" data-id="${esc(d.id)}">Xóa</button>
+      </div>`),
+    "do-delete-category": async () => {
+      try {
+        await api.deleteCategory(d.id);
+        closeModal();
+        toast("Đã xóa danh mục", "ok");
+      } catch (err) { toast(err.message || "Không xóa được", "error"); }
+    },
+    "clear-image": () => {
+      pendingImage = "";
+      const img = $("#imgPreview");
+      if (img) { img.removeAttribute("src"); img.hidden = true; }
+      const u = document.querySelector('input[name="imageUrl"]');
+      if (u) u.value = "";
+    },
+    "reset-form": () => { ui.editId = null; pendingImage = null; render(); },
     "close-modal": closeModal
   };
   actions[d.action]?.();
@@ -1164,6 +1369,10 @@ function onSubmit(e) {
     authForm(kind, form);
   } else if (kind === "feedback") {
     sendFeedbackForm(form);
+  } else if (kind === "redeem") {
+    redeemFromForm(form);
+  } else if (kind === "category") {
+    addCategoryForm(form);
   } else if (kind === "admin") {
     addAdminForm(form);
   } else if (kind === "tool") {
@@ -1179,6 +1388,7 @@ function onInput(e) {
 }
 
 function onChange(e) {
+  if (e.target.name === "imageFile") handleImagePick(e.target);
   if (e.target.name === "sort" && e.target.closest(".toolbar")) {
     ui.sort = e.target.value;
     paintGrid();
@@ -1192,7 +1402,7 @@ async function boot() {
   document.addEventListener("submit", onSubmit);
   document.addEventListener("input", onInput);
   document.addEventListener("change", onChange);
-  document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { closeModal(); closeMenu(); } });
   window.addEventListener("hashchange", render);
   render();
 
@@ -1211,12 +1421,12 @@ async function boot() {
     return;
   }
 
+  startCategoriesListener();
   api.onAuth(u => {
     user = u;
     watchAdminStatus();
     startToolsListener();
     render();
-    ensureFeedback();
   });
 }
 

@@ -1,39 +1,58 @@
 # Kho Công Cụ
 
-Web chia sẻ công cụ, toàn bộ giao diện nằm trong một file `index.html`. Dữ liệu lưu trên Firebase project `tdmtools-d9e62`.
+Web chia sẻ công cụ, giao diện nằm trong `index.html`. Dữ liệu trên Firebase project `tdmtools-d9e62`. Phần lấy key chạy trên Google Apps Script (`Code.gs`).
 
 ## Cấu trúc thư mục
 
-- `index.html`: HTML, CSS và JavaScript của web. Có sẵn favicon và logo nhúng trực tiếp.
-- `firestore.rules`: Security Rules để dán vào Firebase Console.
-- `favicon.svg`, `favicon.ico`, `favicon-32.png`, `favicon-192.png`: favicon cho các trình duyệt.
-- `apple-touch-icon.png`: icon khi thêm vào màn hình chính iPhone.
-- `icon-512.png`: icon lớn cho PWA hoặc ảnh chia sẻ.
-- `logo.svg`, `logo.png`: logo ngang có chữ, dùng trên nền tối.
+- `index.html`: giao diện, toàn bộ HTML, CSS, JavaScript.
+- `Code.gs`: Apps Script, tạo link Link4M, cấp key, đổi key lấy link file.
+- `firestore.rules`: Security Rules cho Firestore.
+- Các file icon và logo.
 
-## Quản lý admin
+## Dữ liệu
 
-Danh sách admin nằm trong collection `admins` của Firestore. Mỗi document có ID là UID của một admin. Không cần sửa code hay deploy lại khi thêm hoặc gỡ admin.
+- `tools`: thông tin hiển thị (tên, danh mục, ảnh, mô tả, `gated`). Không chứa link file.
+- `files`: link file gốc, mỗi document có ID là ID công cụ. Chỉ admin và Apps Script đọc được, trừ công cụ không gated.
+- `admins`: danh sách admin, mỗi document có ID là UID.
+- `feedback`: tin nhắn từ trang Liên hệ.
 
-Cách thêm admin:
-1. Admin mới đăng ký tài khoản trên web, vào trang **Tài khoản** và bấm **Sao chép UID**.
-2. Đăng nhập bằng tài khoản admin hiện có, vào `#/admin` và dán UID vào mục **Quản lý admin**.
+`gated = true`: người dùng phải vượt Link4M và nhập key. `gated = false`: bấm là tải trực tiếp.
 
-Admin đầu tiên phải thêm trực tiếp trong Firebase Console, vì chưa có admin nào để thêm người khác:
-1. Firestore Database → Data → **Start collection**, đặt tên `admins`.
-2. Document ID: dán UID của bạn. Thêm field `email` (kiểu string) nếu muốn ghi chú.
+## Cấu hình Apps Script
 
-Trang admin nằm ở `#/admin`, ví dụ `https://tên-miền-của-bạn/#/admin`.
+1. Vào script.google.com, tạo project mới, dán nội dung `Code.gs`.
+2. Project Settings → **Script properties**, thêm ba thuộc tính:
+   - `LINK4M_API_KEY`: API key Link4M.
+   - `SA_EMAIL`: `client_email` trong file JSON của service account (bước dưới).
+   - `SA_KEY`: `private_key` trong cùng file JSON, giữ nguyên các ký tự `\n`.
+3. Lấy service account: Firebase Console → Project settings → **Service accounts** → **Generate new private key**. Mở file JSON vừa tải, lấy hai trường trên. Không gửi file này cho ai hoặc đưa vào code.
+4. Deploy → New deployment → loại **Web app**. Execute as: **Me**. Who has access: **Anyone**. Bấm Deploy, rồi copy URL có dạng `https://script.google.com/macros/s/.../exec`.
+5. Dán URL đó vào `GAS_URL` trong `index.html`.
 
-## Triển khai
+Mỗi lần sửa `Code.gs`, phải Deploy lại (Manage deployments → Edit → New version), URL không đổi.
 
-1. Làm bước "Admin đầu tiên" ở trên.
-2. Trong Firebase Console, bật Authentication với Email/Password và Google. Thêm domain hosting vào mục Authorized domains.
-3. Dán nội dung `firestore.rules` vào tab Rules của Firestore rồi publish.
-4. Upload thư mục lên Vercel hoặc Netlify. Không cần biến môi trường.
+## Cấu hình Firebase
 
-Kho công cụ ban đầu trống. Thêm công cụ đầu tiên ở trang `#/admin`.
+1. Authentication → Sign-in method: bật Email/Password và Google.
+2. Authentication → Settings → Authorized domains: thêm domain Vercel của bạn.
+3. Firestore → Rules: dán nội dung `firestore.rules`, Publish.
+4. Admin đầu tiên: Firestore → Data → tạo collection `admins`, Document ID là UID của bạn.
 
-## Lưu ý bảo mật
+## Chuyển dữ liệu cũ
 
-Bước vượt Link4M chỉ là lớp kiểm tra phía trình duyệt, không chặn tuyệt đối được. Lớp bảo vệ thật là Firestore Rules: khách chưa đăng nhập không đọc được collection `tools`, và chỉ admin (người có document trong `admins`) mới được thêm, sửa, xóa công cụ và xem phản hồi.
+Các công cụ tạo trước đây có `fileLink` và `link4m` trong `tools`. Vào `#/admin`, bấm **Sửa** rồi **Lưu công cụ** cho từng công cụ. Khi đó link được chuyển sang `files`, và các trường cũ bị xóa. Rules mới không cho đọc các trường cũ nên nên làm bước này ngay.
+
+## Luồng lấy key
+
+1. Người dùng bấm **Vượt link lấy key**. Web gọi `start`, Apps Script tạo link Link4M và mở ở tab mới.
+2. Người dùng vượt quảng cáo và captcha của Link4M. Link4M chuyển về `unlock` của Apps Script, trang này hiện key.
+3. Người dùng quay lại trang chủ, dán key vào ô nhập key, bấm **Lấy link tải**. Web gọi `redeem`, Apps Script trả về link file.
+
+Key dùng một lần và hết hạn sau 1 giờ. Mỗi phiên chỉ cấp một key. Phiên không lưu lâu dài: nếu Apps Script xóa cache, người dùng đang chờ key phải bắt đầu lại.
+
+## Lưu ý
+
+- Kiểm tra đăng nhập ở web chỉ là lớp giao diện. Apps Script không biết ai đang đăng nhập Firebase, nên ai có URL GAS vẫn gọi được `start` và `redeem`. Lớp bảo vệ thực sự cho link file là Firestore Rules và việc Apps Script chỉ trả link sau khi key hợp lệ.
+- Key và phiên lưu trong CacheService của Apps Script, không phải database. Khi cache bị xóa, key cũ mất hiệu lực.
+- Apps Script có giới hạn số lần gọi UrlFetchApp mỗi ngày. Nếu lượng truy cập lớn, cần xem lại quota.
+- Không đưa API key Link4M, file JSON service account hay URL `files` vào chat hoặc code.
