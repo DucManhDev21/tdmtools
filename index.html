@@ -212,6 +212,16 @@ main#app{flex:1;padding:28px 0 64px}
 .cd{font-variant-numeric:tabular-nums}
 .section-line{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
 .section-line h2{margin:0}
+.keystage{position:relative;overflow:hidden;display:grid;gap:14px;padding:20px;border-radius:22px;background:linear-gradient(150deg,rgba(94,234,212,.13),rgba(255,255,255,.02) 55%,rgba(245,201,138,.06));border:1px solid rgba(94,234,212,.3);animation:fadeUp .45s var(--ease) both}
+.keystage::before{content:"";position:absolute;right:-50px;bottom:-70px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(94,234,212,.22),transparent 70%);pointer-events:none}
+.ks-top{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative}
+.ks-label{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.ks-timer{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid var(--line);font-weight:800;color:var(--warm);font-size:15px}
+.ks-timer svg{width:16px;height:16px}
+.ks-text{margin:0;color:var(--soft);font-size:14px;position:relative}
+.keystage .keyform{display:grid;grid-template-columns:1fr;gap:10px;position:relative}
+.keystage .keyin{font:800 20px ui-monospace,Menlo,monospace;letter-spacing:.22em;min-height:56px;text-align:center;background:rgba(5,8,14,.75);border-color:rgba(94,234,212,.35)}
+.keystage .keyform .btn{min-height:50px;width:100%}
 
 /* Tài khoản */
 .auth{max-width:440px;margin:20px auto 0;padding:clamp(24px,4vw,34px)}
@@ -865,13 +875,17 @@ function actionHTML(t, pend) {
   if (!t.gated) {
     return `<button class="btn btn-primary btn-block btn-lg" type="button" data-action="download" data-id="${esc(t.id)}">${ICON.download}<span>Tải ngay</span></button>`;
   }
-  const getBtn = pend
-    ? `<button class="btn btn-ghost btn-block btn-lg" type="button" disabled>${ICON.clock}<span>Đang chờ key · <span class="cd" data-until="${pend.ts + PENDING_TTL}">--:--</span></span></button>`
-    : `<button class="btn btn-primary btn-block btn-lg" type="button" data-action="download" data-id="${esc(t.id)}">${ICON.key}<span>Lấy key</span></button>`;
-  const hint = pend
-    ? `Key còn hiệu lực <span class="cd" data-until="${pend.ts + PENDING_TTL}">--:--</span>. Dán key vào ô bên dưới.`
-    : "Đã có key? Dán vào ô bên dưới để mở link tải.";
-  return `${getBtn}<div class="keybox"><p class="kv">${hint}</p>${keyFormHTML(t)}</div>`;
+  if (!pend) {
+    return `<button class="btn btn-primary btn-block btn-lg" type="button" data-action="download" data-id="${esc(t.id)}">${ICON.key}<span>Lấy key</span></button>`;
+  }
+  return `<div class="keystage">
+    <div class="ks-top">
+      <span class="ks-label">Đang chờ key</span>
+      <span class="ks-timer">${ICON.clock}<span class="cd" data-until="${pend.ts + PENDING_TTL}">--:--</span></span>
+    </div>
+    <p class="ks-text">Vượt link Link4M xong, copy key hiện trên trang đó rồi dán vào ô bên dưới.</p>
+    ${keyFormHTML(t)}
+  </div>`;
 }
 
 function viewDetail(id) {
