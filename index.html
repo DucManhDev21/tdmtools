@@ -435,6 +435,79 @@ a.row:hover{background:rgba(255,255,255,.07);transform:translateX(4px)}
 @keyframes pop{from{opacity:0;transform:scale(.92) translateY(10px)}to{opacity:1;transform:none}}
 .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px;padding:0 0 26px;margin-top:20px}
 
+/* ===== Hiệu ứng nâng cao ===== */
+.particles{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.particles i{position:absolute;bottom:-20px;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle,#fff,rgba(94,234,212,.6));box-shadow:0 0 12px rgba(94,234,212,.8);animation:rise linear infinite;opacity:0}
+.particles i:nth-child(1){left:8%;animation-duration:13s;animation-delay:-2s;width:5px;height:5px}
+.particles i:nth-child(2){left:22%;animation-duration:17s;animation-delay:-8s;background:radial-gradient(circle,#fff,rgba(138,180,255,.7));box-shadow:0 0 12px rgba(138,180,255,.8)}
+.particles i:nth-child(3){left:41%;animation-duration:11s;animation-delay:-5s}
+.particles i:nth-child(4){left:58%;animation-duration:19s;animation-delay:-11s;width:4px;height:4px;background:radial-gradient(circle,#fff,rgba(245,201,138,.8));box-shadow:0 0 12px rgba(245,201,138,.8)}
+.particles i:nth-child(5){left:73%;animation-duration:14s;animation-delay:-3s}
+.particles i:nth-child(6){left:86%;animation-duration:16s;animation-delay:-9s;width:7px;height:7px}
+.particles i:nth-child(7){left:31%;animation-duration:21s;animation-delay:-14s;width:3px;height:3px}
+.particles i:nth-child(8){left:64%;animation-duration:12s;animation-delay:-7s;width:4px;height:4px;background:radial-gradient(circle,#fff,rgba(138,180,255,.7))}
+@keyframes rise{0%{transform:translate3d(0,0,0);opacity:0}10%{opacity:.9}50%{transform:translate3d(18px,-50vh,0)}90%{opacity:.6}100%{transform:translate3d(-12px,-110vh,0);opacity:0}}
+
+/* Thẻ tilt theo chuột */
+.card{transform-style:preserve-3d;will-change:transform}
+.card:hover{transform:perspective(900px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg)) translateY(-6px)}
+.card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:radial-gradient(260px circle at var(--gx,50%) var(--gy,0%),rgba(94,234,212,.55),transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover::after{opacity:1}
+.card{position:relative}
+
+/* Khối danh mục nổi bật */
+.ctiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.ctile{padding:20px;display:grid;gap:6px;position:relative;overflow:hidden;transition:transform .45s var(--spring),border-color .3s,box-shadow .4s}
+.ctile::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 100% 0%,hsl(var(--h) 80% 60% / .18),transparent 60%);opacity:.8;transition:opacity .4s;pointer-events:none}
+.ctile:hover{transform:translateY(-6px);border-color:hsl(var(--h) 80% 70% / .45);box-shadow:0 24px 50px -28px hsl(var(--h) 80% 50% / .6)}
+.ctile:hover .ctile-ic{transform:rotate(-10deg) scale(1.1)}
+.ctile-ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:hsl(var(--h) 70% 60% / .16);color:hsl(var(--h) 85% 78%);transition:transform .5s var(--spring);position:relative}
+.ctile-ic svg{width:21px;height:21px}
+.ctile b{font-size:15.5px;position:relative;margin-top:6px}
+.ctile small{color:var(--muted);font-size:13px;position:relative}
+
+/* Chữ và nút */
+.eyebrow::before{animation:lineGrow 1.2s var(--ease) both}
+@keyframes lineGrow{from{transform:scaleX(0);transform-origin:left}to{transform:scaleX(1)}}
+.btn-primary::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:shine 3.8s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.btn-primary:hover{animation:none}
+.lock-chip,.tag{transition:transform .3s var(--spring)}
+.lock-chip:hover,.tag:hover{transform:scale(1.06)}
+.stat-ic{animation:softPulse 4s ease-in-out infinite}
+@keyframes softPulse{0%,100%{box-shadow:0 0 0 0 rgba(94,234,212,0)}50%{box-shadow:0 0 0 8px rgba(94,234,212,.08)}}
+.hero h1,.intro-hero h1,.kp-hero h1{animation:titleIn .9s var(--ease) both}
+@keyframes titleIn{from{opacity:0;letter-spacing:.06em;filter:blur(6px)}to{opacity:1;letter-spacing:-.03em;filter:none}}
+.section-head h2{position:relative}
+.section-head h2::after{content:"";display:block;width:0;height:2px;margin-top:6px;border-radius:2px;background:linear-gradient(90deg,var(--accent),transparent);animation:underline 1s .3s var(--ease) forwards}
+@keyframes underline{to{width:64px}}
+
+/* Nút nhạc nền */
+.music-btn{position:fixed;left:16px;bottom:16px;z-index:50;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 14px;border-radius:999px;cursor:pointer;font-weight:700;font-size:13.5px;color:var(--soft);transition:transform .35s var(--spring),border-color .3s,color .3s;border:1px solid var(--line)}
+.music-btn:hover{transform:translateY(-3px);border-color:var(--line-2);color:var(--text)}
+.music-btn .eq{display:inline-flex;align-items:flex-end;gap:3px;height:16px}
+.music-btn .eq i{display:block;width:3px;height:4px;border-radius:2px;background:var(--muted);transition:background .3s}
+.music-btn.playing .eq i{background:var(--accent);animation:eqBar 1s ease-in-out infinite}
+.music-btn.playing .eq i:nth-child(2){animation-delay:.15s}
+.music-btn.playing .eq i:nth-child(3){animation-delay:.3s}
+.music-btn.playing .eq i:nth-child(4){animation-delay:.45s}
+@keyframes eqBar{0%,100%{height:4px}50%{height:16px}}
+@media (max-width:600px){.music-btn .music-label{display:none}.music-btn{padding:0 14px}}
+
+/* Thanh trên: viền ánh sáng chạy */
+.nav{position:relative}
+.nav::after{content:"";position:absolute;left:12%;right:12%;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);background-size:200% 100%;animation:navGlow 4s linear infinite;opacity:.6;pointer-events:none}
+@keyframes navGlow{to{background-position:200% 0}}
+
+/* Loading skeleton */
+.skel{position:relative;overflow:hidden;background:rgba(255,255,255,.04);border-radius:var(--r);aspect-ratio:16/12}
+.skel::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.08),transparent);transform:translateX(-100%);animation:shimmer 1.6s ease-in-out infinite}
+@keyframes shimmer{to{transform:translateX(100%)}}
+
+@media (prefers-reduced-motion: reduce){
+  .particles,.blob,.music-btn .eq i{display:none}
+}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
 }
@@ -504,6 +577,10 @@ a.row:hover{background:rgba(255,255,255,.07);transform:translateX(4px)}
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <div class="modal-root" id="modal"></div>
+<button class="music-btn glass" id="musicBtn" type="button" aria-pressed="false" aria-label="Bật hoặc tắt nhạc nền">
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span class="music-label">Nhạc nền</span>
+</button>
 
 <script type="module">
 // ===================== CẤU HÌNH =====================
@@ -522,11 +599,14 @@ const firebaseConfig = {
 const GAS_URL = "https://script.google.com/macros/s/AKfycbymO1WyfKIEChdB3hn3qiPr7d29-xPL37Kh7lR0xoLSqo0IceZRh8CAIy7obIF9zajtxA/exec";
 
 const CONTACT = {
-  email: "hello@example.com",
-  telegram: "https://t.me/your_handle",
-  facebook: "https://facebook.com/your.page",
-  github: "https://github.com/your-account"
+  email: "tranvanmanhbg123bg@gmail.com",
+  tiktok: "@ducmanhhhhhhhhhh",
+  tiktokUrl: "https://www.tiktok.com/@ducmanhhhhhhhhhh"
 };
+
+// Nhạc nền: để trống thì web tự tạo nhạc ambient bằng Web Audio.
+// Nếu muốn dùng bản nhạc riêng, dán link file .mp3 (công khai) vào đây.
+const MUSIC_URL = "";
 
 const FB_SDK = "https://www.gstatic.com/firebasejs/10.12.2";
 const FIREBASE_READY = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
@@ -1006,6 +1086,7 @@ function viewHome() {
   const cats = CATEGORIES.slice(0, 8);
   return `
   <section class="hero glass page">
+    <div class="particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">Kho công cụ</p>
@@ -1036,6 +1117,7 @@ function viewHome() {
     <div class="how-card glass" style="--i:2"><div class="how-n">3</div><h3>Dán key và tải</h3><p>Dán key vào trang chờ key, bấm lấy link tải. Key chỉ dùng một lần và hết hạn sau 30 phút.</p></div>
   </div>
 
+  ${categoryTilesHTML()}
   <div class="section-head">
     <h2>Mới cập nhật</h2>
     <a class="link-more" href="#/cong-cu">Xem tất cả ${ICON.arrow}</a>
@@ -1043,6 +1125,20 @@ function viewHome() {
   ${st ?? (list.length
     ? `<div class="grid reveal">${list.slice(0, 6).map((t, i) => cardHTML(t, i)).join("")}</div>`
     : `<p class="empty">Chưa có công cụ nào.</p>`)}`;
+}
+
+function categoryTilesHTML() {
+  if (!CATEGORIES.length) return "";
+  const items = CATEGORIES.map((c, i) => {
+    const n = (tools || []).filter(t => t.category === c).length;
+    return `<a class="ctile glass" style="--i:${i};--h:${hueOf(c)}" href="#/cong-cu?cat=${enc(c)}">
+      <span class="ctile-ic">${ICON.layers}</span>
+      <b>${esc(c)}</b>
+      <small>${n} công cụ</small>
+    </a>`;
+  }).join("");
+  return `<div class="section-head"><h2>Danh mục nổi bật</h2><a class="link-more" href="#/cong-cu">Tất cả danh mục ${ICON.arrow}</a></div>
+  <div class="ctiles stagger">${items}</div>`;
 }
 
 function cardHTML(t, i = 0) {
@@ -1166,7 +1262,40 @@ function viewDetail(id) {
         <span class="fine">Quét virus trước khi mở file.</span>
       </div>
     </div>
-  </article>`;
+  </article>
+  ${detailExtraHTML(t)}`;
+}
+
+function detailExtraHTML(t) {
+  const related = (tools || []).filter(x => x.id !== t.id && x.category === t.category).slice(0, 3);
+  const prep = [
+    ["Quét virus", "Kiểm tra file bằng phần mềm diệt virus trước khi mở."],
+    ["Đọc mô tả", "Xem kỹ mô tả để biết công cụ cần hệ điều hành hoặc phần mềm nào đi kèm."],
+    ["Sao lưu", "Với công cụ thay đổi cài đặt hệ thống, hãy sao lưu dữ liệu quan trọng trước."]
+  ];
+  const howto = [
+    ["Tải về", t.gated ? "Lấy key, vượt link Link4M, rồi nhập key để nhận link file." : "Bấm Tải ngay, file sẽ mở ở tab mới."],
+    ["Giải nén nếu cần", "Nếu file là nén (zip, rar), giải nén vào thư mục riêng trước khi dùng."],
+    ["Làm theo mô tả", "Đọc phần hướng dẫn trong mô tả hoặc trong chính công cụ để thao tác đúng."]
+  ];
+  return `
+  <div class="section-head page"><h2>Trước khi bắt đầu</h2></div>
+  <div class="feature-grid">
+    ${prep.map(([h, p], i) => `<div class="feature glass" style="--i:${i}"><span class="feature-ic">${ICON.shield2}</span><h3>${h}</h3><p>${p}</p></div>`).join("")}
+  </div>
+
+  <div class="section-head"><h2>Cách dùng nhanh</h2></div>
+  <div class="timeline">
+    ${howto.map(([h, p], i) => `
+      <div class="tl-item" style="--i:${i}">
+        <div class="tl-dot">${i + 1}</div>
+        <div class="tl-body glass"><h3>${h}</h3><p>${p}</p></div>
+      </div>`).join("")}
+  </div>
+
+  ${related.length ? `
+  <div class="section-head"><h2>Công cụ cùng danh mục</h2><a class="link-more" href="#/cong-cu?cat=${enc(t.category)}">Xem thêm ${ICON.arrow}</a></div>
+  <div class="grid">${related.map((x, i) => cardHTML(x, i)).join("")}</div>` : ""}`;
 }
 
 // Tải: công cụ thường mở link trực tiếp; công cụ có key tạo link Link4M qua Apps Script
@@ -1451,6 +1580,14 @@ function viewGuide() {
       </div>`).join("")}
   </div>
 
+  <div class="section-head"><h2>Thuật ngữ</h2></div>
+  <div class="feature-grid">
+    <div class="feature glass" style="--i:0"><span class="feature-ic">${ICON.shield2}</span><h3>Link4M</h3><p>Dịch vụ rút gọn link có bước vượt quảng cáo và xác minh. Kho dùng Link4M làm bước trung gian trước khi cấp key.</p></div>
+    <div class="feature glass" style="--i:1"><span class="feature-ic">${ICON.key}</span><h3>Key</h3><p>Mã ngắn được cấp sau khi vượt link. Dùng để mở link file của đúng một công cụ, chỉ một lần.</p></div>
+    <div class="feature glass" style="--i:2"><span class="feature-ic">${ICON.clock}</span><h3>Phiên chờ key</h3><p>Khoảng thời gian 30 phút kể từ lúc bạn bấm Lấy key. Trong thời gian này, công cụ đó không cấp key mới.</p></div>
+    <div class="feature glass" style="--i:3"><span class="feature-ic">${ICON.download}</span><h3>Tải trực tiếp</h3><p>Công cụ không cần key. Bấm là file mở ngay, không qua bước vượt link.</p></div>
+  </div>
+
   <div class="section-head"><h2>Câu hỏi thường gặp</h2></div>
   <div class="faq">
     ${faqs.map(([q, a]) => `<details class="glass"><summary>${q}</summary><div class="ans">${a}</div></details>`).join("")}
@@ -1549,10 +1686,8 @@ function viewContact() {
     <section class="glass pad page">
       <h2>Kênh khác</h2>
       <div class="list">
-        ${socialRow("Email", CONTACT.email, `mailto:${CONTACT.email}`)}
-        ${socialRow("Telegram", CONTACT.telegram.replace(/^https?:\/\//, ""), CONTACT.telegram)}
-        ${socialRow("Facebook", CONTACT.facebook.replace(/^https?:\/\//, ""), CONTACT.facebook)}
-        ${socialRow("GitHub", CONTACT.github.replace(/^https?:\/\//, ""), CONTACT.github)}
+        ${socialRow("Gmail", CONTACT.email, `mailto:${CONTACT.email}`)}
+        ${socialRow("TikTok", CONTACT.tiktok, CONTACT.tiktokUrl)}
       </div>
     </section>
     <section class="glass pad page" style="animation-delay:.08s">
@@ -1934,6 +2069,140 @@ async function authForm(kind, form) {
   }
 }
 
+// ===================== NHẠC NỀN =====================
+// Trình duyệt chặn phát âm thanh khi chưa có thao tác của người dùng,
+// nên web sẽ tự bắt đầu phát ngay sau lần chạm, bấm hoặc nhấn phím đầu tiên.
+const CHORDS = [
+  [261.63, 329.63, 392.00, 493.88], // Cmaj7
+  [220.00, 261.63, 329.63, 392.00], // Am7
+  [174.61, 220.00, 261.63, 329.63], // Fmaj7
+  [196.00, 246.94, 293.66, 392.00]  // G
+];
+const music = {
+  on: localStorage.getItem("kct_music") !== "off",
+  ctx: null, audio: null, nodes: null, timer: null, playing: false
+};
+
+function paintMusicBtn() {
+  const btn = $("#musicBtn");
+  if (!btn) return;
+  btn.classList.toggle("playing", music.playing);
+  btn.setAttribute("aria-pressed", String(music.on && music.playing));
+  btn.querySelector(".music-label").textContent = !music.on
+    ? "Nhạc đang tắt"
+    : music.playing ? "Đang phát nhạc" : "Chạm để bật nhạc";
+}
+
+function buildAmbient(ctx) {
+  const gain = ctx.createGain();
+  gain.gain.value = 0;
+  gain.gain.linearRampToValueAtTime(0.055, ctx.currentTime + 4);
+  gain.connect(ctx.destination);
+
+  const filter = ctx.createBiquadFilter();
+  filter.type = "lowpass";
+  filter.frequency.value = 1300;
+  filter.Q.value = 0.6;
+  filter.connect(gain);
+
+  const oscs = CHORDS[0].map((f, k) => {
+    const o = ctx.createOscillator();
+    o.type = k % 2 ? "triangle" : "sine";
+    o.frequency.value = f;
+    const g = ctx.createGain();
+    g.gain.value = 0.2;
+    o.connect(g).connect(filter);
+    o.start();
+    return o;
+  });
+
+  const lfo = ctx.createOscillator();
+  lfo.frequency.value = 0.08;
+  const lfoGain = ctx.createGain();
+  lfoGain.gain.value = 320;
+  lfo.connect(lfoGain).connect(filter.frequency);
+  lfo.start();
+
+  let idx = 0;
+  const timer = setInterval(() => {
+    idx = (idx + 1) % CHORDS.length;
+    oscs.forEach((o, k) => o.frequency.setTargetAtTime(CHORDS[idx][k], ctx.currentTime, 1.8));
+  }, 7000);
+
+  music.nodes = { gain, oscs, lfo };
+  music.timer = timer;
+  music.playing = true;
+  paintMusicBtn();
+}
+
+function ensureMusic() {
+  if (!music.on || music.playing) return;
+  if (MUSIC_URL) {
+    if (!music.audio) {
+      music.audio = new Audio(MUSIC_URL);
+      music.audio.loop = true;
+      music.audio.volume = 0.35;
+    }
+    music.audio.play()
+      .then(() => { music.playing = true; paintMusicBtn(); })
+      .catch(() => paintMusicBtn());
+    return;
+  }
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  if (!music.ctx) music.ctx = new AC();
+  const ctx = music.ctx;
+  if (ctx.state === "running") { buildAmbient(ctx); return; }
+  ctx.resume().then(() => {
+    if (ctx.state === "running" && music.on && !music.playing) buildAmbient(ctx);
+  }).catch(() => paintMusicBtn());
+}
+
+function stopMusic() {
+  music.playing = false;
+  if (music.audio) music.audio.pause();
+  if (music.nodes) {
+    const { gain, oscs, lfo } = music.nodes;
+    const ctx = music.ctx;
+    gain.gain.setTargetAtTime(0, ctx.currentTime, 0.5);
+    setTimeout(() => {
+      oscs.forEach(o => { try { o.stop(); } catch {} });
+      try { lfo.stop(); } catch {}
+    }, 1500);
+    music.nodes = null;
+  }
+  clearInterval(music.timer);
+  paintMusicBtn();
+}
+
+function toggleMusic() {
+  music.on = !music.on;
+  localStorage.setItem("kct_music", music.on ? "on" : "off");
+  if (music.on) ensureMusic(); else stopMusic();
+  paintMusicBtn();
+}
+
+// Hiệu ứng nghiêng thẻ theo vị trí chuột
+function bindTilt() {
+  document.addEventListener("pointermove", e => {
+    const c = e.target.closest && e.target.closest(".card");
+    if (!c) return;
+    const r = c.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    c.style.setProperty("--tx", ((0.5 - y) * 8).toFixed(2) + "deg");
+    c.style.setProperty("--ty", ((x - 0.5) * 10).toFixed(2) + "deg");
+    c.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
+    c.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
+  }, { passive: true });
+  document.addEventListener("pointerout", e => {
+    const c = e.target.closest && e.target.closest(".card");
+    if (!c || c.contains(e.relatedTarget)) return;
+    c.style.setProperty("--tx", "0deg");
+    c.style.setProperty("--ty", "0deg");
+  }, { passive: true });
+}
+
 // ===================== SỰ KIỆN =====================
 function onClick(e) {
   // Hiệu ứng gợn sáng theo vị trí chuột trên nút
@@ -1944,6 +2213,7 @@ function onClick(e) {
     btn.style.setProperty("--ry", `${e.clientY - r.top}px`);
   }
 
+  if (e.target.closest("#musicBtn")) { toggleMusic(); return; }
   if (e.target.closest("#burger")) { toggleDrawer(); return; }
   if (e.target.closest("#drawerClose") || e.target.closest("#scrim")) { closeDrawer(); return; }
   if (e.target.closest("#drawer a")) closeDrawer();
@@ -2088,6 +2358,12 @@ async function boot() {
   });
   window.addEventListener("hashchange", render);
   setInterval(tick, 1000);
+  bindTilt();
+  ["pointerdown", "keydown", "touchstart", "wheel"].forEach(ev =>
+    document.addEventListener(ev, ensureMusic, { once: true, passive: true })
+  );
+  ensureMusic();
+  paintMusicBtn();
   setTimeout(() => document.body.classList.add("ready"), 10000); // không để màn hình chờ kẹt mãi
   render();
 
