@@ -9,45 +9,66 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23111827'/%3E%3Cpath d='M24 17V13q0-3.5 3.5-3.5h9q3.5 0 3.5 3.5v4' fill='none' stroke='%23fff' stroke-opacity='.8' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='14' y='24' width='36' height='25' rx='6' fill='%23fff' fill-opacity='.12' stroke='%23fff' stroke-opacity='.45' stroke-width='1.5'/%3E%3Crect x='10' y='17' width='44' height='10' rx='5' fill='%23fff'/%3E%3Ccircle cx='32' cy='35' r='3.2' fill='%235eead4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
   --bg:#070A10;--text:#EEF2F7;--soft:#D5DCE6;--muted:#8D9AAE;
-  --line:rgba(255,255,255,.12);--accent:#5EEAD4;--accent-ink:#06201D;--warm:#F5C98A;
-  --r:20px;--ease:cubic-bezier(.2,.7,.2,1);
+  --line:rgba(255,255,255,.1);--line-2:rgba(255,255,255,.16);
+  --accent:#5EEAD4;--accent-ink:#06201D;--warm:#F5C98A;--ok:#7CF2DD;--danger:#F07A7A;
+  --r:22px;--r-sm:14px;--ease:cubic-bezier(.2,.7,.2,1);
 }
 html{-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 button,input,select,textarea{font:inherit;color:inherit}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+p{margin:0 0 10px}
+h1{font-size:clamp(28px,4.6vw,44px);line-height:1.12;letter-spacing:-.025em;margin:8px 0 12px;font-weight:800}
+h2{font-size:19px;margin:0 0 14px;letter-spacing:-.01em;font-weight:700}
+h3{font-size:16px;margin:6px 0 4px;font-weight:700;letter-spacing:-.005em}
+.eyebrow{color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0}
+.lead{color:var(--muted);font-size:16px;max-width:58ch}
+.kv{margin:0;color:var(--muted);font-size:14px}
+.fine{font-size:13px;color:var(--muted)}
+.empty{color:var(--muted);padding:26px;text-align:center;border:1px dashed var(--line-2);border-radius:var(--r);margin:0}
+.center{text-align:center}
 
-/* Nền ánh sáng */
+/* Nền */
 .blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.42;animation:drift 26s var(--ease) infinite alternate}
-.b1{width:560px;height:560px;background:#1D5F5A;top:-180px;left:-120px}
-.b2{width:620px;height:620px;background:#273E68;top:30%;right:-220px;animation-duration:32s}
-.b3{width:460px;height:460px;background:#5A4120;bottom:-160px;left:25%;opacity:.3;animation-duration:38s}
-@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(60px,-40px,0) scale(1.12)}}
-@media (max-width:600px){.blob{filter:blur(60px);opacity:.3}}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.38;animation:drift 26s var(--ease) infinite alternate}
+.b1{width:560px;height:560px;background:#1D5F5A;top:-200px;left:-140px}
+.b2{width:620px;height:620px;background:#273E68;top:28%;right:-240px;animation-duration:32s}
+.b3{width:460px;height:460px;background:#5A4120;bottom:-180px;left:22%;opacity:.26;animation-duration:38s}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(60px,-40px,0) scale(1.1)}}
+@media (max-width:600px){.blob{filter:blur(60px);opacity:.26}}
 
 /* Thẻ kính */
 .glass{
-  background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.025) 60%,rgba(255,255,255,.04));
+  background:linear-gradient(155deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 60%,rgba(255,255,255,.035));
   border:1px solid var(--line);border-radius:var(--r);
   -webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);
-  box-shadow:0 24px 60px -28px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08);
+  box-shadow:0 24px 60px -30px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.07);
 }
-.wrap{width:min(1120px,calc(100% - 32px));margin:0 auto}
+.wrap{width:min(1140px,calc(100% - 32px));margin:0 auto}
 
-/* Thanh điều hướng + hamburger */
+/* Splash loading toàn màn hình */
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg);transition:opacity .5s var(--ease),visibility .5s}
+.splash-inner{display:grid;justify-items:center;gap:16px;text-align:center}
+.splash-inner .logo{width:56px;height:56px;border-radius:18px;filter:drop-shadow(0 12px 24px rgba(94,234,212,.25))}
+.splash-inner p{color:var(--muted);font-size:14px;margin:0}
+body.ready #splash{opacity:0;visibility:hidden}
+.spinner{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.1);border-top-color:var(--accent);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader{display:grid;justify-items:center;gap:14px;padding:64px 0;color:var(--muted);font-size:14px}
+.loader p{margin:0}
+
+/* Thanh điều hướng */
 .topbar{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px)}
 .topbar .wrap{position:relative;padding-top:12px}
-.nav{display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 10px 8px 14px;border-radius:999px;background:rgba(12,16,24,.6)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;flex:none;letter-spacing:-.01em}
+.nav{display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 10px 8px 14px;border-radius:999px;background:rgba(12,16,24,.62)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;letter-spacing:-.015em;flex:none}
 .mark{width:30px;height:30px;flex:none}
 #navAuth{margin-left:auto;flex:none}
 .burger{width:44px;height:44px;flex:none;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);cursor:pointer;display:grid;place-content:center;gap:5px;padding:0;transition:background .25s}
@@ -56,183 +77,184 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
 .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
 .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
-.menu{position:absolute;top:calc(100% + 8px);right:16px;width:min(320px,calc(100% - 32px));padding:8px;display:grid;gap:2px;border-radius:22px;background:rgba(12,16,24,.86);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top right;transition:opacity .25s,transform .35s var(--ease),visibility .35s;box-shadow:0 30px 60px -24px rgba(0,0,0,.9)}
+.menu{position:absolute;top:calc(100% + 8px);right:16px;width:min(300px,calc(100% - 32px));padding:8px;display:grid;gap:2px;border-radius:22px;background:rgba(12,16,24,.9);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top right;transition:opacity .25s,transform .35s var(--ease),visibility .35s;box-shadow:0 30px 60px -24px #000}
 .menu.open{opacity:1;visibility:visible;transform:none}
-.menu a{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 16px;border-radius:14px;color:var(--soft);font-size:16px;font-weight:500;transition:background .25s,color .25s}
+.menu a{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 16px;border-radius:14px;color:var(--soft);font-size:15.5px;font-weight:600;transition:background .25s,color .25s}
 .menu a:hover{background:rgba(255,255,255,.07);color:var(--text)}
 .menu a[aria-current="page"]{background:rgba(94,234,212,.12);color:var(--text)}
 .menu a[aria-current="page"]::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
 
 /* Nút & ô nhập */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:14px;border:1px solid transparent;cursor:pointer;font-weight:600;font-size:15px;transition:transform .25s var(--ease),background .25s,border-color .25s,box-shadow .25s;white-space:nowrap;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:14px;border:1px solid transparent;cursor:pointer;font-weight:700;font-size:15px;transition:transform .25s var(--ease),background .25s,border-color .25s,box-shadow .25s,opacity .25s;white-space:nowrap}
 .btn:active{transform:scale(.97)}
 .btn svg{width:18px;height:18px;flex:none}
-.btn-primary{background:linear-gradient(180deg,#7CF2DD,#4FD6BD);color:var(--accent-ink);box-shadow:0 10px 30px -10px rgba(94,234,212,.6)}
-.btn-primary:hover{box-shadow:0 14px 36px -10px rgba(94,234,212,.75);transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(180deg,#7CF2DD,#4FD6BD);color:var(--accent-ink);box-shadow:0 10px 28px -12px rgba(94,234,212,.7)}
+.btn-primary:hover{box-shadow:0 14px 34px -12px rgba(94,234,212,.8);transform:translateY(-1px)}
 .btn-ghost{background:rgba(255,255,255,.06);border-color:var(--line);color:var(--text)}
 .btn-ghost:hover{background:rgba(255,255,255,.1)}
-.btn-danger{background:rgba(240,122,122,.16);border-color:rgba(240,122,122,.35);color:#FFD2D2}
+.btn-danger{background:rgba(240,122,122,.14);border-color:rgba(240,122,122,.35);color:#FFD2D2}
 .btn-sm{min-height:36px;padding:0 14px;font-size:14px;border-radius:12px}
+.btn-lg{min-height:54px;font-size:16px;border-radius:16px}
 .btn-block{width:100%}
-.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
-input,select,textarea{width:100%;min-height:46px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(5,8,14,.45);outline:none;transition:border-color .25s,box-shadow .25s}
-textarea{min-height:120px;resize:vertical;line-height:1.55}
+.btn:disabled{opacity:.65;cursor:not-allowed;transform:none;box-shadow:none}
+input,select,textarea{width:100%;min-height:46px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(5,8,14,.5);outline:none;transition:border-color .25s,box-shadow .25s}
+textarea{min-height:110px;resize:vertical;line-height:1.55}
 input:focus,select:focus,textarea:focus{border-color:rgba(94,234,212,.55);box-shadow:0 0 0 4px rgba(94,234,212,.12)}
 select option{background:#0c1119;color:var(--text)}
-label{display:grid;gap:8px;font-size:14px;color:var(--muted)}
+label{display:grid;gap:8px;font-size:13.5px;color:var(--muted);font-weight:600}
 .check{display:flex;align-items:center;gap:10px;color:var(--soft)}
 .check input{width:auto;min-height:0}
 
-/* Bố cục */
-main#app{flex:1;padding:36px 0 72px}
+/* Bố cục chung */
+main#app{flex:1;padding:28px 0 64px}
 .page{animation:fadeUp .5s var(--ease) both}
-@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-h1{font-size:clamp(30px,5vw,50px);line-height:1.12;letter-spacing:-.02em;margin:10px 0 14px;font-weight:700}
-h2{font-size:21px;margin:0 0 16px;letter-spacing:-.01em;font-weight:600}
-h3{font-size:17px;margin:8px 0 6px;font-weight:600}
-p{margin:0 0 12px}
-.eyebrow{color:var(--accent);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin:0}
-.lead{color:var(--muted);font-size:17px;max-width:60ch}
-.center{text-align:center}
-.pad{padding:clamp(20px,3vw,28px)}
-.page-head{margin:8px 0 6px}
-.page-head .lead{margin-bottom:0}
-.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:44px 0 18px}
-.section-head h2{margin:0}
-.section-line{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
-.section-line h2{margin:0}
-.link-more{color:var(--accent);font-size:14.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
-.link-more svg{width:16px;height:16px}
-.narrow{max-width:560px;margin:24px auto 0;padding:clamp(24px,5vw,40px)}
-.narrow h1{font-size:clamp(26px,4vw,34px)}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.page-head{margin:6px 0 20px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
 .actions.center{justify-content:center}
+.actions.end{justify-content:flex-end}
 .actions.tight{margin:0;flex-wrap:nowrap}
-.hint{display:flex;align-items:center;gap:8px;color:var(--warm);font-size:14px;margin:0}
-.hint svg{width:16px;height:16px}
-.kv{margin:0;color:var(--muted);font-size:14px;word-break:break-all}
-.fine{font-size:13px;color:var(--muted);margin-top:14px}
-.empty{color:var(--muted);padding:28px;text-align:center;border:1px dashed var(--line);border-radius:var(--r);margin:0}
-.hint-text{font-size:13px;color:var(--muted);margin:-4px 0 0}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:40px 0 16px}
+.section-head h2{margin:0}
+.link-more{color:var(--accent);font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.link-more svg{width:16px;height:16px}
+.narrow{max-width:560px;margin:20px auto 0;padding:clamp(24px,5vw,40px)}
+.narrow h1{font-size:clamp(24px,4vw,32px)}
+.crumbs{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--muted);margin:2px 0 14px}
+.crumbs a:hover{color:var(--text)}
+.pad{padding:clamp(20px,3vw,26px)}
 
 /* Trang chủ */
-.hero{padding:clamp(28px,6vw,64px);position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-80px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(94,234,212,.2),transparent 70%);pointer-events:none}
-.hero h1{margin-top:12px}
-.searchbar{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 18px;border-radius:18px;background:rgba(5,8,14,.5);border:1px solid var(--line);transition:border-color .25s,box-shadow .25s}
+.hero{padding:clamp(24px,5vw,48px);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-90px;top:-100px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(94,234,212,.18),transparent 70%);pointer-events:none}
+.hero-copy{position:relative;max-width:640px}
+.searchbar{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;border-radius:18px;background:rgba(5,8,14,.55);border:1px solid var(--line);margin-top:22px;max-width:640px;position:relative;transition:border-color .25s,box-shadow .25s}
 .searchbar:focus-within{border-color:rgba(94,234,212,.5);box-shadow:0 0 0 4px rgba(94,234,212,.1)}
 .searchbar svg{width:20px;height:20px;color:var(--muted);flex:none}
 .searchbar input{border:0;background:transparent;box-shadow:none;min-height:44px;padding:0 4px;flex:1;min-width:0}
 .searchbar input:focus{box-shadow:none}
-.hero .searchbar{margin-top:28px;max-width:640px}
-.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:32px}
-.stats b{display:block;font-size:24px;letter-spacing:-.01em}
-.stats span{color:var(--muted);font-size:14px}
-.keypanel{margin-top:20px;display:grid;grid-template-columns:1fr 1.1fr;gap:18px;align-items:center}
-.keyform{display:flex;gap:10px}
-.keyform input{text-transform:uppercase;letter-spacing:.1em;font-weight:600}
-.keybox{display:grid;gap:10px;padding:14px;border-radius:16px;background:rgba(5,8,14,.35);border:1px solid var(--line)}
-.keybox .keyform{flex-wrap:wrap}
-.keybox .keyform input{flex:1;min-width:180px}
-.pending{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 18px;margin-bottom:20px}
-.pending b{display:block;font-weight:600}
-.pending small{color:var(--muted);font-size:13px}
-@media (max-width:700px){.keypanel{grid-template-columns:1fr}}
+.cat-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;position:relative}
+.cat-pill{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--soft);font-size:13.5px;font-weight:600;transition:all .25s}
+.cat-pill:hover{background:rgba(94,234,212,.1);border-color:rgba(94,234,212,.3);color:var(--text)}
 
-/* Lưới công cụ */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+/* Thanh chờ key */
+.pstrip{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 16px;margin-bottom:18px;border-radius:18px}
+.pstrip-title{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--warm)}
+.pstrip-title svg{width:16px;height:16px}
+.pitems{display:flex;gap:8px;flex-wrap:wrap}
+.pitem{display:inline-flex;align-items:center;gap:10px;padding:6px 6px 6px 12px;border-radius:999px;background:rgba(245,201,138,.08);border:1px solid rgba(245,201,138,.25);font-size:13.5px}
+.pitem b{font-weight:600}
+.pitem .cd{font-variant-numeric:tabular-nums;font-weight:700;color:var(--warm);background:rgba(0,0,0,.25);padding:3px 10px;border-radius:999px}
+
+/* Thẻ công cụ */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .card{display:flex;flex-direction:column;overflow:hidden;transition:transform .45s var(--ease),border-color .3s,box-shadow .45s}
-.card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.22);box-shadow:0 34px 70px -30px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.1)}
+.card:hover{transform:translateY(-4px);border-color:var(--line-2);box-shadow:0 30px 60px -30px #000}
 .thumb{aspect-ratio:16/10;overflow:hidden;background:#0d131d}
 .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
 .card:hover .thumb img{transform:scale(1.05)}
-.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.card-body p{margin:0;color:var(--muted);font-size:14.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tag{display:inline-flex;align-self:flex-start;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;color:#BFF6EC;background:rgba(94,234,212,.1);border:1px solid rgba(94,234,212,.22)}
-.badge{display:inline-flex;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;color:var(--warm);background:rgba(245,201,138,.1);border:1px solid rgba(245,201,138,.25);margin-left:6px}
+.card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card-body p{margin:0;color:var(--muted);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{display:inline-flex;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;color:#BFF6EC;background:rgba(94,234,212,.09);border:1px solid rgba(94,234,212,.2)}
+.lock-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;color:var(--warm);background:rgba(245,201,138,.08);border:1px solid rgba(245,201,138,.22)}
+.lock-chip svg{width:13px;height:13px}
 .grid.reveal .card{animation:cardIn .6s var(--ease) backwards}
-.grid.reveal .card:nth-child(2){animation-delay:.06s}
-.grid.reveal .card:nth-child(3){animation-delay:.12s}
-.grid.reveal .card:nth-child(4){animation-delay:.18s}
-@keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
-
-/* Spinner */
-.loader{display:grid;justify-items:center;gap:14px;padding:72px 0;color:var(--muted);font-size:14px}
-.loader p{margin:0}
-.spinner{width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,255,255,.12);border-top-color:var(--accent);animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
+.grid.reveal .card:nth-child(2){animation-delay:.05s}
+.grid.reveal .card:nth-child(3){animation-delay:.1s}
+.grid.reveal .card:nth-child(4){animation-delay:.15s}
+.grid.reveal .card:nth-child(5){animation-delay:.2s}
+.grid.reveal .card:nth-child(6){animation-delay:.25s}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 
 /* Trang danh sách */
-.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:24px 0 16px}
-.toolbar .searchbar{flex:1;min-width:220px}
-.toolbar select{width:auto;min-width:170px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;margin-bottom:14px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 14px}
+.toolbar .searchbar{flex:1;min-width:220px;margin-top:0}
+.toolbar select{width:auto;min-width:160px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none;margin-bottom:12px}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);cursor:pointer;font-size:14px;transition:all .25s}
+.chip{flex:none;min-height:36px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);cursor:pointer;font-size:13.5px;font-weight:600;transition:all .25s}
 .chip:hover{color:var(--text)}
 .chip.on{background:var(--text);color:#0B0F16;border-color:transparent}
 
-/* Chi tiết */
-.crumbs{font-size:14px;color:var(--muted);margin:4px 0 16px}
-.crumbs a:hover{color:var(--text)}
-.detail{display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden}
-.detail-img{background:#0d131d}
-.detail-img img{width:100%;height:100%;object-fit:cover;min-height:280px}
-.detail-body{padding:clamp(22px,4vw,40px);display:flex;flex-direction:column;gap:14px}
-.detail-body h1{margin:0;font-size:clamp(26px,3.6vw,38px)}
-.desc{color:var(--soft)}
-.notes{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:var(--muted);font-size:14.5px}
-.notes li{padding-left:18px;position:relative}
-.notes li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.7}
-@media (max-width:820px){.detail{grid-template-columns:1fr}.detail-img img{min-height:0;aspect-ratio:16/10}}
+/* Chi tiết công cụ */
+.detail{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);overflow:hidden}
+.detail-media{background:#0d131d;min-height:280px}
+.detail-media img{width:100%;height:100%;object-fit:cover}
+.detail-info{padding:clamp(22px,4vw,36px);display:flex;flex-direction:column;gap:14px}
+.detail-info h1{margin:0;font-size:clamp(24px,3.4vw,34px)}
+.desc{color:var(--soft);font-size:15px}
+.detail-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+@media (max-width:820px){.detail{grid-template-columns:1fr}.detail-media{min-height:0;aspect-ratio:16/10}}
 
-/* Trạng thái khóa */
-.gate{padding:40px 28px;text-align:center;display:grid;justify-items:center;gap:10px}
-.gate p{color:var(--muted);margin:0 0 10px;max-width:46ch}
-.gate-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid var(--line);margin-bottom:6px}
-.gate-ic svg{width:24px;height:24px;color:var(--accent)}
+/* Các bước lấy key */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line);opacity:.6;transition:opacity .3s,border-color .3s}
+.steps li.active{opacity:1;border-color:rgba(94,234,212,.35);background:rgba(94,234,212,.05)}
+.steps li.done{opacity:.85}
+.steps li > span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:800;font-size:13px;background:rgba(255,255,255,.08);color:var(--soft)}
+.steps li.active > span{background:var(--accent);color:var(--accent-ink)}
+.steps li.done > span{background:rgba(124,242,221,.18);color:var(--ok)}
+.steps svg{width:15px;height:15px}
+.steps b{display:block;font-size:14.5px;font-weight:700}
+.steps small{color:var(--muted);font-size:13px}
+
+/* Khung hành động */
+.panel{display:grid;gap:14px;padding:18px;border-radius:20px;background:rgba(5,8,14,.42);border:1px solid var(--line)}
+.login-cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.login-cta svg{width:22px;height:22px;color:var(--accent);flex:none}
+.login-cta b{display:block;font-weight:700}
+.login-cta small{color:var(--muted);font-size:13px}
+.login-cta .btn{margin-left:auto}
+.keybox{display:grid;gap:10px;padding-top:12px;border-top:1px dashed var(--line-2)}
+.keyform{display:flex;gap:10px;flex-wrap:wrap}
+.keyin{flex:1;min-width:180px;text-transform:uppercase;letter-spacing:.2em;font-weight:800;font-size:16px;text-align:center;font-variant-numeric:tabular-nums}
+.cd{font-variant-numeric:tabular-nums}
+.section-line{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.section-line h2{margin:0}
 
 /* Tài khoản */
-.auth{max-width:440px;margin:24px auto 0;padding:clamp(24px,4vw,34px)}
-.auth h1{font-size:28px;text-align:center}
-.seg{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:14px;background:rgba(5,8,14,.5);border:1px solid var(--line);margin:18px 0 22px}
-.seg button{min-height:40px;border:0;border-radius:11px;background:transparent;color:var(--muted);cursor:pointer;font-weight:600;transition:all .25s}
+.auth{max-width:440px;margin:20px auto 0;padding:clamp(24px,4vw,34px)}
+.auth h1{font-size:26px;text-align:center}
+.seg{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:14px;background:rgba(5,8,14,.5);border:1px solid var(--line);margin:16px 0 20px}
+.seg button{min-height:40px;border:0;border-radius:11px;background:transparent;color:var(--muted);cursor:pointer;font-weight:700;transition:all .25s}
 .seg button[aria-pressed="true"]{background:rgba(255,255,255,.1);color:var(--text)}
 .stack{display:grid;gap:14px}
 .divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;margin:18px 0}
 .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
-.account{display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:start}
-.stack-lg{display:grid;gap:20px}
-.profile{display:flex;gap:14px;align-items:center;margin-bottom:18px}
-.profile h2{margin:0 0 2px;font-size:19px}
-.avatar{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-weight:700;font-size:22px;flex:none;background:linear-gradient(135deg,#7CF2DD,#4F7FD6);color:#06201D}
-.kv-block{display:grid;gap:6px;padding:12px 14px;border-radius:14px;background:rgba(5,8,14,.4);border:1px solid var(--line);margin-bottom:16px;font-size:13px;color:var(--muted)}
+.account{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:start}
+.stack-lg{display:grid;gap:18px}
+.profile{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.profile h2{margin:0 0 2px;font-size:18px}
+.avatar{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-weight:800;font-size:21px;flex:none;background:linear-gradient(135deg,#7CF2DD,#4F7FD6);color:#06201D}
+.kv-block{display:grid;gap:6px;padding:12px 14px;border-radius:14px;background:rgba(5,8,14,.4);border:1px solid var(--line);margin-bottom:14px;font-size:13px;color:var(--muted)}
 .kv-block code{font-size:12.5px;color:var(--text);word-break:break-all}
-.list{display:grid;gap:10px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid var(--line);transition:background .25s}
-a.row:hover{background:rgba(255,255,255,.08)}
+.list{display:grid;gap:8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);transition:background .25s}
+a.row:hover{background:rgba(255,255,255,.07)}
 .row small{color:var(--muted);font-size:13px}
 .row b{font-weight:600}
 .grow{flex:1;min-width:0;display:grid}
-.msg{white-space:pre-wrap;margin:6px 0 0;color:var(--soft);font-size:14.5px}
+.msg{white-space:pre-wrap;margin:6px 0 0;color:var(--soft);font-size:14px}
+.badge{display:inline-flex;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;color:var(--warm);background:rgba(245,201,138,.1);border:1px solid rgba(245,201,138,.25);margin-left:6px;vertical-align:middle}
 
 /* Liên hệ & Admin */
-.contact{display:grid;grid-template-columns:1fr 1.25fr;gap:20px;align-items:start;margin-top:24px}
-.admin{display:grid;gap:20px}
+.contact{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;align-items:start}
+.admin{display:grid;gap:18px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
 .full{grid-column:1/-1}
-.form-grid .actions{justify-content:flex-end}
 .img-field{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
 .img-preview{width:168px;aspect-ratio:16/10;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#0d131d}
 .img-preview[hidden]{display:none}
 .img-actions{display:flex;flex-wrap:wrap;gap:10px}
 .file-btn{cursor:pointer;margin:0}
+.hint-text{font-size:13px;color:var(--muted);margin:-4px 0 0}
 @media (max-width:600px){.img-field{grid-template-columns:1fr}}
 @media (max-width:860px){.account,.contact,.form-grid{grid-template-columns:1fr}}
 
 /* Thông báo, hộp thoại, chân trang */
 .toasts{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);display:grid;gap:10px;z-index:90;width:min(420px,calc(100% - 32px));pointer-events:none}
-.toast{padding:14px 18px;border-radius:16px;font-size:14.5px;background:rgba(14,20,30,.88);border:1px solid var(--line);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 20px 40px -18px rgba(0,0,0,.8);opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s var(--ease)}
+.toast{padding:13px 17px;border-radius:16px;font-size:14px;background:rgba(14,20,30,.92);border:1px solid var(--line);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 20px 40px -18px #000;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s var(--ease)}
 .toast.show{opacity:1;transform:none}
 .toast.ok{border-color:rgba(94,234,212,.4)}
 .toast.warn{border-color:rgba(245,201,138,.4)}
@@ -243,7 +265,7 @@ a.row:hover{background:rgba(255,255,255,.08)}
 .sheet{position:relative;width:min(420px,100%);padding:26px;animation:fadeUp .35s var(--ease) both}
 .sheet p{color:var(--muted)}
 @keyframes fadeIn{from{opacity:0}}
-.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px;padding:0 0 32px}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px;padding:0 0 28px}
 
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
@@ -251,6 +273,21 @@ a.row:hover{background:rgba(255,255,255,.08)}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true">
+  <div class="splash-inner">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><linearGradient id="sp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A2332"/><stop offset="1" stop-color="#090D15"/></linearGradient></defs>
+      <rect width="64" height="64" rx="15" fill="url(#sp)"/>
+      <path d="M24 17V13q0-3.5 3.5-3.5h9q3.5 0 3.5 3.5v4" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+      <rect x="14" y="24" width="36" height="25" rx="6" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/>
+      <rect x="10" y="17" width="44" height="10" rx="5" fill="#fff" fill-opacity=".92"/>
+      <circle cx="32" cy="35" r="3.2" fill="#5EEAD4"/>
+    </svg>
+    <span class="spinner"></span>
+    <p>Đang tải kho công cụ…</p>
+  </div>
+</div>
+
 <div class="blobs" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
 
 <header class="topbar">
@@ -267,7 +304,7 @@ a.row:hover{background:rgba(255,255,255,.08)}
           <rect x="10" y="17" width="44" height="10" rx="5" fill="#fff" fill-opacity=".92"/>
           <circle cx="32" cy="35" r="3.2" fill="#5EEAD4"/>
         </svg>
-        <span class="brand-text">Kho Công Cụ</span>
+        <span>Kho Công Cụ</span>
       </a>
       <a class="btn btn-ghost btn-sm" id="navAuth" href="#/tai-khoan">Đăng nhập</a>
       <button class="burger" id="burger" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
@@ -298,7 +335,7 @@ const firebaseConfig = {
   measurementId: "G-NC27RPZSJ6"
 };
 
-// DÁN URL WEB APP APPS SCRIPT VÀO ĐÂY (dạng https://script.google.com/macros/s/.../exec)
+// URL web app Apps Script (deployment hiện tại)
 const GAS_URL = "https://script.google.com/macros/s/AKfycbymO1WyfKIEChdB3hn3qiPr7d29-xPL37Kh7lR0xoLSqo0IceZRh8CAIy7obIF9zajtxA/exec";
 
 const CONTACT = {
@@ -308,13 +345,12 @@ const CONTACT = {
   github: "https://github.com/your-account"
 };
 
-let CATEGORIES = []; // danh mục lấy từ Firestore (collection categories), admin tạo và xóa
 const NAV = [["trang-chu", "Trang chủ"], ["cong-cu", "Công cụ"], ["lien-he", "Liên hệ"]];
-const hueOf = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
 const FB_SDK = "https://www.gstatic.com/firebasejs/10.12.2";
 const FIREBASE_READY = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
 const GAS_READY = GAS_URL.startsWith("https://script.google.com/");
-const MAX_IMAGE_CHARS = 900000; // Firestore giới hạn 1 MiB cho mỗi document
+const MAX_IMAGE_CHARS = 900000;   // Firestore giới hạn 1 MiB cho mỗi document
+const PENDING_TTL = 30 * 60 * 1000; // key có hiệu lực 30 phút
 
 // ===================== TIỆN ÍCH =====================
 const $ = (s, r = document) => r.querySelector(s);
@@ -325,6 +361,11 @@ const byNew = (a, b) => toMs(b.createdAt) - toMs(a.createdAt);
 const readJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const writeJSON = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 const paragraphs = s => String(s || "").split(/\n+/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join("");
+const hueOf = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
+const fmtCountdown = ms => {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
+};
 const icoWrap = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ICON = {
   search: icoWrap('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
@@ -332,7 +373,10 @@ const ICON = {
   download: icoWrap('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'),
   bookmark: icoWrap('<path d="M6 4h12v16l-6-4-6 4z"/>'),
   lock: icoWrap('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
-  out: icoWrap('<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>')
+  out: icoWrap('<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>'),
+  key: icoWrap('<circle cx="8" cy="15" r="4"/><path d="m10.85 12.15 8.65-8.65M18 5l3 3M15 8l3 3"/>'),
+  clock: icoWrap('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+  check: icoWrap('<path d="M5 12.5 10 17 19 7"/>')
 };
 
 const AUTH_MSG = {
@@ -355,7 +399,7 @@ function toast(msg, kind = "info") {
   el.textContent = msg;
   box.appendChild(el);
   requestAnimationFrame(() => el.classList.add("show"));
-  setTimeout(() => { el.classList.remove("show"); setTimeout(() => el.remove(), 400); }, 3200);
+  setTimeout(() => { el.classList.remove("show"); setTimeout(() => el.remove(), 400); }, 3400);
 }
 
 function openModal(html) {
@@ -416,6 +460,32 @@ function dropTab(w) {
   try { w?.close(); } catch {}
 }
 
+// ===================== CHỜ KEY (LƯU THEO TỪNG CÔNG CỤ) =====================
+// Lưu dạng { [toolId]: { name, ts } }. Mỗi công cụ có phiên chờ riêng, hết hạn sau 30 phút.
+function pendingAll() {
+  const all = readJSON("kct_pending", {});
+  const now = Date.now();
+  let changed = false;
+  for (const id of Object.keys(all)) {
+    if (now - all[id].ts > PENDING_TTL) { delete all[id]; changed = true; }
+  }
+  if (changed) writeJSON("kct_pending", all);
+  return all;
+}
+const getPending = id => pendingAll()[id] || null;
+function setPending(id, name) {
+  const all = pendingAll();
+  all[id] = { name, ts: Date.now() };
+  writeJSON("kct_pending", all);
+}
+function clearPending(id) {
+  const all = pendingAll();
+  delete all[id];
+  writeJSON("kct_pending", all);
+}
+const sigOf = all => Object.keys(all).sort().join("|");
+let pendingSig = "";
+
 // ===================== API: FIREBASE =====================
 async function createFirebaseApi() {
   const [{ initializeApp }, A, F, An] = await Promise.all([
@@ -475,7 +545,6 @@ async function createFirebaseApi() {
         onErr
       );
     },
-
     subscribeCategories(cb, onErr) {
       return F.onSnapshot(
         F.query(F.collection(db, "categories"), F.orderBy("name")),
@@ -515,16 +584,17 @@ async function createFirebaseApi() {
 
 // ===================== TRẠNG THÁI =====================
 let api = null;
-let user;               // undefined = đang kiểm tra, null = khách
+let user;                  // undefined = đang kiểm tra, null = khách
 let tools = null, toolsError = null;
-let fileUrls = null;    // chỉ admin có: { toolId: url }
+let CATEGORIES = [];       // lấy từ Firestore
+let catDocs = null;        // [{id, name}]
+let fileUrls = null;       // chỉ admin: { toolId: url }
 let feedback = null, feedbackError = null;
 let admins = null, adminsError = null;
 let adminFlag = false, adminChecked = false;
-let unsubTools = null, unsubFb = null, unsubAdminDoc = null, unsubAdmins = null, unsubFiles = null;
+let unsubTools = null, unsubCats = null, unsubAdminDoc = null, unsubAdmins = null, unsubFiles = null, unsubFb = null;
 let bootError = null;
-let catDocs = null, unsubCats = null; // catDocs: [{id, name}] từ Firestore
-let pendingImage = null; // ảnh vừa chọn trong form admin: null = không đổi, "" = xóa ảnh
+let pendingImage = null;   // ảnh vừa chọn trong form admin: null = không đổi, "" = xóa ảnh
 const ui = { cat: "Tất cả", q: "", sort: "new", authMode: "login", editId: null };
 let lastHash = null;
 
@@ -538,48 +608,6 @@ function toggleSave(id) {
   const s = new Set(savedIds());
   s.has(id) ? s.delete(id) : s.add(id);
   writeJSON(`kct_saved_${userKey()}`, [...s]);
-}
-
-const PENDING_TTL_MS = 30 * 60 * 1000; // key có hiệu lực 30 phút
-
-function getPending() {
-  const p = readJSON("kct_pending", null);
-  if (!p || Date.now() - p.ts > PENDING_TTL_MS) {
-    localStorage.removeItem("kct_pending");
-    return null;
-  }
-  return p;
-}
-
-function fmtCountdown(ms) {
-  const total = Math.max(0, Math.floor(ms / 1000));
-  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
-}
-
-function pendingCountdownHTML(toolId) {
-  const p = getPending();
-  if (p && p.toolId === toolId) {
-    return `Bạn vừa vượt link. Key còn hiệu lực <span class="cd" data-until="${p.ts + PENDING_TTL_MS}">--:--</span>. Dán key vào đây.`;
-  }
-  return "Đã vượt link và có key? Dán key vào đây để mở link tải.";
-}
-
-function tickCountdowns() {
-  const now = Date.now();
-  const p = readJSON("kct_pending", null);
-  if (p && now - p.ts > PENDING_TTL_MS) {
-    localStorage.removeItem("kct_pending");
-    render();
-    return;
-  }
-  document.querySelectorAll(".cd[data-until]").forEach(el => {
-    el.textContent = fmtCountdown(Number(el.dataset.until) - now);
-  });
-}
-
-function clearPending(toolId) {
-  const p = readJSON("kct_pending", null);
-  if (!toolId || (p && p.toolId === toolId)) localStorage.removeItem("kct_pending");
 }
 
 function recordHistory(t) {
@@ -619,12 +647,22 @@ function setMenu(open) {
 const toggleMenu = () => setMenu(!$("#menu").classList.contains("open"));
 const closeMenu = () => setMenu(false);
 
+function markReady() {
+  if (document.body.classList.contains("ready")) return;
+  if (bootError || (user !== undefined && (tools !== null || toolsError))) {
+    document.body.classList.add("ready");
+  }
+}
+
 function render() {
   const r = route();
   setNav(r.name);
   const app = $("#app");
-  const banner = pendingBannerHTML(r);
-  app.innerHTML = banner + (bootError ? notice("Không khởi động được", `Không kết nối được Firebase: ${esc(bootError.message || "lỗi không xác định")}.`) : view(r));
+  const body = bootError
+    ? notice("Không khởi động được", `Không kết nối được Firebase: ${esc(bootError.message || "lỗi không xác định")}.`)
+    : view(r);
+  app.innerHTML = pendingStripHTML(r) + body;
+  pendingSig = sigOf(pendingAll());
   if (location.hash !== lastHash) {
     lastHash = location.hash;
     window.scrollTo(0, 0);
@@ -632,17 +670,18 @@ function render() {
     void app.offsetWidth;
     app.classList.add("page");
   }
-  if (!bootError) afterRender(r);
+  afterRender(r);
+  markReady();
 }
 
-function pendingBannerHTML(r) {
-  const p = getPending();
-  if (!p || !user) return "";
-  if (r.name === "cong-cu" && r.id === p.toolId) return "";
-  return `<div class="pending glass">
-    <div><b>Đang chờ key cho ${esc(p.name)}</b><small>Key còn hiệu lực <span class="cd" data-until="${p.ts + PENDING_TTL_MS}">--:--</span>. Nhập key trong trang công cụ đó.</small></div>
-    <a class="btn btn-primary btn-sm" href="#/cong-cu/${esc(encodeURIComponent(p.toolId))}">Nhập key</a>
-  </div>`;
+// Đồng hồ đếm ngược: cập nhật từng giây; khi có công cụ hết hạn thì vẽ lại
+function tick() {
+  const sig = sigOf(pendingAll());
+  if (sig !== pendingSig) { render(); return; }
+  const now = Date.now();
+  document.querySelectorAll(".cd[data-until]").forEach(el => {
+    el.textContent = fmtCountdown(Number(el.dataset.until) - now);
+  });
 }
 
 function view(r) {
@@ -656,6 +695,22 @@ function view(r) {
   }
 }
 
+// Thanh liệt kê các công cụ đang chờ key, ẩn ở trang của chính công cụ đó
+function pendingStripHTML(r) {
+  if (!user) return "";
+  const all = pendingAll();
+  const cur = r.name === "cong-cu" ? r.id : null;
+  const ids = Object.keys(all).filter(id => id !== cur);
+  if (!ids.length) return "";
+  return `<div class="pstrip glass">
+    <span class="pstrip-title">${ICON.clock}Đang chờ key</span>
+    <div class="pitems">${ids.map(id => `
+      <a class="pitem" href="#/cong-cu/${esc(encodeURIComponent(id))}">
+        <b>${esc(all[id].name)}</b><span class="cd" data-until="${all[id].ts + PENDING_TTL}">--:--</span>
+      </a>`).join("")}</div>
+  </div>`;
+}
+
 function afterRender(r) {
   if (r.name === "cong-cu" && !r.id) paintGrid(true);
   ensureAdminListeners();
@@ -667,10 +722,10 @@ const loadingCard = () => `<div class="narrow glass pad"><p class="kv center">Đ
 const spinner = () => `<div class="loader" role="status"><span class="spinner" aria-hidden="true"></span><p>Đang tải công cụ…</p></div>`;
 
 function gateHTML() {
-  return `<div class="gate glass">
-    <span class="gate-ic">${ICON.lock}</span>
+  return `<div class="narrow glass pad center">
+    <span class="lock-chip" style="margin:0 auto 12px">${ICON.lock}Thành viên</span>
     <h3>Đăng nhập để xem kho công cụ</h3>
-    <p>Danh sách và link tải chỉ dành cho thành viên đã đăng nhập.</p>
+    <p class="kv" style="margin-bottom:16px">Danh sách và link tải chỉ dành cho thành viên đã đăng nhập.</p>
     <a class="btn btn-primary" href="#/tai-khoan">Đăng nhập hoặc đăng ký</a>
   </div>`;
 }
@@ -679,7 +734,7 @@ function listState() {
   if (toolsError) {
     if (toolsError.code === "permission-denied") {
       return user
-        ? `<div class="gate glass"><span class="gate-ic">${ICON.lock}</span><h3>Tài khoản chưa được cấp quyền xem</h3><p>Kiểm tra lại Firestore Rules trong Firebase Console.</p></div>`
+        ? `<div class="narrow glass pad center"><h3>Tài khoản chưa được cấp quyền xem</h3><p class="kv">Kiểm tra lại Firestore Rules trong Firebase Console.</p></div>`
         : gateHTML();
     }
     return `<p class="empty">Không tải được dữ liệu: ${esc(toolsError.message || "lỗi không xác định")}</p>`;
@@ -697,60 +752,38 @@ function notice(title, body, actions = "") {
 }
 
 // ===================== TRANG CHỦ =====================
-function keyPanelHTML() {
-  if (!user) {
-    return `<section class="glass pad keypanel">
-      <div><h2>Có key từ Link4M?</h2><p class="kv">Đăng nhập để nhập key và lấy link tải.</p></div>
-      <div class="actions"><a class="btn btn-ghost" href="#/tai-khoan">Đăng nhập</a></div>
-    </section>`;
-  }
-  return `<section class="glass pad keypanel">
-    <div>
-      <h2>Đã vượt link và có key?</h2>
-      <p class="kv">Dán key vào đây để mở link tải. Mỗi key dùng một lần.</p>
-    </div>
-    <form class="keyform" data-form="redeem">
-      <input name="key" autocomplete="off" maxlength="32" placeholder="Nhập key" aria-label="Key">
-      <button class="btn btn-primary" type="submit">Lấy link tải</button>
-    </form>
-  </section>`;
-}
-
 function viewHome() {
   const st = listState();
-  const list = tools || [];
-  const latest = [...list].sort(byNew).slice(0, 3);
-  const featured = st ?? (latest.length
-    ? `<div class="grid reveal">${latest.map(cardHTML).join("")}</div>`
-    : `<p class="empty">Chưa có công cụ nào.</p>`);
+  const list = [...(tools || [])].sort(byNew);
+  const cats = CATEGORIES.slice(0, 8);
   return `
   <section class="hero glass">
-    <p class="eyebrow">Kho công cụ</p>
-    <h1>Công cụ gọn gàng,<br>dễ tìm đúng việc cần làm</h1>
-    <p class="lead">Tìm theo tên hoặc duyệt theo danh mục. Một số công cụ cần vượt link ngắn để lấy key. Key nhập ngay trong trang của công cụ đó.</p>
+    <div class="hero-copy">
+      <p class="eyebrow">Kho công cụ</p>
+      <h1>Tìm đúng công cụ<br>trong vài giây</h1>
+      <p class="lead">Thủ thuật, tiện ích, mã nguồn và file tài nguyên được chọn lọc, sắp xếp theo danh mục.</p>
+    </div>
     <form class="searchbar" data-form="search" role="search">
       ${ICON.search}
       <input name="q" type="search" placeholder="Tìm công cụ, ví dụ: dọn rác, LUT, JSON" autocomplete="off" aria-label="Tìm công cụ">
       <button class="btn btn-primary btn-sm" type="submit">Tìm</button>
     </form>
-    <div class="stats">
-      <div><b>${tools ? list.length : "—"}</b><span>công cụ</span></div>
-      <div><b>${CATEGORIES.length}</b><span>danh mục</span></div>
-      <div><b>${latest[0] ? fmtDate(toMs(latest[0].createdAt)) : "—"}</b><span>cập nhật gần nhất</span></div>
-    </div>
+    ${cats.length ? `<div class="cat-row">${cats.map(c => `<a class="cat-pill" href="#/cong-cu?cat=${encodeURIComponent(c)}">${esc(c)}</a>`).join("")}</div>` : ""}
   </section>
   <div class="section-head">
     <h2>Mới cập nhật</h2>
     <a class="link-more" href="#/cong-cu">Xem tất cả ${ICON.arrow}</a>
   </div>
-  ${featured}`;
+  ${st ?? (list.length
+    ? `<div class="grid reveal">${list.slice(0, 6).map(cardHTML).join("")}</div>`
+    : `<p class="empty">Chưa có công cụ nào.</p>`)}`;
 }
 
 function cardHTML(t) {
   return `<a class="card glass" href="#/cong-cu/${esc(encodeURIComponent(t.id))}">
-    <div class="thumb"><img src="${esc(thumbOf(t))}" alt="${esc(t.name)}" loading="lazy"></div>
+    <div class="thumb"><img src="${esc(thumbOf(t))}" alt="" loading="lazy"></div>
     <div class="card-body">
-      <span class="tag">${esc(t.category)}</span>
+      <div class="card-top"><span class="tag">${esc(t.category)}</span>${t.gated ? `<span class="lock-chip">${ICON.key}Cần key</span>` : ""}</div>
       <h3>${esc(t.name)}</h3>
       <p>${esc(t.description)}</p>
     </div>
@@ -804,15 +837,41 @@ function paintGrid(animate = false) {
 }
 
 // ===================== CHI TIẾT =====================
-function keyBoxHTML(t) {
-  if (!user) return `<p class="hint">${ICON.lock}<span>Đăng nhập để nhập key.</span></p>`;
-  return `<div class="keybox">
-    <p class="kv">${pendingCountdownHTML(t.id)}</p>
-    <form class="keyform" data-form="redeem" data-tool="${esc(t.id)}">
-      <input name="key" autocomplete="off" maxlength="32" placeholder="Nhập key" aria-label="Key">
-      <button class="btn btn-primary" type="submit">Lấy link tải</button>
-    </form>
-  </div>`;
+function stepsHTML(pend) {
+  const steps = [
+    ["Lấy key", "Bấm nút, vượt link Link4M ở tab mới."],
+    ["Copy key", "Trang Link4M sẽ hiện key cho bạn."],
+    ["Dán key", "Quay lại đây, dán key và bấm lấy link tải."]
+  ];
+  const active = pend ? 1 : 0;
+  return `<ol class="steps">${steps.map(([h, d], i) => {
+    const cls = i < active ? "done" : i === active ? "active" : "";
+    const mark = i < active ? ICON.check : i + 1;
+    return `<li class="${cls}"><span>${mark}</span><div><b>${h}</b><small>${d}</small></div></li>`;
+  }).join("")}</ol>`;
+}
+
+function keyFormHTML(t) {
+  return `<form class="keyform" data-form="redeem" data-tool="${esc(t.id)}">
+    <input class="keyin" name="key" autocomplete="off" maxlength="32" placeholder="NHẬP KEY" aria-label="Key">
+    <button class="btn btn-primary" type="submit">Lấy link tải</button>
+  </form>`;
+}
+
+function actionHTML(t, pend) {
+  if (!user) {
+    return `<div class="login-cta">${ICON.lock}<div><b>Đăng nhập để tải</b><small>Tài khoản giúp lưu lịch sử và bảo vệ link tải.</small></div><a class="btn btn-primary btn-sm" href="#/tai-khoan">Đăng nhập</a></div>`;
+  }
+  if (!t.gated) {
+    return `<button class="btn btn-primary btn-block btn-lg" type="button" data-action="download" data-id="${esc(t.id)}">${ICON.download}<span>Tải ngay</span></button>`;
+  }
+  const getBtn = pend
+    ? `<button class="btn btn-ghost btn-block btn-lg" type="button" disabled>${ICON.clock}<span>Đang chờ key · <span class="cd" data-until="${pend.ts + PENDING_TTL}">--:--</span></span></button>`
+    : `<button class="btn btn-primary btn-block btn-lg" type="button" data-action="download" data-id="${esc(t.id)}">${ICON.key}<span>Lấy key</span></button>`;
+  const hint = pend
+    ? `Key còn hiệu lực <span class="cd" data-until="${pend.ts + PENDING_TTL}">--:--</span>. Dán key vào ô bên dưới.`
+    : "Đã có key? Dán vào ô bên dưới để mở link tải.";
+  return `${getBtn}<div class="keybox"><p class="kv">${hint}</p>${keyFormHTML(t)}</div>`;
 }
 
 function viewDetail(id) {
@@ -821,30 +880,26 @@ function viewDetail(id) {
   const t = tools.find(x => x.id === id);
   if (!t) return notice("Không tìm thấy công cụ", "Công cụ này có thể đã bị xóa hoặc đường dẫn không đúng.", `<a class="btn btn-ghost" href="#/cong-cu">Về danh sách</a>`);
   const saved = isSaved(t.id);
-  const label = t.gated ? "Vượt link lấy key" : "Tải ngay";
+  const pend = getPending(t.id);
   return `
-  <nav class="crumbs"><a href="#/cong-cu">Công cụ</a> / ${esc(t.category)}</nav>
+  <nav class="crumbs"><a href="#/cong-cu">Công cụ</a><span>/</span><span>${esc(t.category)}</span></nav>
   <article class="detail glass">
-    <div class="detail-img"><img src="${esc(thumbOf(t))}" alt="${esc(t.name)}"></div>
-    <div class="detail-body">
-      <span class="tag">${esc(t.category)}</span>
+    <div class="detail-media"><img src="${esc(thumbOf(t))}" alt="${esc(t.name)}"></div>
+    <div class="detail-info">
+      <div class="card-top"><span class="tag">${esc(t.category)}</span>${t.gated ? `<span class="lock-chip">${ICON.key}Cần key</span>` : ""}</div>
       <h1>${esc(t.name)}</h1>
       <div class="desc">${paragraphs(t.description)}</div>
-      <ul class="notes">
-        <li>Quét file bằng phần mềm diệt virus trước khi chạy.</li>
-        <li>Đọc kỹ mô tả để biết yêu cầu hệ điều hành và cách dùng.</li>
-      </ul>
-      <div class="actions">
-        <button class="btn btn-primary" type="button" data-action="download" data-id="${esc(t.id)}">${ICON.download}<span>${label}</span></button>
-        <button class="btn btn-ghost" type="button" data-action="save" data-id="${esc(t.id)}">${ICON.bookmark}<span>${saved ? "Đã lưu" : "Lưu lại"}</span></button>
+      ${t.gated && user ? stepsHTML(Boolean(pend)) : ""}
+      <div class="panel">${actionHTML(t, pend)}</div>
+      <div class="detail-foot">
+        <button class="btn btn-ghost btn-sm" type="button" data-action="save" data-id="${esc(t.id)}">${ICON.bookmark}<span>${saved ? "Đã lưu" : "Lưu lại"}</span></button>
+        <span class="fine">Quét virus trước khi mở file.</span>
       </div>
-      ${t.gated ? `<p class="hint">${ICON.lock}<span>Sau khi vượt link, copy key rồi dán vào ô bên dưới.</span></p>` : ""}
-      ${t.gated ? keyBoxHTML(t) : (user ? "" : `<p class="hint">${ICON.lock}<span>Cần đăng nhập để tải file.</span></p>`)}
     </div>
   </article>`;
 }
 
-// Tải: công cụ không gated mở link trực tiếp; công cụ gated tạo link Link4M qua Apps Script
+// Tải: công cụ thường mở link trực tiếp; công cụ có key tạo link Link4M qua Apps Script
 async function startDownload(id) {
   if (!user) {
     sessionStorage.setItem("kct_return", location.hash);
@@ -854,6 +909,11 @@ async function startDownload(id) {
   }
   const t = (tools || []).find(x => x.id === id);
   if (!t) return;
+  const pend = getPending(id);
+  if (t.gated && pend) {
+    toast(`Công cụ này đang chờ key, còn ${fmtCountdown(pend.ts + PENDING_TTL - Date.now())}`, "warn");
+    return;
+  }
   const w = openTab();
   try {
     if (!t.gated) {
@@ -865,8 +925,9 @@ async function startDownload(id) {
       const res = await callGas({ action: "start", toolId: id });
       if (!res.ok) throw new Error(res.error || "Không tạo được link vượt");
       goTab(w, res.url);
-      writeJSON("kct_pending", { toolId: id, name: t.name, ts: Date.now() });
+      setPending(id, t.name);
       toast("Vượt link xong, copy key rồi quay lại đây để nhập", "ok");
+      render();
     }
   } catch (e) {
     dropTab(w);
@@ -889,9 +950,9 @@ async function redeemFromForm(form) {
     goTab(w, res.url);
     const t = (tools || []).find(x => x.id === res.toolId);
     if (t) recordHistory(t);
-    form.reset();
     clearPending(res.toolId);
     toast("Đã mở link tải", "ok");
+    render();
   } catch (e) {
     dropTab(w);
     toast(e.message || "Không nhập được key", "error");
@@ -929,7 +990,7 @@ function accountView() {
   const hist = readJSON(histKey(), []);
   const initial = (user.displayName || user.email || "?").trim().charAt(0).toUpperCase();
   const rowTool = t => `<a class="row" href="#/cong-cu/${esc(encodeURIComponent(t.id))}"><b>${esc(t.name)}</b><small>${esc(t.category)}</small></a>`;
-  const rowHist = h => `<div class="row"><a href="#/cong-cu/${esc(encodeURIComponent(h.id))}"><b>${esc(h.name)}</b></a><small>${fmtDate(h.ts)}</small></div>`;
+  const rowHist = h => `<a class="row" href="#/cong-cu/${esc(encodeURIComponent(h.id))}"><b>${esc(h.name)}</b><small>${fmtDate(h.ts)}</small></a>`;
   return `<div class="account">
     <section class="glass pad">
       <div class="profile">
@@ -1005,7 +1066,6 @@ function viewAdmin() {
 
   const t = ui.editId ? (tools || []).find(x => x.id === ui.editId) : null;
   const v = k => esc(t?.[k] ?? "");
-  const opts = catOptions(t?.category);
   const preview = pendingImage ?? (t?.image || "");
   const urlVal = t?.image && !t.image.startsWith("data:") ? t.image : "";
   const fileVal = (fileUrls || {})[t?.id] || t?.fileLink || "";
@@ -1019,7 +1079,7 @@ function viewAdmin() {
       <form class="form-grid" data-form="tool">
         <input type="hidden" name="toolId" value="${esc(t?.id || "")}">
         <label>Tên công cụ<input name="name" required maxlength="120" value="${v("name")}"></label>
-        <label>Danh mục<select name="category" id="catSelect" required>${opts}</select></label>
+        <label>Danh mục<select name="category" id="catSelect" required>${catOptions(t?.category)}</select></label>
         <div class="full img-field">
           <img id="imgPreview" class="img-preview" alt="" src="${esc(preview)}" ${preview ? "" : "hidden"}>
           <div class="img-actions">
@@ -1031,32 +1091,36 @@ function viewAdmin() {
         <label class="full">Link tải file gốc<input name="fileUrl" type="url" required value="${esc(fileVal)}"></label>
         <label class="check full"><input type="checkbox" name="gated" ${t?.gated !== false ? "checked" : ""}> Yêu cầu vượt link lấy key</label>
         <p class="hint-text full">Bật: người dùng phải vượt Link4M và nhập key. Tắt: bấm là tải trực tiếp.</p>
-        <label class="full">Mô tả chi tiết<textarea name="description" required maxlength="4000" rows="6">${v("description")}</textarea></label>
-        <div class="full actions"><button class="btn btn-primary" type="submit">Lưu công cụ</button></div>
+        <label class="full">Mô tả chi tiết<textarea name="description" required maxlength="4000" rows="5">${v("description")}</textarea></label>
+        <div class="full actions end"><button class="btn btn-primary" type="submit">Lưu công cụ</button></div>
       </form>
     </section>
+
     <section class="glass pad">
-      <h2>Danh sách (${(tools || []).length})</h2>
+      <h2>Danh sách công cụ (${(tools || []).length})</h2>
       <div id="toolsList">${toolsAdminList()}</div>
     </section>
+
     <section class="glass pad">
       <h2>Danh mục (${CATEGORIES.length})</h2>
       <form class="keyform" data-form="category" style="margin-bottom:14px">
-        <input name="name" required maxlength="40" placeholder="Tên danh mục mới" autocomplete="off" style="text-transform:none;letter-spacing:normal;font-weight:400">
+        <input name="name" required maxlength="40" placeholder="Tên danh mục mới" autocomplete="off" style="text-transform:none;letter-spacing:normal;font-weight:500">
         <button class="btn btn-primary" type="submit">Thêm danh mục</button>
       </form>
       <div id="catList">${categoriesAdminList()}</div>
     </section>
+
     <section class="glass pad">
       <h2>Quản lý admin</h2>
       <p class="kv">Mỗi admin cần có tài khoản trước, rồi dán UID vào đây.</p>
       <form class="form-grid" data-form="admin" style="margin-top:14px">
         <label>UID<input name="uid" required maxlength="128" placeholder="Lấy ở trang Tài khoản"></label>
         <label>Email ghi chú (không bắt buộc)<input name="email" type="email" maxlength="120"></label>
-        <div class="full actions"><button class="btn btn-primary" type="submit">Thêm admin</button></div>
+        <div class="full actions end"><button class="btn btn-primary" type="submit">Thêm admin</button></div>
       </form>
-      <div id="adminList" style="margin-top:18px"></div>
+      <div id="adminList" style="margin-top:16px"></div>
     </section>
+
     <section class="glass pad">
       <h2>Phản hồi gửi về</h2>
       <div id="feedbackList"></div>
@@ -1073,50 +1137,6 @@ function catOptions(selected) {
     CATEGORIES.map(c => `<option value="${esc(c)}" ${selected === c ? "selected" : ""}>${esc(c)}</option>`).join("");
 }
 
-// Form công cụ đang có dữ liệu thì chỉ cập nhật danh sách, không vẽ lại form để tránh mất lựa chọn
-function isAdminFormDirty(form) {
-  const fd = new FormData(form);
-  return ["name", "description", "fileUrl", "imageUrl", "category"].some(k => String(fd.get(k) || "").trim()) || pendingImage !== null;
-}
-
-function paintAdminLists() {
-  const sel = $("#catSelect");
-  if (sel) sel.innerHTML = catOptions(sel.value);
-  const tl = $("#toolsList");
-  if (tl) tl.innerHTML = toolsAdminList();
-  const cl = $("#catList");
-  if (cl) cl.innerHTML = categoriesAdminList();
-}
-
-function refreshAdmin() {
-  const form = document.querySelector('[data-form="tool"]');
-  if (route().name === "admin" && form && isAdminFormDirty(form)) { paintAdminLists(); return; }
-  render();
-}
-
-function categoriesAdminList() {
-  if (!catDocs) return `<p class="empty">Đang tải...</p>`;
-  if (!catDocs.length) return `<p class="empty">Chưa có danh mục. Thêm danh mục đầu tiên ở trên.</p>`;
-  return `<div class="list">${catDocs.map(c => `
-    <div class="row">
-      <div class="grow"><b>${esc(c.name)}</b><small>${(tools || []).filter(t => t.category === c.name).length} công cụ</small></div>
-      <button class="btn btn-danger btn-sm" type="button" data-action="delete-category" data-id="${esc(c.id)}">Xóa</button>
-    </div>`).join("")}</div>`;
-}
-
-async function addCategoryForm(form) {
-  const name = String(new FormData(form).get("name") || "").trim().slice(0, 40);
-  if (!name) return;
-  if (CATEGORIES.some(c => c.toLowerCase() === name.toLowerCase())) { toast("Danh mục này đã có", "warn"); return; }
-  try {
-    await api.addCategory(name);
-    form.reset();
-    toast("Đã thêm danh mục", "ok");
-  } catch (e) {
-    toast(e.message || "Không thêm được danh mục", "error");
-  }
-}
-
 function toolsAdminList() {
   const st = listState();
   if (st) return st;
@@ -1131,6 +1151,16 @@ function toolsAdminList() {
         <button class="btn btn-ghost btn-sm" type="button" data-action="edit" data-id="${esc(t.id)}">Sửa</button>
         <button class="btn btn-danger btn-sm" type="button" data-action="delete" data-id="${esc(t.id)}">Xóa</button>
       </div>
+    </div>`).join("")}</div>`;
+}
+
+function categoriesAdminList() {
+  if (!catDocs) return `<p class="empty">Đang tải...</p>`;
+  if (!catDocs.length) return `<p class="empty">Chưa có danh mục. Thêm danh mục đầu tiên ở trên.</p>`;
+  return `<div class="list">${catDocs.map(c => `
+    <div class="row">
+      <div class="grow"><b>${esc(c.name)}</b><small>${(tools || []).filter(t => t.category === c.name).length} công cụ</small></div>
+      <button class="btn btn-danger btn-sm" type="button" data-action="delete-category" data-id="${esc(c.id)}">Xóa</button>
     </div>`).join("")}</div>`;
 }
 
@@ -1168,6 +1198,27 @@ function paintAdmins() {
     : `<p class="empty">Chưa có admin nào.</p>`;
 }
 
+// Form công cụ đang có dữ liệu thì chỉ cập nhật danh sách, không vẽ lại form để không mất lựa chọn
+function isAdminFormDirty(form) {
+  const fd = new FormData(form);
+  return ["name", "description", "fileUrl", "imageUrl", "category"].some(k => String(fd.get(k) || "").trim()) || pendingImage !== null;
+}
+
+function paintAdminLists() {
+  const sel = $("#catSelect");
+  if (sel) sel.innerHTML = catOptions(sel.value);
+  const tl = $("#toolsList");
+  if (tl) tl.innerHTML = toolsAdminList();
+  const cl = $("#catList");
+  if (cl) cl.innerHTML = categoriesAdminList();
+}
+
+function refreshAdmin() {
+  const form = document.querySelector('[data-form="tool"]');
+  if (route().name === "admin" && form && isAdminFormDirty(form)) { paintAdminLists(); return; }
+  render();
+}
+
 // ===================== LẮNG NGHE DỮ LIỆU =====================
 function watchAdminStatus() {
   unsubAdminDoc?.(); unsubAdminDoc = null;
@@ -1196,7 +1247,7 @@ function dropAdminListeners() {
   feedback = null; feedbackError = null;
 }
 
-// Gọi sau mỗi render: mở đúng các listener khi là admin
+// Mở các listener của admin sau khi render
 function ensureAdminListeners() {
   if (!isAdmin(user)) return;
   if (!unsubAdmins) {
@@ -1205,12 +1256,7 @@ function ensureAdminListeners() {
       err => { adminsError = err; paintAdmins(); }
     );
   }
-  if (!unsubFiles) {
-    unsubFiles = api.subscribeFiles(
-      map => { fileUrls = map; },
-      () => {}
-    );
-  }
+  if (!unsubFiles) unsubFiles = api.subscribeFiles(map => { fileUrls = map; }, () => {});
   if (!unsubFb) {
     unsubFb = api.subscribeFeedback(
       list => { feedback = list; feedbackError = null; paintFeedback(); },
@@ -1297,7 +1343,7 @@ async function saveToolForm(form) {
     gated: fd.get("gated") === "on"
   };
   if (!data.name || !data.description) { toast("Điền tên và mô tả", "warn"); return; }
-  if (!CATEGORIES.length) { toast("Chưa có danh mục nào. Tạo danh mục ở mục Danh mục trước", "warn"); return; }
+  if (!CATEGORIES.length) { toast("Chưa có danh mục nào. Tạo danh mục trước", "warn"); return; }
   if (!data.category) { toast("Chọn danh mục cho công cụ", "warn"); return; }
   if (!/^https?:\/\//.test(fileUrl)) { toast("Link tải file gốc phải bắt đầu bằng http", "warn"); return; }
   if (data.image.length > MAX_IMAGE_CHARS) { toast("Ảnh quá lớn", "warn"); return; }
@@ -1310,6 +1356,19 @@ async function saveToolForm(form) {
     render();
   } catch (e) {
     toast(e.message || "Không lưu được công cụ", "error");
+  }
+}
+
+async function addCategoryForm(form) {
+  const name = String(new FormData(form).get("name") || "").trim().slice(0, 40);
+  if (!name) return;
+  if (CATEGORIES.some(c => c.toLowerCase() === name.toLowerCase())) { toast("Danh mục này đã có", "warn"); return; }
+  try {
+    await api.addCategory(name);
+    form.reset();
+    toast("Đã thêm danh mục", "ok");
+  } catch (e) {
+    toast(e.message || "Không thêm được danh mục", "error");
   }
 }
 
@@ -1407,7 +1466,7 @@ function onClick(e) {
     delete: () => openModal(`
       <h3>Xóa công cụ này?</h3>
       <p>Hành động này không thể hoàn tác.</p>
-      <div class="actions" style="justify-content:flex-end">
+      <div class="actions end">
         <button class="btn btn-ghost" type="button" data-action="close-modal">Hủy</button>
         <button class="btn btn-danger" type="button" data-action="do-delete" data-id="${esc(d.id)}">Xóa</button>
       </div>`),
@@ -1419,24 +1478,10 @@ function onClick(e) {
         toast("Đã xóa công cụ", "ok");
       } catch (err) { toast(err.message || "Không xóa được", "error"); }
     },
-    "remove-admin": () => openModal(`
-      <h3>Gỡ quyền admin?</h3>
-      <p>Tài khoản này sẽ không còn vào được trang quản trị.</p>
-      <div class="actions" style="justify-content:flex-end">
-        <button class="btn btn-ghost" type="button" data-action="close-modal">Hủy</button>
-        <button class="btn btn-danger" type="button" data-action="do-remove-admin" data-id="${esc(d.id)}">Gỡ quyền</button>
-      </div>`),
-    "do-remove-admin": async () => {
-      try {
-        await api.removeAdmin(d.id);
-        closeModal();
-        toast("Đã gỡ quyền admin", "ok");
-      } catch (err) { toast(err.message || "Không gỡ được", "error"); }
-    },
     "delete-category": () => openModal(`
       <h3>Xóa danh mục này?</h3>
       <p>Công cụ đang dùng danh mục này vẫn giữ tên cũ, nhưng không thể chọn danh mục này cho công cụ mới.</p>
-      <div class="actions" style="justify-content:flex-end">
+      <div class="actions end">
         <button class="btn btn-ghost" type="button" data-action="close-modal">Hủy</button>
         <button class="btn btn-danger" type="button" data-action="do-delete-category" data-id="${esc(d.id)}">Xóa</button>
       </div>`),
@@ -1446,6 +1491,20 @@ function onClick(e) {
         closeModal();
         toast("Đã xóa danh mục", "ok");
       } catch (err) { toast(err.message || "Không xóa được", "error"); }
+    },
+    "remove-admin": () => openModal(`
+      <h3>Gỡ quyền admin?</h3>
+      <p>Tài khoản này sẽ không còn vào được trang quản trị.</p>
+      <div class="actions end">
+        <button class="btn btn-ghost" type="button" data-action="close-modal">Hủy</button>
+        <button class="btn btn-danger" type="button" data-action="do-remove-admin" data-id="${esc(d.id)}">Gỡ quyền</button>
+      </div>`),
+    "do-remove-admin": async () => {
+      try {
+        await api.removeAdmin(d.id);
+        closeModal();
+        toast("Đã gỡ quyền admin", "ok");
+      } catch (err) { toast(err.message || "Không gỡ được", "error"); }
     },
     "clear-image": () => {
       pendingImage = "";
@@ -1507,7 +1566,8 @@ async function boot() {
   document.addEventListener("change", onChange);
   document.addEventListener("keydown", e => { if (e.key === "Escape") { closeModal(); closeMenu(); } });
   window.addEventListener("hashchange", render);
-  setInterval(tickCountdowns, 1000);
+  setInterval(tick, 1000);
+  setTimeout(() => document.body.classList.add("ready"), 10000); // không để màn hình chờ kẹt mãi
   render();
 
   if (!FIREBASE_READY) {
