@@ -603,6 +603,71 @@ a.row:hover{background:rgba(255,255,255,.07);transform:translateX(4px)}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
 }
+
+/* ===== Tối ưu hiệu năng + sửa thanh trên + chủ đề ngày lễ ===== */
+body{background:var(--bg)}
+.blob{filter:none;opacity:.3}
+.b1{background:var(--blob1)}
+.b2{background:var(--blob2)}
+.b3{background:var(--blob3)}
+.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(155deg,rgba(255,255,255,.075),rgba(255,255,255,.018) 60%,rgba(255,255,255,.03))}
+.nav,.drawer,.toast,.menu,.pstrip{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.modal-root .scrim{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.card::after{display:none}
+.particles{display:none}
+.cursor-glow{width:300px;height:300px;margin:-150px 0 0 -150px}
+@keyframes titleIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.btn-primary{background:linear-gradient(180deg,var(--btn-a),var(--btn-b));color:var(--accent-ink)}
+.grad{background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--warm),var(--accent));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.kp-fill{background:linear-gradient(90deg,var(--btn-a),var(--accent-2),var(--warm))}
+
+/* Thanh trên: tên thương hiệu luôn hiện, không bị tên tài khoản che */
+.nav{gap:8px}
+.brand{min-width:0;flex:0 1 auto}
+.brand-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.top-actions{min-width:0;flex:0 0 auto;justify-content:flex-end}
+.avatar-chip{max-width:min(180px,38vw);min-width:0}
+.avatar-chip span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:700px){.avatar-chip span:last-child{display:none}.avatar-chip{padding:3px}}
+@media (max-width:380px){.brand-name{font-size:14px}.brand .brand-logo{width:28px;height:28px}}
+
+/* Chủ đề ngày lễ */
+.theme-box{margin:0 0 6px}
+.theme-pick{display:grid;gap:6px;font-size:12.5px;color:var(--muted);font-weight:700;padding:4px 6px}
+.theme-pick select{min-height:42px;border-radius:13px}
+#decor{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#decor i{position:absolute;display:block;top:-24px;animation-timing-function:linear;animation-iteration-count:infinite}
+.fl{background:#fff;border-radius:50%;opacity:.7;animation-name:snowFall}
+@keyframes snowFall{to{transform:translate3d(24px,110vh,0)}}
+.pt{width:12px;height:8px;border-radius:80% 0 80% 0;background:var(--petal);opacity:.8;animation-name:petalFall}
+@keyframes petalFall{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(-70px,110vh,0) rotate(600deg)}}
+.ht{top:auto;bottom:-30px;font-size:16px;line-height:1;color:var(--petal);opacity:.7;font-style:normal;animation-name:heartUp}
+@keyframes heartUp{from{transform:translate3d(0,0,0) scale(.8)}to{transform:translate3d(12px,-115vh,0) scale(1.1)}}
+.cf{width:8px;height:12px;border-radius:2px;opacity:.85;animation-name:confFall}
+@keyframes confFall{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(30px,110vh,0) rotate(720deg)}}
+.st{width:3px;height:3px;border-radius:50%;background:#fff;animation-name:twinkle;animation-duration:3.2s}
+@keyframes twinkle{0%,100%{opacity:.12}50%{opacity:.9}}
+.lantern{position:fixed;top:0;width:54px;transform-origin:50% 0;animation:swing 4.5s ease-in-out infinite;z-index:1;pointer-events:none}
+.lantern svg{display:block;width:100%;height:auto}
+@keyframes swing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.hol{position:relative;overflow:hidden;padding:clamp(22px,4vw,38px);margin-top:18px}
+.hol::before{content:"";position:absolute;inset:0;background:radial-gradient(520px 240px at 100% 0%,rgba(255,255,255,.08),transparent 70%);pointer-events:none}
+.hol>*{position:relative}
+.hol-title{margin:6px 0 8px;font-size:clamp(26px,4vw,40px);letter-spacing:-.02em;font-weight:800}
+.hol-facts,.hol-next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.hol-fact{padding:20px;display:grid;gap:8px;transition:transform .35s var(--spring),border-color .3s}
+.hol-fact:hover{transform:translateY(-4px);border-color:var(--line-2)}
+.hol-fact b{font-size:15px}
+.hol-fact p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.hol-ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.07);color:var(--accent)}
+.hol-ic svg{width:20px;height:20px}
+.hol-nx{padding:18px;display:grid;gap:6px;transition:transform .35s var(--spring)}
+.hol-nx:hover{transform:translateY(-4px)}
+.hol-nx small{color:var(--accent);font-weight:700;font-size:12.5px;letter-spacing:.04em}
+.hol-nx b{font-size:16px}
+.hol-nx span{color:var(--muted);font-size:13.5px}
+@media (max-width:820px){.hol-facts,.hol-next{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){#decor,.lantern{display:none}}
 </style>
 </head>
 <body>
@@ -623,6 +688,8 @@ a.row:hover{background:rgba(255,255,255,.07);transform:translateX(4px)}
 </div>
 
 <div class="blobs" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+
+<div id="decor" aria-hidden="true"></div>
 
 <header class="topbar">
   <div class="wrap">
@@ -657,6 +724,7 @@ a.row:hover{background:rgba(255,255,255,.07);transform:translateX(4px)}
   </div>
   <div class="drawer-section">Khám phá</div>
   <nav class="drawer-nav" id="menu"></nav>
+  <div class="theme-box" id="themeBox"></div>
   <div class="drawer-foot" id="drawerFoot"></div>
 </aside>
 
@@ -773,6 +841,7 @@ const ICON = {
   book: icoWrap('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>'),
   mail: icoWrap('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/>'),
   user: icoWrap('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
+  users: icoWrap('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 6 5"/>'),
   shield: icoWrap('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>'),
   shield2: icoWrap('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>'),
   zap: icoWrap('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'),
@@ -1039,6 +1108,7 @@ const MENU = [
 ];
 
 function setNav(current) {
+  $("#themeBox").innerHTML = themePickerHTML();
   const items = [...MENU];
   const accountItems = user
     ? [["tai-khoan", "Tài khoản", "user"]]
@@ -1174,18 +1244,31 @@ function observeReveal() {
 function bindChrome() {
   const bar = $("#progress");
   const top = $("#toTop");
+  let ticking = false;
   const onScroll = () => {
-    const h = document.documentElement.scrollHeight - window.innerHeight;
-    const p = h > 0 ? window.scrollY / h : 0;
-    if (bar) bar.style.transform = `scaleX(${p.toFixed(4)})`;
-    if (top) top.classList.toggle("show", window.scrollY > 480);
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const p = h > 0 ? window.scrollY / h : 0;
+      if (bar) bar.style.transform = `scaleX(${p.toFixed(4)})`;
+      if (top) top.classList.toggle("show", window.scrollY > 480);
+    });
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
   if (window.matchMedia("(pointer:fine)").matches) {
     const g = $("#cglow");
+    let last = null, raf = false;
     window.addEventListener("pointermove", e => {
-      g.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+      last = e;
+      if (raf) return;
+      raf = true;
+      requestAnimationFrame(() => {
+        raf = false;
+        g.style.transform = `translate3d(${last.clientX}px, ${last.clientY}px, 0)`;
+      });
     }, { passive: true });
   }
 }
@@ -1246,6 +1329,268 @@ function notice(title, body, actions = "") {
   </section>`;
 }
 
+// ===================== CHỦ ĐỀ THEO NGÀY LỄ =====================
+const DAY = 86400000;
+const TET = [
+  { y: 2026, date: [2, 17], can: "Bính Ngọ", animal: "Ngựa" },
+  { y: 2027, date: [2, 6], can: "Đinh Mùi", animal: "Dê" },
+  { y: 2028, date: [1, 26], can: "Mậu Thân", animal: "Khỉ" }
+];
+// Ngày lễ dương lịch, số ngày trước/sau ngày lễ vẫn giữ chủ đề
+const FIXED_HOLIDAYS = [
+  { id: "newyear", m: 12, d: 31, before: 0, after: 1 },
+  { id: "valentine", m: 2, d: 14, before: 0, after: 0 },
+  { id: "womens", m: 3, d: 8, before: 0, after: 0 },
+  { id: "lao_dong", m: 4, d: 30, before: 0, after: 1 },
+  { id: "children", m: 6, d: 1, before: 0, after: 0 },
+  { id: "quocKhanh", m: 9, d: 2, before: 1, after: 0 },
+  { id: "halloween", m: 10, d: 31, before: 0, after: 0 },
+  { id: "teachers", m: 11, d: 20, before: 0, after: 0 },
+  { id: "xmas", m: 12, d: 24, before: 0, after: 1 }
+];
+
+const PALETTE = {
+  default: { "--accent": "#5EEAD4", "--accent-2": "#8AB4FF", "--warm": "#F5C98A", "--accent-ink": "#06201D", "--btn-a": "#7CF2DD", "--btn-b": "#4FD6BD", "--blob1": "#1D5F5A", "--blob2": "#273E68", "--blob3": "#5A4120", "--petal": "#FF9FB2", "--bg": "#070A10" },
+  tet: { "--accent": "#FFD27A", "--accent-2": "#FF6B5B", "--warm": "#FFC24B", "--accent-ink": "#2A0606", "--btn-a": "#FFE08A", "--btn-b": "#F2A93B", "--blob1": "#7A1A12", "--blob2": "#8A5A12", "--blob3": "#5C0F0F", "--petal": "#FF7A8A", "--bg": "#120605" },
+  xmas: { "--accent": "#7EE8A8", "--accent-2": "#FF7A7A", "--warm": "#FFD36E", "--accent-ink": "#04210F", "--btn-a": "#9BF2BE", "--btn-b": "#3DBE78", "--blob1": "#14502F", "--blob2": "#6B1C1C", "--blob3": "#5A4A12", "--petal": "#FFFFFF", "--bg": "#050F0A" },
+  newyear: { "--accent": "#FFD86B", "--accent-2": "#A78BFA", "--warm": "#FFE7A0", "--accent-ink": "#1B1205", "--btn-a": "#FFE38A", "--btn-b": "#E8B43A", "--blob1": "#2A1E5C", "--blob2": "#1A2F6B", "--blob3": "#5A4515", "--petal": "#FFD86B", "--bg": "#05060F" },
+  valentine: { "--accent": "#FF9EC4", "--accent-2": "#FF5E8A", "--warm": "#FFC2D9", "--accent-ink": "#2B0613", "--btn-a": "#FFB3CF", "--btn-b": "#FF5E8A", "--blob1": "#6B1E3E", "--blob2": "#4A1A4F", "--blob3": "#5A2A2A", "--petal": "#FF9EC4", "--bg": "#110509" },
+  womens: { "--accent": "#E9B3FF", "--accent-2": "#FF8FC7", "--warm": "#FFD1EC", "--accent-ink": "#24082E", "--btn-a": "#F0C4FF", "--btn-b": "#B06CFF", "--blob1": "#4B1E6B", "--blob2": "#6B1E55", "--blob3": "#3B2A5A", "--petal": "#FFB3DA", "--bg": "#0C0712" },
+  lao_dong: { "--accent": "#FFD36E", "--accent-2": "#FF5A4E", "--warm": "#FFE08A", "--accent-ink": "#2A0A07", "--btn-a": "#FFE08A", "--btn-b": "#F0A93A", "--blob1": "#7A1212", "--blob2": "#7A4A12", "--blob3": "#4A0F0F", "--petal": "#FF8A7A", "--bg": "#0F0606" },
+  children: { "--accent": "#7FD8FF", "--accent-2": "#FFB347", "--warm": "#FFE08A", "--accent-ink": "#06202C", "--btn-a": "#9FE4FF", "--btn-b": "#3FB8F0", "--blob1": "#1D5F7A", "--blob2": "#7A4A1D", "--blob3": "#3B2A6B", "--petal": "#FFB347", "--bg": "#06101A" },
+  quocKhanh: { "--accent": "#FFD84D", "--accent-2": "#FF4D4D", "--warm": "#FFE680", "--accent-ink": "#2A0505", "--btn-a": "#FFE066", "--btn-b": "#E84A3A", "--blob1": "#7A0F0F", "--blob2": "#8A6A10", "--blob3": "#4A0A0A", "--petal": "#FF6B6B", "--bg": "#0E0404" },
+  halloween: { "--accent": "#FF9A3D", "--accent-2": "#B57BFF", "--warm": "#FFC07A", "--accent-ink": "#1E0A02", "--btn-a": "#FFB067", "--btn-b": "#E8701F", "--blob1": "#5A2A0A", "--blob2": "#3A1A5A", "--blob3": "#1A1A1A", "--petal": "#FF9A3D", "--bg": "#0A0606" },
+  teachers: { "--accent": "#9BE8C8", "--accent-2": "#7DB6FF", "--warm": "#FFE0A3", "--accent-ink": "#06231A", "--btn-a": "#B5F2D8", "--btn-b": "#4FC79B", "--blob1": "#1D5F4A", "--blob2": "#22406B", "--blob3": "#5A4A1D", "--petal": "#B5F2D8", "--bg": "#06100D" }
+};
+
+const THEMES = {
+  default: { name: "Mặc định", decor: [], greet: "Kho công cụ", sub: "", facts: [] },
+  tet: {
+    name: "Tết Nguyên Đán", decor: ["petals", "lanterns"],
+    greet: "Chúc mừng năm mới",
+    sub: now => { const t = TET.find(x => x.y === now.getFullYear()) || TET[0]; return `Xuân ${t.can} · Năm ${t.animal} · Đoàn viên và may mắn`; },
+    facts: [
+      ["users", "Ý nghĩa", "Tết Nguyên Đán là dịp đầu năm âm lịch. Gia đình sum họp, tổ tiên được tưởng nhớ và mọi người chúc nhau may mắn."],
+      ["gift", "Phong tục", "Dọn nhà đón năm mới, cúng ông bà, gói bánh chưng, và mừng tuổi bằng lì xì đỏ cho trẻ nhỏ."],
+      ["eye", "Hoa và màu sắc", "Đỏ và vàng tượng trưng cho may mắn. Hoa mai vàng thường gặp ở miền Nam, hoa đào ở miền Bắc."]
+    ]
+  },
+  xmas: {
+    name: "Giáng sinh", decor: ["snow", "stars"],
+    greet: "Giáng sinh an lành",
+    sub: now => `Đêm Noel ${now.getFullYear()} · Chúc bạn một mùa lễ ấm áp`,
+    facts: [
+      ["info", "Ý nghĩa", "Lễ Giáng sinh (25/12) kỷ niệm sự ra đời của Chúa Giêsu theo truyền thống Kitô giáo."],
+      ["layers", "Biểu tượng", "Cây thông, đèn trang trí và ngôi sao tượng trưng cho sự sống và niềm hy vọng."],
+      ["gift", "Đêm Noel", "Đêm 24/12 là đêm Noel. Nhiều gia đình trao quà, gửi thiệp và tụ họp bên nhau."]
+    ]
+  },
+  newyear: {
+    name: "Năm mới Dương lịch", decor: ["confetti", "stars"],
+    greet: now => `Chúc mừng năm ${now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear()}`,
+    sub: () => "Bắt đầu năm mới bằng một mục tiêu rõ ràng",
+    facts: [
+      ["clock", "Ý nghĩa", "Tết Dương lịch (1/1) đánh dấu năm mới theo lịch Dương, được nhiều nước tổ chức đếm ngược chào năm mới."],
+      ["zap", "Thông lệ", "Đếm ngược, bắn pháo hoa và đặt ra những mục tiêu cho năm sắp tới."],
+      ["check", "Mẹo nhỏ", "Viết ra ba điều muốn làm trong năm mới là cách đơn giản để bắt đầu một năm có định hướng."]
+    ]
+  },
+  valentine: {
+    name: "Valentine", decor: ["hearts"],
+    greet: "Ngày Valentine ngọt ngào",
+    sub: () => "Dành cho tình yêu và những người thân thiết",
+    facts: [
+      ["user", "Ý nghĩa", "Ngày Valentine 14/2 là dịp dành cho tình yêu, bạn bè và những người quan trọng."],
+      ["gift", "Quà thường gặp", "Hoa hồng đỏ, socola và thiệp viết tay là những món quà phổ biến."],
+      ["eye", "Màu sắc", "Hồng và đỏ là hai màu gắn liền với tình yêu."]
+    ]
+  },
+  womens: {
+    name: "Ngày Quốc tế Phụ nữ", decor: ["petals"],
+    greet: "Chúc mừng 8/3",
+    sub: () => "Tôn vinh những người phụ nữ tuyệt vời quanh bạn",
+    facts: [
+      ["users", "Ý nghĩa", "Ngày Quốc tế Phụ nữ 8/3 ghi nhận những đóng góp của phụ nữ trong gia đình, xã hội và công việc."],
+      ["clock", "Nguồn gốc", "Ngày này bắt nguồn từ phong trào đấu tranh cho quyền lợi của phụ nữ đầu thế kỷ XX."],
+      ["gift", "Gợi ý", "Hoa, lời cảm ơn và một buổi tối nhẹ nhàng là những món quà ý nghĩa."]
+    ]
+  },
+  lao_dong: {
+    name: "30/4 – 1/5", decor: ["confetti"],
+    greet: "Mừng 30/4 và 1/5",
+    sub: () => "Kỷ niệm ngày thống nhất đất nước và tôn vinh người lao động",
+    facts: [
+      ["info", "Ngày 30/4", "Ngày 30/4/1975 đánh dấu sự kiện thống nhất đất nước, kết thúc chiến tranh."],
+      ["users", "Ngày 1/5", "Ngày Quốc tế Lao động 1/5 tôn vinh người lao động trên toàn thế giới."],
+      ["eye", "Gợi ý", "Kỳ nghỉ lễ dài là dịp tốt để đi đâu đó hoặc sum họp gia đình."]
+    ]
+  },
+  children: {
+    name: "Quốc tế Thiếu nhi", decor: ["confetti"],
+    greet: "Chúc mừng 1/6",
+    sub: () => "Ngày của những người bạn nhỏ",
+    facts: [
+      ["info", "Ý nghĩa", "Ngày Quốc tế Thiếu nhi 1/6 dành cho trẻ em trên khắp thế giới."],
+      ["zap", "Hoạt động", "Các chương trình vui chơi, đọc sách và tặng quà thường được tổ chức trong dịp này."],
+      ["user", "Gợi ý", "Dành thời gian chơi cùng trẻ là món quà được nhiều bé mong đợi nhất."]
+    ]
+  },
+  quocKhanh: {
+    name: "Quốc khánh 2/9", decor: ["stars"],
+    greet: "Mừng Quốc khánh 2/9",
+    sub: () => "Tự hào Việt Nam",
+    facts: [
+      ["info", "Ý nghĩa", "Ngày 2/9/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập tại Quảng trường Ba Đình, khai sinh nước Việt Nam Dân chủ Cộng hòa."],
+      ["layers", "Biểu tượng", "Lá cờ đỏ sao vàng là biểu tượng thiêng liêng của đất nước."],
+      ["zap", "Không khí lễ", "Lễ diễu binh, diễu hành và pháo hoa thường được tổ chức trong dịp này."]
+    ]
+  },
+  halloween: {
+    name: "Halloween", decor: ["stars"],
+    greet: "Halloween vui vẻ",
+    sub: () => "Hóa trang, trang trí và những đêm kỳ bí",
+    facts: [
+      ["info", "Nguồn gốc", "Halloween (31/10) có nguồn gốc từ lễ hội Samhain của người Celt cổ đại."],
+      ["gift", "Truyền thống", "Hóa trang, trang trí bí ngô và đi xin kẹo là những hoạt động phổ biến."],
+      ["eye", "Màu sắc", "Cam và tím là hai màu biểu tượng của dịp này."]
+    ]
+  },
+  teachers: {
+    name: "Ngày Nhà giáo Việt Nam", decor: ["petals"],
+    greet: "Tri ân thầy cô 20/11",
+    sub: () => "Cảm ơn những người đã dạy dỗ thế hệ hôm nay",
+    facts: [
+      ["info", "Ý nghĩa", "Ngày Nhà giáo Việt Nam 20/11 tôn vinh những người thầy, người cô đã dạy dỗ chúng ta."],
+      ["gift", "Lời tri ân", "Một lời cảm ơn hoặc một tấm thiệp là cách đơn giản để gửi lòng biết ơn."],
+      ["users", "Cách thể hiện", "Nhiều học sinh tự làm quà, viết thư hoặc tụ họp để tri ân thầy cô."]
+    ]
+  }
+};
+
+const dayOf = (y, m, d) => new Date(y, m - 1, d);
+
+// Tìm chủ đề đang áp dụng theo ngày hôm nay
+function matchHoliday(now = new Date()) {
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  for (const t of TET) {
+    const diff = Math.round((today - dayOf(t.y, t.date[0], t.date[1])) / DAY);
+    if (diff >= -1 && diff <= 6) return "tet";
+  }
+  for (const h of FIXED_HOLIDAYS) {
+    for (const y of [today.getFullYear() - 1, today.getFullYear()]) {
+      const diff = Math.round((today - dayOf(y, h.m, h.d)) / DAY);
+      if (diff >= -h.before && diff <= h.after) return h.id;
+    }
+  }
+  return null;
+}
+
+function currentThemeId() {
+  const pref = localStorage.getItem("kct_theme") || "auto";
+  if (pref !== "auto" && THEMES[pref]) return pref;
+  return matchHoliday(new Date()) || "default";
+}
+
+// Các ngày lễ sắp tới (để hiện khi đang là giao diện mặc định)
+function upcomingHolidays(now = new Date()) {
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const out = [];
+  for (const y of [today.getFullYear(), today.getFullYear() + 1]) {
+    for (const h of FIXED_HOLIDAYS) {
+      const d = dayOf(y, h.m, h.d);
+      if (d >= today) out.push({ id: h.id, date: d });
+    }
+    const t = TET.find(x => x.y === y);
+    if (t) {
+      const d = dayOf(y, t.date[0], t.date[1]);
+      if (d >= today) out.push({ id: "tet", date: d });
+    }
+  }
+  return out.sort((a, b) => a.date - b.date);
+}
+
+function daysUntilText(date, now) {
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const n = Math.round((date - today) / DAY);
+  return n === 0 ? "Hôm nay" : `Còn ${n} ngày`;
+}
+
+function themePickerHTML() {
+  const pref = localStorage.getItem("kct_theme") || "auto";
+  const opts = [["auto", "Tự động theo lịch"], ...Object.keys(THEMES).filter(k => k !== "default").map(k => [k, THEMES[k].name]), ["default", "Mặc định"]];
+  return `<label class="theme-pick">Chủ đề giao diện
+    <select id="themeSel">${opts.map(([v, l]) => `<option value="${v}" ${pref === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>
+  </label>`;
+}
+
+// Hiệu ứng nền theo chủ đề: tuyết, cánh hoa, tim, pháo giấy, sao, đèn lồng
+function buildDecor(kinds) {
+  const host = $("#decor");
+  if (!host) return;
+  const R = (a, b) => a + Math.random() * (b - a);
+  const parts = [];
+  const add = (n, fn) => { for (let i = 0; i < n; i++) parts.push(fn()); };
+  if (kinds.includes("snow")) add(18, () => `<i class="fl" style="left:${R(0, 100).toFixed(1)}%;animation-duration:${R(9, 16).toFixed(1)}s;animation-delay:${(-R(0, 16)).toFixed(1)}s;width:${R(3, 7).toFixed(1)}px;height:${R(3, 7).toFixed(1)}px"></i>`);
+  if (kinds.includes("petals")) add(12, () => `<i class="pt" style="left:${R(0, 100).toFixed(1)}%;animation-duration:${R(10, 18).toFixed(1)}s;animation-delay:${(-R(0, 18)).toFixed(1)}s"></i>`);
+  if (kinds.includes("hearts")) add(10, () => `<i class="ht" style="left:${R(0, 100).toFixed(1)}%;animation-duration:${R(9, 15).toFixed(1)}s;animation-delay:${(-R(0, 15)).toFixed(1)}s">♥</i>`);
+  if (kinds.includes("confetti")) {
+    const cols = ["--accent", "--accent-2", "--warm", "--petal"];
+    add(22, () => `<i class="cf" style="left:${R(0, 100).toFixed(1)}%;animation-duration:${R(7, 13).toFixed(1)}s;animation-delay:${(-R(0, 13)).toFixed(1)}s;background:var(${cols[Math.floor(R(0, 4))]})"></i>`);
+  }
+  if (kinds.includes("stars")) add(16, () => `<i class="st" style="left:${R(0, 100).toFixed(1)}%;top:${R(0, 70).toFixed(1)}%;animation-delay:${(-R(0, 4)).toFixed(1)}s"></i>`);
+  if (kinds.includes("lanterns")) {
+    [[5, 0.6], [92, 2.1]].forEach(([l, d]) => parts.push(`<div class="lantern" style="left:${l}%;animation-delay:${-d}s"><svg viewBox="0 0 60 80" aria-hidden="true"><line x1="30" y1="0" x2="30" y2="10" stroke="#F2C14E" stroke-width="2"/><rect x="18" y="8" width="24" height="6" rx="2" fill="#F2C14E"/><ellipse cx="30" cy="42" rx="24" ry="28" fill="#D7261E"/><rect x="18" y="68" width="24" height="6" rx="2" fill="#F2C14E"/><line x1="30" y1="74" x2="30" y2="80" stroke="#F2C14E" stroke-width="2"/></svg></div>`));
+  }
+  host.innerHTML = parts.join("");
+}
+
+function applyTheme() {
+  const id = currentThemeId();
+  const th = THEMES[id] || THEMES.default;
+  const vars = PALETTE[id] || PALETTE.default;
+  Object.entries(vars).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
+  document.body.dataset.theme = id;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", vars["--bg"]);
+  if (applyTheme.last !== id) {
+    applyTheme.last = id;
+    buildDecor(th.decor);
+  }
+}
+
+// Khối giới thiệu ngày lễ trên trang chủ
+function holidayHTML() {
+  const id = currentThemeId();
+  const th = THEMES[id] || THEMES.default;
+  const now = new Date();
+  if (id !== "default") {
+    const greet = typeof th.greet === "function" ? th.greet(now) : th.greet;
+    const sub = typeof th.sub === "function" ? th.sub(now) : th.sub;
+    return `<section class="hol glass page">
+      <p class="eyebrow">Đang diễn ra · ${esc(th.name)}</p>
+      <h2 class="hol-title grad">${esc(greet)}</h2>
+      <p class="lead">${esc(sub)}</p>
+      <div class="hol-facts stagger">${th.facts.map((f, i) => `
+        <div class="hol-fact glass" style="--i:${i}">
+          <span class="hol-ic">${ICON[f[0]] || ICON.info}</span>
+          <b>${esc(f[1])}</b>
+          <p>${esc(f[2])}</p>
+        </div>`).join("")}</div>
+    </section>`;
+  }
+  const next = upcomingHolidays(now).slice(0, 3);
+  return `<section class="hol glass page">
+    <p class="eyebrow">Lịch ngày lễ sắp tới</p>
+    <h2 class="hol-title">Giao diện đổi theo từng ngày lễ</h2>
+    <p class="lead">Khi đến dịp lễ, màu sắc, hiệu ứng và nội dung giới thiệu của kho sẽ thay đổi cho phù hợp.</p>
+    <div class="hol-next stagger">${next.map((e, i) => `
+      <div class="hol-nx glass" style="--i:${i}">
+        <small>${esc(fmtDate(e.date.getTime()))}</small>
+        <b>${esc(THEMES[e.id].name)}</b>
+        <span>${daysUntilText(e.date, now)}</span>
+      </div>`).join("")}</div>
+  </section>`;
+}
+
 // ===================== TRANG CHỦ =====================
 function viewHome() {
   const st = listState();
@@ -1284,6 +1629,7 @@ function viewHome() {
     </div>
   </section>
 
+  ${holidayHTML()}
   <div class="section-head">
     <h2>Cách hoạt động</h2>
     <a class="link-more" href="#/huong-dan">Xem hướng dẫn chi tiết ${ICON.arrow}</a>
@@ -2540,16 +2886,21 @@ function toggleMusic() {
 
 // Hiệu ứng nghiêng thẻ theo vị trí chuột
 function bindTilt() {
+  let last = null, raf = false;
   document.addEventListener("pointermove", e => {
-    const c = e.target.closest && e.target.closest(".card");
-    if (!c) return;
-    const r = c.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width;
-    const y = (e.clientY - r.top) / r.height;
-    c.style.setProperty("--tx", ((0.5 - y) * 8).toFixed(2) + "deg");
-    c.style.setProperty("--ty", ((x - 0.5) * 10).toFixed(2) + "deg");
-    c.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
-    c.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
+    last = e;
+    if (raf) return;
+    raf = true;
+    requestAnimationFrame(() => {
+      raf = false;
+      const c = last.target.closest && last.target.closest(".card");
+      if (!c) return;
+      const r = c.getBoundingClientRect();
+      const x = (last.clientX - r.left) / r.width;
+      const y = (last.clientY - r.top) / r.height;
+      c.style.setProperty("--tx", ((0.5 - y) * 6).toFixed(2) + "deg");
+      c.style.setProperty("--ty", ((x - 0.5) * 8).toFixed(2) + "deg");
+    });
   }, { passive: true });
   document.addEventListener("pointerout", e => {
     const c = e.target.closest && e.target.closest(".card");
@@ -2697,6 +3048,12 @@ function onInput(e) {
 }
 
 function onChange(e) {
+  if (e.target.id === "themeSel") {
+    localStorage.setItem("kct_theme", e.target.value);
+    applyTheme();
+    render();
+    return;
+  }
   if (e.target.name === "imageFile") handleImagePick(e.target);
   if (e.target.name === "sort" && e.target.closest(".toolbar")) {
     ui.sort = e.target.value;
@@ -2734,6 +3091,10 @@ async function boot() {
     }
   });
   setInterval(tick, 1000);
+  applyTheme();
+  setInterval(() => {
+    if (currentThemeId() !== document.body.dataset.theme) { applyTheme(); render(); }
+  }, 60000);
   bindTilt();
   bindChrome();
   ["pointerdown", "keydown", "touchstart", "wheel"].forEach(ev =>
