@@ -668,6 +668,80 @@ body{background:var(--bg)}
 .hol-nx span{color:var(--muted);font-size:13.5px}
 @media (max-width:820px){.hol-facts,.hol-next{grid-template-columns:1fr}}
 @media (prefers-reduced-motion: reduce){#decor,.lantern{display:none}}
+
+/* ===== Trang ngày lễ ===== */
+.motif{width:96px;height:96px;flex:none;display:grid;place-items:center;border-radius:30px;background:rgba(255,255,255,.06);border:1px solid var(--line-2);color:var(--accent);animation:floaty 5s ease-in-out infinite}
+.motif svg{width:50px;height:50px}
+.motif.lg{width:150px;height:150px;border-radius:44px}
+.motif.lg svg{width:78px;height:78px}
+.motif.sm{width:64px;height:64px;border-radius:20px}
+.motif.sm svg{width:30px;height:30px}
+.hp{display:grid;gap:18px;max-width:1080px;margin:0 auto}
+.hp-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,4vw,44px);align-items:center;padding:clamp(24px,4vw,44px);position:relative;overflow:hidden}
+.hp-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(560px 260px at 0% 0%,rgba(255,255,255,.08),transparent 70%);pointer-events:none}
+.hp-hero>*{position:relative}
+.hp-copy{display:grid;gap:12px;min-width:0}
+.hp-copy h1{margin:0;font-size:clamp(30px,4.6vw,50px)}
+.hp-count{display:inline-flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:10px 16px;border-radius:16px;background:rgba(0,0,0,.28);border:1px solid var(--line);width:fit-content}
+.hp-count b{font-size:20px;color:var(--warm)}
+.hp-count small{color:var(--muted);font-size:13px}
+.hp-sec h2{margin-bottom:10px}
+.hp-text{color:var(--soft);font-size:16px;line-height:1.85;margin:0}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.quote{position:relative;margin:0;padding:26px 22px 22px;transition:transform .4s var(--spring),border-color .3s;animation:fadeUp .7s var(--ease) both;animation-delay:calc(var(--i,0) * 90ms)}
+.quote:hover{transform:translateY(-5px);border-color:var(--line-2)}
+.quote .qm{position:absolute;top:-6px;left:16px;font-size:58px;line-height:1;font-weight:800;color:var(--accent);opacity:.7;font-family:Georgia,serif}
+.quote p{margin:10px 0 0;font-size:16px;font-weight:600;line-height:1.5}
+.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sw{display:grid;gap:8px;justify-items:start}
+.sw span{display:block;width:100%;height:76px;border-radius:18px;border:1px solid var(--line-2);box-shadow:0 14px 26px -16px #000;transition:transform .4s var(--spring)}
+.sw:hover span{transform:translateY(-4px) scale(1.02)}
+.sw b{font-size:13.5px}
+.sw small{color:var(--muted);font-family:ui-monospace,Menlo,monospace;font-size:12px}
+.facts{display:grid;gap:12px}
+.fact{display:flex;align-items:center;gap:16px;padding:18px 20px;transition:transform .35s var(--ease),border-color .3s;animation:fadeUp .6s var(--ease) both;animation-delay:calc(var(--i,0) * 90ms)}
+.fact:hover{transform:translateX(6px);border-color:var(--line-2)}
+.fact-n{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:15px;color:var(--accent-ink);background:linear-gradient(135deg,var(--btn-a),var(--btn-b))}
+.fact p{margin:0;color:var(--soft);font-size:15px;line-height:1.6}
+.hl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.hl-card{display:flex;gap:16px;align-items:center;padding:20px;transition:transform .45s var(--spring),border-color .3s;animation:fadeUp .6s var(--ease) both;animation-delay:calc(var(--i,0) * 70ms)}
+.hl-card:hover{transform:translateY(-6px);border-color:var(--line-2)}
+.hl-body{display:grid;gap:4px;min-width:0}
+.hl-body h3{margin:4px 0 0;font-size:16.5px}
+.hl-body small{color:var(--muted);font-size:13px}
+.hl-next{color:var(--accent);font-weight:700;font-size:13.5px}
+.hl-nx{text-decoration:none}
+.hl-nx:hover{transform:translateY(-4px)}
+@media (max-width:860px){.quotes{grid-template-columns:1fr}.swatches{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.hp-hero{grid-template-columns:1fr;justify-items:center;text-align:center}.hp-copy{justify-items:center}.hp-count{justify-content:center}.motif.lg{width:120px;height:120px}.motif.lg svg{width:62px;height:62px}}
+
+/* ===== Bản nhẹ: giảm lag ===== */
+.blob,.hero::before,.lk-card::before,.cta-band::before,.nav::after,.btn-primary::before,
+.kp-fill,.stat-ic,.live-pill i,.sp.now .sp-dot,.steps li.active>span,.motif,.eyebrow::before,
+.music-btn.playing .eq i,.particles i,.hv0,.hv1,.hv2,.kp-empty-ic,.lantern,.hero::after{animation:none!important}
+.grad{animation:none!important;background-size:100% 100%}
+.glass{box-shadow:0 10px 30px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.05)}
+.card:hover,.ctile:hover,.hl-card:hover,.feature:hover,.tip:hover,.quote:hover,.fact:hover,.hol-fact:hover{box-shadow:0 18px 36px -24px rgba(0,0,0,.7)}
+.hp-sec,.facts,.quotes,.feature-grid,.grid,.hl-grid,.faq,.timeline,.ctiles,.swatches,.two-col,.tips,.lk-chips,.hol-facts,.hol-next{content-visibility:auto;contain-intrinsic-size:auto 520px}
+body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused!important}
+@media (max-width:900px){
+  .nav,.drawer,.menu,.pstrip,.toast{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(12,16,24,.96)!important}
+  .glass{background:rgba(255,255,255,.05)!important}
+  .cursor-glow{display:none}
+}
+
+/* Mẹo nhanh, mẹo theo danh mục, mô tả danh mục */
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.qt{padding:18px;display:grid;gap:8px;align-content:start}
+.qt .feature-ic{width:40px;height:40px;border-radius:13px}
+.qt b{font-size:15px}
+.qt p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6}
+.ct-desc{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.55}
+.tips-list{display:grid;gap:12px}
+.tip-row{display:flex;gap:12px;align-items:flex-start}
+.tip-row span{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);font-weight:800;color:var(--accent);font-size:13px}
+.tip-row p{margin:0;color:var(--soft);line-height:1.6}
+@media (max-width:820px){.quick{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -842,6 +916,14 @@ const ICON = {
   mail: icoWrap('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/>'),
   user: icoWrap('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
   users: icoWrap('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 6 5"/>'),
+  link: icoWrap('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
+  heart: icoWrap('<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>'),
+  star: icoWrap('<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'),
+  flower: icoWrap('<circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="6" r="3"/><circle cx="18" cy="12" r="3"/><circle cx="12" cy="18" r="3"/><circle cx="6" cy="12" r="3"/>'),
+  tree: icoWrap('<path d="M12 3 6 12h3l-4 6h12l-4-6h3z"/><path d="M12 18v3"/>'),
+  balloon: icoWrap('<ellipse cx="12" cy="9" rx="5" ry="6"/><path d="M12 15l-1 2h2zM12 17v4"/>'),
+  pumpkin: icoWrap('<path d="M12 7c-4 0-7 2.5-7 6.5S8 20 12 20s7-2.5 7-6.5S16 7 12 7z"/><path d="M12 7V4.5M12 4.5c1-1 2.5-1 3 0"/>'),
+  lantern: icoWrap('<path d="M9 4h6M9 20h6M8 6h8l1 3v6l-1 3H8l-1-3V9z"/><path d="M12 2v2M12 20v2"/>'),
   shield: icoWrap('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>'),
   shield2: icoWrap('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>'),
   zap: icoWrap('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'),
@@ -1103,6 +1185,7 @@ const MENU = [
   ["trang-chu", "Trang chủ", "home"],
   ["cong-cu", "Kho công cụ", "grid"],
   ["gioi-thieu", "Giới thiệu", "info"],
+  ["le-hoi", "Ngày lễ", "gift"],
   ["huong-dan", "Hướng dẫn lấy key", "book"],
   ["lien-he", "Liên hệ", "mail"]
 ];
@@ -1178,6 +1261,7 @@ function render() {
 function tick() {
   const sig = sigOf(pendingAll());
   if (sig !== pendingSig) { render(); return; }
+  if (!document.querySelector("[data-until]")) return;
   const now = Date.now();
   document.querySelectorAll(".cd[data-until]").forEach(el => {
     el.textContent = fmtCountdown(Number(el.dataset.until) - now);
@@ -1197,6 +1281,7 @@ function view(r) {
     case "trang-chu": return viewHome();
     case "cong-cu": return r.id ? viewDetail(r.id) : viewCatalog(r.params);
     case "lay-key": return viewLayKey(r.id);
+    case "le-hoi": return viewHolidays(r.id);
     case "gioi-thieu": return viewAbout();
     case "huong-dan": return viewGuide();
     case "tai-khoan": return viewAccount();
@@ -1364,105 +1449,235 @@ const PALETTE = {
 };
 
 const THEMES = {
-  default: { name: "Mặc định", decor: [], greet: "Kho công cụ", sub: "", facts: [] },
+  default: { name: "Mặc định", decor: [], motif: "star", date: "", greet: "Kho công cụ", sub: "", history: "", customs: [], foods: [], greetings: [], facts: [] },
   tet: {
-    name: "Tết Nguyên Đán", decor: ["petals", "lanterns"],
+    name: "Tết Nguyên Đán", date: "Mùng 1 Tết theo âm lịch, thay đổi mỗi năm", decor: ["petals", "lanterns"], motif: "lantern",
     greet: "Chúc mừng năm mới",
     sub: now => { const t = TET.find(x => x.y === now.getFullYear()) || TET[0]; return `Xuân ${t.can} · Năm ${t.animal} · Đoàn viên và may mắn`; },
+    history: "Tết Nguyên Đán là lễ lớn nhất trong năm của người Việt, đánh dấu ngày đầu của năm âm lịch. Từ xa xưa, Tết gắn với đời sống nông nghiệp lúa nước: sau một vụ mùa, mọi người nghỉ ngơi, sum họp và bước vào năm mới với hy vọng về mùa màng và sức khỏe. Ngày nay Tết vẫn là dịp quan trọng nhất để gia đình đoàn tụ và tưởng nhớ tổ tiên.",
+    customs: [
+      ["home", "Dọn nhà đón Tết", "Quét dọn, sửa sang nhà cửa để gửi đi những điều cũ và đón điều mới vào nhà."],
+      ["gift", "Lì xì đầu năm", "Phong bao đỏ mừng tuổi, thường trao cho trẻ nhỏ kèm lời chúc an lành."],
+      ["users", "Sum họp gia đình", "Con cháu về quê hoặc đoàn tụ, cùng ăn cơm và trò chuyện bên mâm Tết."],
+      ["layers", "Cúng ông bà", "Mâm cúng gồm bánh, hoa quả và trà, thể hiện lòng hiếu kính với tổ tiên."]
+    ],
+    foods: [
+      ["Bánh chưng, bánh tét", "Bánh gạo nếp nhân đậu xanh và thịt, biểu tượng của đất trời và sự sum vầy."],
+      ["Dưa món, giò chả", "Món ăn truyền thống của dịp Tết, được chuẩn bị từ trước để đãi khách."],
+      ["Mứt, hạt dưa, trà", "Bộ ba đón khách đến chơi nhà, thể hiện sự hiếu khách của gia chủ."]
+    ],
+    greetings: ["Vạn sự như ý", "An khang thịnh vượng", "Năm mới phát tài phát lộc"],
     facts: [
-      ["users", "Ý nghĩa", "Tết Nguyên Đán là dịp đầu năm âm lịch. Gia đình sum họp, tổ tiên được tưởng nhớ và mọi người chúc nhau may mắn."],
-      ["gift", "Phong tục", "Dọn nhà đón năm mới, cúng ông bà, gói bánh chưng, và mừng tuổi bằng lì xì đỏ cho trẻ nhỏ."],
-      ["eye", "Hoa và màu sắc", "Đỏ và vàng tượng trưng cho may mắn. Hoa mai vàng thường gặp ở miền Nam, hoa đào ở miền Bắc."]
+      "Hoa mai vàng thường gặp ở miền Nam, còn hoa đào thường gặp ở miền Bắc.",
+      "Màu đỏ tượng trưng cho may mắn và xua đuổi điều không tốt.",
+      "Nhiều gia đình kiêng quét nhà vào mùng 1 để không quét đi tài lộc."
     ]
   },
   xmas: {
-    name: "Giáng sinh", decor: ["snow", "stars"],
+    name: "Giáng sinh", date: "25/12 hằng năm, đêm 24/12 là Đêm Noel", decor: ["snow", "stars"], motif: "tree",
     greet: "Giáng sinh an lành",
     sub: now => `Đêm Noel ${now.getFullYear()} · Chúc bạn một mùa lễ ấm áp`,
+    history: "Lễ Giáng sinh kỷ niệm ngày Chúa Giêsu ra đời theo truyền thống Kitô giáo. Từ khoảng thế kỷ IV, ngày 25/12 được chọn để tổ chức lễ. Ngày nay, Giáng sinh còn là dịp văn hóa và gia đình ở nhiều nơi trên thế giới, với đèn trang trí, nhạc lễ và những buổi tụ họp ấm cúng.",
+    customs: [
+      ["layers", "Cây thông Noel", "Cây thông được trang trí bằng đèn, quả cầu và ngôi sao ở đỉnh, tượng trưng cho sự sống."],
+      ["gift", "Trao quà", "Quà được đặt dưới cây thông hoặc trao vào đêm 24/12 và sáng 25/12."],
+      ["mail", "Thiệp chúc mừng", "Gửi thiệp cho người thân và bạn bè là cách phổ biến để chúc một mùa lễ bình an."],
+      ["star", "Hang đá", "Nhiều nhà thờ và gia đình trưng bày hang đá để nhớ về đêm Chúa ra đời."]
+    ],
+    foods: [
+      ["Gà tây, thịt quay", "Bữa tối đoàn viên thường là món chính trong gia đình nhiều nước phương Tây."],
+      ["Bánh gừng, bánh quy", "Các loại bánh được trang trí hình ngôi sao, cây thông và ông già Noel."],
+      ["Bữa tiệc gia đình", "Ngồi bên nhau, chia sẻ những câu chuyện trong năm là phần quan trọng nhất."]
+    ],
+    greetings: ["Merry Christmas, Giáng sinh an lành", "Chúc bạn một mùa lễ bình an và ấm áp", "Mong điều tốt lành đến với bạn và gia đình"],
     facts: [
-      ["info", "Ý nghĩa", "Lễ Giáng sinh (25/12) kỷ niệm sự ra đời của Chúa Giêsu theo truyền thống Kitô giáo."],
-      ["layers", "Biểu tượng", "Cây thông, đèn trang trí và ngôi sao tượng trưng cho sự sống và niềm hy vọng."],
-      ["gift", "Đêm Noel", "Đêm 24/12 là đêm Noel. Nhiều gia đình trao quà, gửi thiệp và tụ họp bên nhau."]
+      "Ông già Noel mặc áo đỏ viền trắng trở nên phổ biến ở phương Tây từ thế kỷ XIX.",
+      "Đêm 24/12 thường có thánh lễ và những bài hát mừng Chúa, gọi là đêm Thánh.",
+      "Ở Việt Nam, nhiều thành phố và nhà thờ trang trí đèn rực rỡ vào mùa Giáng sinh."
     ]
   },
   newyear: {
-    name: "Năm mới Dương lịch", decor: ["confetti", "stars"],
+    name: "Năm mới Dương lịch", date: "1/1 hằng năm theo lịch Dương", decor: ["confetti", "stars"], motif: "star",
     greet: now => `Chúc mừng năm ${now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear()}`,
     sub: () => "Bắt đầu năm mới bằng một mục tiêu rõ ràng",
+    history: "Tết Dương lịch đánh dấu ngày đầu tiên của năm theo lịch Gregory, lịch được sử dụng phổ biến trên thế giới. Lịch này được Giáo hoàng Gregory XIII ban hành năm 1582. Nhiều quốc gia đón năm mới bằng đếm ngược và pháo hoa, như một dịp để nhìn lại năm cũ và khởi đầu điều mới.",
+    customs: [
+      ["zap", "Đếm ngược", "Đêm 31/12 nhiều thành phố tổ chức đếm ngược và bắn pháo hoa chào năm mới."],
+      ["check", "Lập danh sách mục tiêu", "Viết ra những việc muốn làm trong năm mới để theo dõi tiến độ từng tháng."],
+      ["users", "Gặp gỡ bạn bè", "Nhiều người tụ họp cùng bạn bè và gia đình để chúc nhau năm mới."],
+      ["gift", "Gửi lời chúc", "Lời chúc qua tin nhắn hoặc thiệp là cách đơn giản để gửi yêu thương."]
+    ],
+    foods: [
+      ["Bữa tiệc giao thừa", "Món ăn chia sẻ và đồ uống thường được chuẩn bị cho đêm 31/12."],
+      ["Đồ uống nóng", "Trà, cacao hoặc đồ uống không cồn giúp ấm áp những đêm cuối năm."],
+      ["Bánh ngọt", "Bánh kem hoặc bánh ngọt thường có mặt trong các buổi tiệc chào năm mới."]
+    ],
+    greetings: ["Năm mới an vui và thành công", "Chúc bạn một năm đầy niềm vui", "Mọi điều bạn mong muốn sẽ đến"],
     facts: [
-      ["clock", "Ý nghĩa", "Tết Dương lịch (1/1) đánh dấu năm mới theo lịch Dương, được nhiều nước tổ chức đếm ngược chào năm mới."],
-      ["zap", "Thông lệ", "Đếm ngược, bắn pháo hoa và đặt ra những mục tiêu cho năm sắp tới."],
-      ["check", "Mẹo nhỏ", "Viết ra ba điều muốn làm trong năm mới là cách đơn giản để bắt đầu một năm có định hướng."]
+      "Các nước đón năm mới lần lượt theo múi giờ, nên năm mới đến trước ở những nơi phía đông.",
+      "Pháo hoa thường được bắn để đánh dấu thời khắc chuyển giao năm.",
+      "Nhiều người chọn một từ khóa cho năm mới thay vì những quyết tâm dài dòng."
     ]
   },
   valentine: {
-    name: "Valentine", decor: ["hearts"],
+    name: "Valentine", date: "14/2 hằng năm", decor: ["hearts"], motif: "heart",
     greet: "Ngày Valentine ngọt ngào",
-    sub: () => "Dành cho tình yêu và những người thân thiết",
+    sub: () => "Dành cho tình yêu, tình bạn và những người thân thiết",
+    history: "Ngày Lễ Tình nhân (Valentine's Day) gắn với tên Thánh Valentine, tuy nguồn gốc chi tiết còn nhiều điều chưa rõ ràng. Qua nhiều thế kỷ, ngày này trở thành dịp để bày tỏ tình cảm. Ngày nay, Valentine không chỉ dành cho các cặp đôi mà còn là dịp tri ân bạn bè và người thân.",
+    customs: [
+      ["flower", "Hoa hồng", "Hoa hồng đỏ là món quà quen thuộc, thường tượng trưng cho tình yêu nồng nàn."],
+      ["mail", "Thiệp viết tay", "Một tấm thiệp viết tay thường được trân trọng hơn món quà đắt tiền."],
+      ["users", "Hẹn hò", "Nhiều cặp đôi chọn một bữa tối hoặc buổi đi chơi nhẹ nhàng."],
+      ["heart", "Tri ân bạn bè", "Dịp này cũng là lúc để nói lời cảm ơn với người bạn thân."]
+    ],
+    foods: [
+      ["Socola và bánh ngọt", "Socola là món quà phổ biến và dễ chia sẻ."],
+      ["Bữa tối lãng mạn", "Một bữa tối đơn giản, không gian ấm áp thường được chọn."],
+      ["Trà hoa và đồ uống nhẹ", "Đồ uống dịu nhẹ giúp buổi gặp gỡ thêm thư thái."]
+    ],
+    greetings: ["Chúc bạn một ngày tràn đầy yêu thương", "Yêu thương là điều đẹp nhất", "Luôn có người thương bên cạnh"],
     facts: [
-      ["user", "Ý nghĩa", "Ngày Valentine 14/2 là dịp dành cho tình yêu, bạn bè và những người quan trọng."],
-      ["gift", "Quà thường gặp", "Hoa hồng đỏ, socola và thiệp viết tay là những món quà phổ biến."],
-      ["eye", "Màu sắc", "Hồng và đỏ là hai màu gắn liền với tình yêu."]
+      "Màu đỏ và hồng là hai màu gắn với tình yêu trong văn hóa phương Tây.",
+      "Hoa hồng đỏ thường được tặng với số lượng khác nhau, mỗi số mang một thông điệp.",
+      "Nhiều nước dành ngày này để tôn vinh cả tình bạn, không chỉ tình yêu đôi lứa."
     ]
   },
   womens: {
-    name: "Ngày Quốc tế Phụ nữ", decor: ["petals"],
+    name: "Ngày Quốc tế Phụ nữ", date: "8/3 hằng năm", decor: ["petals"], motif: "flower",
     greet: "Chúc mừng 8/3",
     sub: () => "Tôn vinh những người phụ nữ tuyệt vời quanh bạn",
+    history: "Ngày Quốc tế Phụ nữ 8/3 bắt nguồn từ phong trào đấu tranh cho quyền bình đẳng, quyền bầu cử và điều kiện làm việc tốt hơn của phụ nữ vào đầu thế kỷ XX. Liên hợp quốc chính thức công nhận ngày này năm 1977. Đây là dịp ghi nhận những đóng góp của phụ nữ trong gia đình, xã hội và công việc.",
+    customs: [
+      ["flower", "Tặng hoa", "Hoa là món quà phổ biến nhất để bày tỏ lòng biết ơn."],
+      ["mail", "Lời cảm ơn", "Một lời cảm ơn chân thành có thể làm ngày của ai đó thêm ý nghĩa."],
+      ["users", "Gặp gỡ, giao lưu", "Nhiều nơi tổ chức các buổi giao lưu và tọa đàm về vai trò phụ nữ."],
+      ["heart", "Chăm sóc bản thân", "Dành thời gian nghỉ ngơi và làm điều mình thích cũng là một cách tôn vinh."]
+    ],
+    foods: [
+      ["Bữa ăn gia đình", "Cả nhà cùng nấu một bữa ăn yêu thích cho người phụ nữ trong gia đình."],
+      ["Trà chiều cùng bạn bè", "Một buổi trà chiều nhẹ nhàng thường được chọn cho dịp này."],
+      ["Bánh ngọt và hoa quả", "Món tráng miệng nhẹ nhàng, dễ chia sẻ trong các buổi gặp mặt."]
+    ],
+    greetings: ["Chúc mừng 8/3, phụ nữ rạng rỡ", "Luôn tự tin và tỏa sáng", "Hạnh phúc và bình an"],
     facts: [
-      ["users", "Ý nghĩa", "Ngày Quốc tế Phụ nữ 8/3 ghi nhận những đóng góp của phụ nữ trong gia đình, xã hội và công việc."],
-      ["clock", "Nguồn gốc", "Ngày này bắt nguồn từ phong trào đấu tranh cho quyền lợi của phụ nữ đầu thế kỷ XX."],
-      ["gift", "Gợi ý", "Hoa, lời cảm ơn và một buổi tối nhẹ nhàng là những món quà ý nghĩa."]
+      "Màu tím, trắng và xanh lá là bộ ba màu gắn với ngày 8/3 trong nhiều nước.",
+      "Ngày Quốc tế Phụ nữ được kỷ niệm ở hàng trăm quốc gia với nhiều hoạt động khác nhau.",
+      "Ở Việt Nam, nhiều gia đình và cơ quan dành dịp này để bày tỏ sự tri ân với phụ nữ."
     ]
   },
   lao_dong: {
-    name: "30/4 – 1/5", decor: ["confetti"],
+    name: "30/4 – 1/5", date: "30/4 và 1/5 hằng năm", decor: ["confetti"], motif: "star",
     greet: "Mừng 30/4 và 1/5",
     sub: () => "Kỷ niệm ngày thống nhất đất nước và tôn vinh người lao động",
+    history: "Ngày 30/4/1975, quân và dân ta giải phóng hoàn toàn miền Nam, thống nhất đất nước. Ngày 1/5 là Ngày Quốc tế Lao động, tôn vinh người lao động trên toàn thế giới. Ngày này bắt nguồn từ phong trào đòi ngày làm việc 8 giờ tại Mỹ vào năm 1886.",
+    customs: [
+      ["star", "Treo cờ Tổ quốc", "Cờ đỏ sao vàng được treo ở nhiều nhà và cơ quan trong dịp lễ."],
+      ["users", "Diễu hành và giao lưu", "Nhiều địa phương tổ chức các buổi diễu hành và hoạt động văn hóa."],
+      ["gift", "Nghỉ lễ đoàn tụ", "Kỳ nghỉ dài là dịp để đi du lịch hoặc về quê thăm gia đình."],
+      ["book", "Ôn lại lịch sử", "Đọc và kể lại những trang sử về những người đã hy sinh cho đất nước."]
+    ],
+    foods: [
+      ["Món ăn gia đình", "Bữa cơm đoàn tụ với những món quen thuộc của mỗi nhà."],
+      ["Đặc sản địa phương", "Mỗi vùng có món ăn riêng, rất thú vị khi đi du lịch dịp lễ."],
+      ["Đồ ăn dã ngoại", "Picnic ở công viên hoặc bãi biển là hoạt động quen thuộc những ngày nghỉ."]
+    ],
+    greetings: ["Mừng ngày thống nhất đất nước", "Chúc bạn kỳ nghỉ vui vẻ", "Tự hào Việt Nam"],
     facts: [
-      ["info", "Ngày 30/4", "Ngày 30/4/1975 đánh dấu sự kiện thống nhất đất nước, kết thúc chiến tranh."],
-      ["users", "Ngày 1/5", "Ngày Quốc tế Lao động 1/5 tôn vinh người lao động trên toàn thế giới."],
-      ["eye", "Gợi ý", "Kỳ nghỉ lễ dài là dịp tốt để đi đâu đó hoặc sum họp gia đình."]
+      "Ngày 30/4 còn được gọi là Ngày Giải phóng miền Nam, thống nhất đất nước.",
+      "Ngày Quốc tế Lao động 1/5 bắt nguồn từ phong trào đòi ngày làm việc 8 giờ năm 1886.",
+      "Kỳ nghỉ 30/4 – 1/5 là một trong những kỳ nghỉ dài nhất trong năm."
     ]
   },
   children: {
-    name: "Quốc tế Thiếu nhi", decor: ["confetti"],
+    name: "Quốc tế Thiếu nhi", date: "1/6 hằng năm", decor: ["confetti"], motif: "balloon",
     greet: "Chúc mừng 1/6",
     sub: () => "Ngày của những người bạn nhỏ",
+    history: "Ngày Quốc tế Thiếu nhi 1/6 được đề xuất năm 1949 tại một hội nghị của Liên đoàn Dân chủ Phụ nữ Quốc tế và dần trở thành ngày kỷ niệm chung trên thế giới. Ngày này nhắc nhở người lớn về quyền được học tập, vui chơi và được bảo vệ của trẻ em.",
+    customs: [
+      ["zap", "Vui chơi ngoài trời", "Các trò chơi và hoạt động thể thao tập thể thường được tổ chức ở trường và khu dân cư."],
+      ["gift", "Tặng quà", "Đồ chơi, sách và bánh kẹo là những món quà được trẻ em mong đợi."],
+      ["book", "Đọc sách cùng nhau", "Nhiều thư viện tổ chức các buổi kể chuyện cho trẻ nhỏ."],
+      ["users", "Gia đình cùng chơi", "Cha mẹ dành thời gian đi chơi và trò chuyện cùng con."]
+    ],
+    foods: [
+      ["Bánh kẹo", "Những món bánh kẹo ngọt ngào luôn có mặt trong các buổi vui chơi."],
+      ["Sữa và trái cây", "Đồ uống và trái cây tươi giúp các bé khỏe mạnh khi vui chơi."],
+      ["Picnic", "Bữa ăn dã ngoại trên bãi cỏ là lựa chọn quen thuộc của gia đình có trẻ nhỏ."]
+    ],
+    greetings: ["Chúc bé luôn vui khỏe", "Tuổi thơ rực rỡ", "Lớn lên thật hạnh phúc"],
     facts: [
-      ["info", "Ý nghĩa", "Ngày Quốc tế Thiếu nhi 1/6 dành cho trẻ em trên khắp thế giới."],
-      ["zap", "Hoạt động", "Các chương trình vui chơi, đọc sách và tặng quà thường được tổ chức trong dịp này."],
-      ["user", "Gợi ý", "Dành thời gian chơi cùng trẻ là món quà được nhiều bé mong đợi nhất."]
+      "Công ước về Quyền trẻ em của Liên hợp quốc được thông qua năm 1989.",
+      "Trẻ em có quyền được học tập, được vui chơi và được bảo vệ khỏi bạo lực.",
+      "Ngày 1/6 là dịp để người lớn lắng nghe và trân trọng ý kiến của trẻ em."
     ]
   },
   quocKhanh: {
-    name: "Quốc khánh 2/9", decor: ["stars"],
+    name: "Quốc khánh 2/9", date: "2/9 hằng năm", decor: ["stars"], motif: "star",
     greet: "Mừng Quốc khánh 2/9",
     sub: () => "Tự hào Việt Nam",
+    history: "Ngày 2/9/1945, tại Quảng trường Ba Đình, Hà Nội, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập, khai sinh nước Việt Nam Dân chủ Cộng hòa. Ngày này đánh dấu một bước ngoặt lịch sử của dân tộc và là ngày lễ quốc gia quan trọng của Việt Nam.",
+    customs: [
+      ["star", "Treo cờ Tổ quốc", "Cờ đỏ sao vàng rợp khắp đường phố, nhà cửa và cơ quan."],
+      ["users", "Lễ kỷ niệm", "Các buổi lễ, diễu binh và diễu hành thường được tổ chức ở nhiều nơi."],
+      ["zap", "Pháo hoa", "Pháo hoa là điểm nhấn của không khí đêm lễ."],
+      ["book", "Tìm hiểu lịch sử", "Đọc và kể lại những trang sử hào hùng giúp thế hệ trẻ hiểu thêm về đất nước."]
+    ],
+    foods: [
+      ["Bữa cơm đoàn tụ", "Gia đình sum họp, cùng thưởng thức những món ăn quen thuộc."],
+      ["Đặc sản vùng miền", "Mỗi vùng miền có đặc sản riêng, thích hợp để giới thiệu khi đi chơi dịp lễ."],
+      ["Bánh kẹo và trà", "Những món nhỏ dùng để tiếp khách đến chơi trong ngày lễ."]
+    ],
+    greetings: ["Mừng Quốc khánh 2/9", "Việt Nam hùng cường", "Tự hào Việt Nam"],
     facts: [
-      ["info", "Ý nghĩa", "Ngày 2/9/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập tại Quảng trường Ba Đình, khai sinh nước Việt Nam Dân chủ Cộng hòa."],
-      ["layers", "Biểu tượng", "Lá cờ đỏ sao vàng là biểu tượng thiêng liêng của đất nước."],
-      ["zap", "Không khí lễ", "Lễ diễu binh, diễu hành và pháo hoa thường được tổ chức trong dịp này."]
+      "Tuyên ngôn Độc lập mở đầu bằng những lời khẳng định về quyền bình đẳng và tự do của con người.",
+      "Cờ đỏ sao vàng có nền đỏ tượng trưng cho cách mạng, sao vàng năm cánh tượng trưng cho sự đoàn kết.",
+      "Ngày 2/9 là ngày lễ quốc gia của Việt Nam, được cả nước tổ chức kỷ niệm."
     ]
   },
   halloween: {
-    name: "Halloween", decor: ["stars"],
+    name: "Halloween", date: "31/10 hằng năm", decor: ["stars"], motif: "pumpkin",
     greet: "Halloween vui vẻ",
     sub: () => "Hóa trang, trang trí và những đêm kỳ bí",
+    history: "Halloween có nguồn gốc từ lễ Samhain của người Celt cổ ở Ireland và Scotland, đánh dấu cuối mùa hè và đầu mùa đông. Qua nhiều thế kỷ, lễ này dần trở thành dịp hóa trang, trang trí và vui chơi như ngày nay, đặc biệt phổ biến ở châu Âu và châu Mỹ.",
+    customs: [
+      ["pumpkin", "Khắc đèn bí ngô", "Bí ngô được khoét, khắc hình ngộ nghĩnh và thắp đèn bên trong."],
+      ["gift", "Đi xin kẹo", "Trẻ em hóa trang đi gõ cửa xin kẹo, theo câu nói quen thuộc 'trick or treat'."],
+      ["user", "Hóa trang", "Trang phục ma quái, phù thủy hoặc nhân vật yêu thích được chọn cho đêm này."],
+      ["users", "Tiệc hóa trang", "Các bữa tiệc và buổi diễu hành hóa trang thường được tổ chức."]
+    ],
+    foods: [
+      ["Kẹo và bánh quy hình ma", "Bánh quy và kẹo trang trí hình ma, bí ngô là món ăn đặc trưng."],
+      ["Bánh bí ngô", "Bí ngô là nguyên liệu quen thuộc của nhiều loại bánh ngọt dịp này."],
+      ["Đồ uống màu cam", "Đồ uống màu cam tươi vui hợp với không khí lễ hội."]
+    ],
+    greetings: ["Halloween vui vẻ", "Đêm kỳ bí nhiều niềm vui", "Trick or treat!"],
     facts: [
-      ["info", "Nguồn gốc", "Halloween (31/10) có nguồn gốc từ lễ hội Samhain của người Celt cổ đại."],
-      ["gift", "Truyền thống", "Hóa trang, trang trí bí ngô và đi xin kẹo là những hoạt động phổ biến."],
-      ["eye", "Màu sắc", "Cam và tím là hai màu biểu tượng của dịp này."]
+      "Đèn Jack-o'-lantern làm từ bí ngô có nguồn gốc từ một truyền thuyết dân gian về một người tên Jack.",
+      "Cam và đen là hai màu biểu tượng của Halloween.",
+      "Ngày nay Halloween ngày càng phổ biến ở nhiều nước, trong đó có Việt Nam."
     ]
   },
   teachers: {
-    name: "Ngày Nhà giáo Việt Nam", decor: ["petals"],
+    name: "Ngày Nhà giáo Việt Nam", date: "20/11 hằng năm", decor: ["petals"], motif: "book",
     greet: "Tri ân thầy cô 20/11",
     sub: () => "Cảm ơn những người đã dạy dỗ thế hệ hôm nay",
+    history: "Ngày Nhà giáo Việt Nam 20/11 được chọn để tôn vinh những người thầy, người cô đã dạy dỗ chúng ta. Ngày này được Nhà nước Việt Nam quy định từ năm 1982, là dịp để học trò và xã hội bày tỏ lòng biết ơn đối với nghề dạy học.",
+    customs: [
+      ["gift", "Tặng quà thầy cô", "Hoa, thiệp và món quà nhỏ thể hiện lòng biết ơn."],
+      ["mail", "Viết thư tri ân", "Nhiều học trò viết thư hoặc thiệp chúc mừng thầy cô."],
+      ["users", "Gặp mặt, tụ họp", "Các lớp học và trường học tổ chức buổi gặp mặt để tri ân."],
+      ["book", "Vận dụng điều đã học", "Áp dụng những điều học được vào cuộc sống là cách tri ân thiết thực nhất."]
+    ],
+    foods: [
+      ["Bữa liên hoan lớp", "Các lớp học thường tổ chức liên hoan nhỏ để cảm ơn thầy cô."],
+      ["Bánh kẹo và trái cây", "Những món nhẹ nhàng, dễ mang đến trường trong ngày lễ."],
+      ["Trà và bánh nhẹ", "Buổi gặp mặt thân mật với trà và bánh là lựa chọn quen thuộc."]
+    ],
+    greetings: ["Chúc thầy cô sức khỏe và hạnh phúc", "Biết ơn thầy cô đã dạy dỗ", "Nghề giáo thật cao quý"],
     facts: [
-      ["info", "Ý nghĩa", "Ngày Nhà giáo Việt Nam 20/11 tôn vinh những người thầy, người cô đã dạy dỗ chúng ta."],
-      ["gift", "Lời tri ân", "Một lời cảm ơn hoặc một tấm thiệp là cách đơn giản để gửi lòng biết ơn."],
-      ["users", "Cách thể hiện", "Nhiều học sinh tự làm quà, viết thư hoặc tụ họp để tri ân thầy cô."]
+      "Câu tục ngữ 'Không thầy đố mày làm nên' nhắc nhở về vai trò quan trọng của người thầy.",
+      "Ngày 20/11 là dịp để cả xã hội nhìn lại và tôn vinh nghề dạy học.",
+      "Nhiều trường học tổ chức lễ tri ân và các chương trình văn nghệ vào dịp này."
     ]
   }
 };
@@ -1530,14 +1745,14 @@ function buildDecor(kinds) {
   const R = (a, b) => a + Math.random() * (b - a);
   const parts = [];
   const add = (n, fn) => { for (let i = 0; i < n; i++) parts.push(fn()); };
-  if (kinds.includes("snow")) add(18, () => `<i class="fl" style="left:${R(0, 100).toFixed(1)}%;animation-duration:${R(9, 16).toFixed(1)}s;animation-delay:${(-R(0, 16)).toFixed(1)}s;width:${R(3, 7).toFixed(1)}px;height:${R(3, 7).toFixed(1)}px"></i>`);
-  if (kinds.includes("petals")) add(12, () => `<i class="pt" style="left:${R(0, 100).toFixed(1)}%;animation-duration:${R(10, 18).toFixed(1)}s;animation-delay:${(-R(0, 18)).toFixed(1)}s"></i>`);
-  if (kinds.includes("hearts")) add(10, () => `<i class="ht" style="left:${R(0, 100).toFixed(1)}%;animation-duration:${R(9, 15).toFixed(1)}s;animation-delay:${(-R(0, 15)).toFixed(1)}s">♥</i>`);
+  if (kinds.includes("snow")) add(8, () => `<i class="fl" style="left:${R(0, 100).toFixed(1)}%;animation-duration:${R(9, 16).toFixed(1)}s;animation-delay:${(-R(0, 16)).toFixed(1)}s;width:${R(3, 7).toFixed(1)}px;height:${R(3, 7).toFixed(1)}px"></i>`);
+  if (kinds.includes("petals")) add(6, () => `<i class="pt" style="left:${R(0, 100).toFixed(1)}%;animation-duration:${R(10, 18).toFixed(1)}s;animation-delay:${(-R(0, 18)).toFixed(1)}s"></i>`);
+  if (kinds.includes("hearts")) add(5, () => `<i class="ht" style="left:${R(0, 100).toFixed(1)}%;animation-duration:${R(9, 15).toFixed(1)}s;animation-delay:${(-R(0, 15)).toFixed(1)}s">♥</i>`);
   if (kinds.includes("confetti")) {
     const cols = ["--accent", "--accent-2", "--warm", "--petal"];
-    add(22, () => `<i class="cf" style="left:${R(0, 100).toFixed(1)}%;animation-duration:${R(7, 13).toFixed(1)}s;animation-delay:${(-R(0, 13)).toFixed(1)}s;background:var(${cols[Math.floor(R(0, 4))]})"></i>`);
+    add(9, () => `<i class="cf" style="left:${R(0, 100).toFixed(1)}%;animation-duration:${R(7, 13).toFixed(1)}s;animation-delay:${(-R(0, 13)).toFixed(1)}s;background:var(${cols[Math.floor(R(0, 4))]})"></i>`);
   }
-  if (kinds.includes("stars")) add(16, () => `<i class="st" style="left:${R(0, 100).toFixed(1)}%;top:${R(0, 70).toFixed(1)}%;animation-delay:${(-R(0, 4)).toFixed(1)}s"></i>`);
+  if (kinds.includes("stars")) add(8, () => `<i class="st" style="left:${R(0, 100).toFixed(1)}%;top:${R(0, 70).toFixed(1)}%;animation-delay:${(-R(0, 4)).toFixed(1)}s"></i>`);
   if (kinds.includes("lanterns")) {
     [[5, 0.6], [92, 2.1]].forEach(([l, d]) => parts.push(`<div class="lantern" style="left:${l}%;animation-delay:${-d}s"><svg viewBox="0 0 60 80" aria-hidden="true"><line x1="30" y1="0" x2="30" y2="10" stroke="#F2C14E" stroke-width="2"/><rect x="18" y="8" width="24" height="6" rx="2" fill="#F2C14E"/><ellipse cx="30" cy="42" rx="24" ry="28" fill="#D7261E"/><rect x="18" y="68" width="24" height="6" rx="2" fill="#F2C14E"/><line x1="30" y1="74" x2="30" y2="80" stroke="#F2C14E" stroke-width="2"/></svg></div>`));
   }
@@ -1557,7 +1772,13 @@ function applyTheme() {
   }
 }
 
-// Khối giới thiệu ngày lễ trên trang chủ
+// Ngày diễn ra tiếp theo của một chủ đề
+function nextOccurrence(id, now = new Date()) {
+  const e = upcomingHolidays(now).find(x => x.id === id);
+  return e ? e.date : null;
+}
+
+// Khối ngày lễ trên trang chủ
 function holidayHTML() {
   const id = currentThemeId();
   const th = THEMES[id] || THEMES.default;
@@ -1569,26 +1790,151 @@ function holidayHTML() {
       <p class="eyebrow">Đang diễn ra · ${esc(th.name)}</p>
       <h2 class="hol-title grad">${esc(greet)}</h2>
       <p class="lead">${esc(sub)}</p>
-      <div class="hol-facts stagger">${th.facts.map((f, i) => `
+      <div class="hol-facts stagger">${th.customs.slice(0, 3).map((c, i) => `
         <div class="hol-fact glass" style="--i:${i}">
-          <span class="hol-ic">${ICON[f[0]] || ICON.info}</span>
-          <b>${esc(f[1])}</b>
-          <p>${esc(f[2])}</p>
+          <span class="hol-ic">${ICON[c[0]] || ICON.info}</span>
+          <b>${esc(c[1])}</b>
+          <p>${esc(c[2])}</p>
         </div>`).join("")}</div>
+      <div class="actions"><a class="btn btn-primary btn-lg" href="#/le-hoi/${id}">Xem trang ngày lễ đầy đủ ${ICON.arrow}</a></div>
     </section>`;
   }
-  const next = upcomingHolidays(now).slice(0, 3);
+  const next = upcomingHolidays(now).slice(0, 4);
   return `<section class="hol glass page">
     <p class="eyebrow">Lịch ngày lễ sắp tới</p>
     <h2 class="hol-title">Giao diện đổi theo từng ngày lễ</h2>
-    <p class="lead">Khi đến dịp lễ, màu sắc, hiệu ứng và nội dung giới thiệu của kho sẽ thay đổi cho phù hợp.</p>
+    <p class="lead">Mỗi dịp lễ có màu sắc, hiệu ứng, phong tục và lời chúc riêng. Bấm vào từng ngày để xem chi tiết.</p>
     <div class="hol-next stagger">${next.map((e, i) => `
-      <div class="hol-nx glass" style="--i:${i}">
+      <a class="hol-nx glass" style="--i:${i}" href="#/le-hoi/${e.id}">
         <small>${esc(fmtDate(e.date.getTime()))}</small>
         <b>${esc(THEMES[e.id].name)}</b>
         <span>${daysUntilText(e.date, now)}</span>
-      </div>`).join("")}</div>
+      </a>`).join("")}</div>
+    <div class="actions"><a class="btn btn-ghost" href="#/le-hoi">${ICON.gift}<span>Xem tất cả ngày lễ</span></a></div>
   </section>`;
+}
+
+// Danh sách các ngày lễ
+function viewHolidays(id) {
+  if (id) return viewHolidayPage(id);
+  const now = new Date();
+  const cur = currentThemeId();
+  const list = Object.keys(THEMES).filter(k => k !== "default");
+  return `
+  <header class="page-head page">
+    <p class="eyebrow">Lịch ngày lễ</p>
+    <h1>Ngày lễ trong năm</h1>
+    <p class="lead">Mỗi dịp lễ có giao diện, phong tục, món ăn và lời chúc riêng. Chọn một ngày để xem chi tiết.</p>
+  </header>
+  <div class="hl-grid stagger">${list.map((k, i) => {
+    const th = THEMES[k];
+    const nx = nextOccurrence(k, now);
+    return `<a class="hl-card glass" style="--i:${i}" href="#/le-hoi/${k}">
+      <span class="motif sm">${ICON[th.motif] || ICON.star}</span>
+      <div class="hl-body">
+        ${cur === k ? `<span class="live-pill"><i></i>Đang diễn ra</span>` : ""}
+        <h3>${esc(th.name)}</h3>
+        <small>${esc(th.date)}</small>
+        <span class="hl-next">${nx ? daysUntilText(nx, now) : "Chưa có lịch"}</span>
+      </div>
+    </a>`;
+  }).join("")}</div>`;
+}
+
+// Trang chi tiết một ngày lễ
+function viewHolidayPage(id) {
+  const th = THEMES[id];
+  if (!th || id === "default") {
+    return notice("Không tìm thấy ngày lễ", "Ngày lễ này chưa có trong lịch.", `<a class="btn btn-ghost" href="#/le-hoi">Xem các ngày lễ</a>`);
+  }
+  const now = new Date();
+  const next = nextOccurrence(id, now);
+  const greet = typeof th.greet === "function" ? th.greet(now) : th.greet;
+  const sub = typeof th.sub === "function" ? th.sub(now) : th.sub;
+  const pal = PALETTE[id] || PALETTE.default;
+  const swatches = [["--accent", "Màu chủ đạo"], ["--accent-2", "Màu phụ"], ["--warm", "Ánh vàng"], ["--btn-b", "Màu nút"]]
+    .map(([k, l]) => `<div class="sw"><span style="background:${pal[k]}"></span><b>${l}</b><small>${pal[k]}</small></div>`).join("");
+  const cards = arr => arr.map((c, i) => `
+    <div class="feature glass" style="--i:${i}">
+      <span class="feature-ic">${ICON[c[0]] || ICON.info}</span>
+      <h3>${esc(c[1])}</h3>
+      <p>${esc(c[2])}</p>
+    </div>`).join("");
+  const isNow = currentThemeId() === id;
+  return `<div class="hp">
+    <nav class="crumbs page"><a href="#/le-hoi">Ngày lễ</a><span>/</span><span>${esc(th.name)}</span></nav>
+
+    <section class="hp-hero glass page">
+      <div class="hp-motif"><span class="motif lg">${ICON[th.motif] || ICON.star}</span></div>
+      <div class="hp-copy">
+        <p class="eyebrow">${isNow ? "Đang diễn ra" : "Ngày lễ"} · ${esc(th.date)}</p>
+        <h1 class="grad">${esc(greet)}</h1>
+        <p class="lead">${esc(sub)}</p>
+        <div class="hp-count">${next ? `<b>${daysUntilText(next, now)}</b><small>${esc(fmtDate(next.getTime()))}</small>` : `<b>Chưa có lịch</b>`}</div>
+        <div class="actions">
+          <button class="btn btn-primary btn-lg" type="button" data-action="use-theme" data-id="${id}">${ICON.eye}<span>Xem giao diện này</span></button>
+          <a class="btn btn-ghost btn-lg" href="#/cong-cu">${ICON.grid}<span>Vào kho công cụ</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass pad page hp-sec">
+      <h2>Lịch sử và ý nghĩa</h2>
+      <p class="hp-text">${esc(th.history)}</p>
+    </section>
+
+    <div class="section-head"><h2>Phong tục đáng nhớ</h2></div>
+    <div class="feature-grid">${cards(th.customs)}</div>
+
+    <div class="section-head"><h2>Món ăn và hoạt động</h2></div>
+    <div class="feature-grid">${cards(th.foods)}</div>
+
+    <div class="section-head"><h2>Lời chúc</h2></div>
+    <div class="quotes">${th.greetings.map((q, i) => `
+      <blockquote class="quote glass" style="--i:${i}"><span class="qm">“</span><p>${esc(q)}</p></blockquote>`).join("")}</div>
+
+    <div class="section-head"><h2>Bảng màu chủ đề</h2></div>
+    <div class="swatches glass pad">${swatches}</div>
+
+    <div class="section-head"><h2>Bạn có biết?</h2></div>
+    <div class="facts">${th.facts.map((f, i) => `
+      <div class="fact glass" style="--i:${i}"><span class="fact-n">${String(i + 1).padStart(2, "0")}</span><p>${esc(f)}</p></div>`).join("")}</div>
+
+    <div class="section-head"></div>
+    <div class="glass cta-band page">
+      <div>
+        <h2 style="margin-bottom:6px">Đón ${esc(th.name)} cùng kho công cụ</h2>
+        <p class="kv">Giao diện theo dịp này sẽ được áp dụng khi bạn bấm nút bên dưới.</p>
+      </div>
+      <div class="actions"><a class="btn btn-primary btn-lg" href="#/cong-cu">${ICON.grid}<span>Vào kho công cụ</span></a></div>
+    </div>
+  </div>`;
+}
+
+// ===================== NỘI DUNG CHI TIẾT =====================
+const CAT_DESC = {
+  "Thủ thuật Windows": "Tối ưu, dọn dẹp và sửa lỗi cho máy tính chạy Windows.",
+  "Code & Dev": "Công cụ cho lập trình viên: định dạng, kiểm tra và tự động hóa.",
+  "Chỉnh sửa Ảnh/Video": "LUT màu, mẫu chỉnh sửa và tài nguyên sáng tạo cho ảnh và video.",
+  "Tiện ích Mobile": "Tiện ích cho điện thoại: nén file, dọn dẹp và tối ưu.",
+  "Khác": "Những công cụ tiện lợi không thuộc danh mục nào."
+};
+const CAT_TIPS = {
+  "Thủ thuật Windows": ["Tạo điểm khôi phục hệ thống trước khi thay đổi cài đặt.", "Chạy công cụ với quyền quản trị nếu được yêu cầu.", "Khởi động lại máy sau khi hoàn tất để thay đổi có hiệu lực."],
+  "Code & Dev": ["Thử trên dữ liệu mẫu trước khi dùng cho dự án thật.", "Giữ bản sao mã nguồn gốc để so sánh khi cần.", "Đọc ghi chú phiên bản để biết thay đổi mới nhất."],
+  "Chỉnh sửa Ảnh/Video": ["Áp dụng trên bản sao của tệp gốc.", "Điều chỉnh cường độ nhẹ trước rồi tăng dần.", "Kiểm tra trên nhiều màn hình vì màu có thể khác nhau."],
+  "Tiện ích Mobile": ["Sao lưu ảnh và dữ liệu quan trọng trước khi nén hoặc dọn dẹp.", "Cài ứng dụng từ nguồn đáng tin cậy.", "Chỉ cấp quyền truy cập vừa đủ cho ứng dụng."],
+  "Khác": ["Đọc hướng dẫn trong mô tả trước khi sử dụng.", "Thử với tệp nhỏ trước khi xử lý số lượng lớn.", "Lưu kết quả quan trọng ở nơi khác."]
+};
+
+function quickTipsHTML() {
+  const items = [
+    ["check", "Đọc mô tả trước khi tải", "Mỗi công cụ có phần mô tả và nhãn cách tải. Đọc kỹ để biết cần chuẩn bị gì."],
+    ["grid", "Lọc theo danh mục", "Chọn danh mục ở trang Kho công cụ để thu hẹp kết quả và tìm nhanh hơn."],
+    ["bookmark", "Lưu công cụ hay dùng", "Bấm Lưu lại ở trang công cụ. Các mục đã lưu nằm trong phần Tài khoản."]
+  ];
+  return `<div class="quick">${items.map(([ic, h, p], i) => `
+    <div class="qt glass feature" style="--i:${i}"><span class="feature-ic">${ICON[ic]}</span><b>${h}</b><p>${p}</p></div>`).join("")}</div>`;
 }
 
 // ===================== TRANG CHỦ =====================
@@ -1640,6 +1986,7 @@ function viewHome() {
     <div class="how-card glass" style="--i:2"><div class="how-n">3</div><h3>Dán key và tải</h3><p>Dán key vào trang chờ key, bấm lấy link tải. Key chỉ dùng một lần và hết hạn sau 30 phút.</p></div>
   </div>
 
+  ${quickTipsHTML()}
   ${categoryTilesHTML()}
   <div class="section-head">
     <h2>Mới cập nhật</h2>
@@ -1658,6 +2005,7 @@ function categoryTilesHTML() {
       <span class="ctile-ic">${ICON.layers}</span>
       <b>${esc(c)}</b>
       <small>${n} công cụ</small>
+      <p class="ct-desc">${esc(CAT_DESC[c] || "")}</p>
     </a>`;
   }).join("");
   return `<div class="section-head"><h2>Danh mục nổi bật</h2><a class="link-more" href="#/cong-cu">Tất cả danh mục ${ICON.arrow}</a></div>
@@ -1782,6 +2130,7 @@ function viewDetail(id) {
       <div class="panel">${actionHTML(t, pend)}</div>
       <div class="detail-foot">
         <button class="btn btn-ghost btn-sm" type="button" data-action="save" data-id="${esc(t.id)}">${ICON.bookmark}<span>${saved ? "Đã lưu" : "Lưu lại"}</span></button>
+        <button class="btn btn-ghost btn-sm" type="button" data-action="copy-link">${ICON.link}<span>Chia sẻ liên kết</span></button>
         <span class="fine">Quét virus trước khi mở file.</span>
       </div>
     </div>
@@ -1801,8 +2150,11 @@ function detailExtraHTML(t) {
     ["Giải nén nếu cần", "Nếu file là nén (zip, rar), giải nén vào thư mục riêng trước khi dùng."],
     ["Làm theo mô tả", "Đọc phần hướng dẫn trong mô tả hoặc trong chính công cụ để thao tác đúng."]
   ];
+  const tips = CAT_TIPS[t.category] || ["Đọc kỹ mô tả trước khi tải.", "Quét virus trước khi mở file.", "Sao lưu dữ liệu quan trọng."];
   return `
-  <div class="section-head page"><h2>Trước khi bắt đầu</h2></div>
+  <div class="section-head page"><h2>Mẹo sử dụng · ${esc(t.category)}</h2></div>
+  <div class="tips-list glass pad page">${tips.map((x, i) => `<div class="tip-row"><span>${i + 1}</span><p>${esc(x)}</p></div>`).join("")}</div>
+  <div class="section-head"><h2>Trước khi bắt đầu</h2></div>
   <div class="feature-grid">
     ${prep.map(([h, p], i) => `<div class="feature glass" style="--i:${i}"><span class="feature-ic">${ICON.shield2}</span><h3>${h}</h3><p>${p}</p></div>`).join("")}
   </div>
@@ -3003,6 +3355,18 @@ function onClick(e) {
         toast("Đã gỡ quyền admin", "ok");
       } catch (err) { toast(err.message || "Không gỡ được", "error"); }
     },
+    "copy-link": async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        toast("Đã sao chép liên kết", "ok");
+      } catch { toast("Không sao chép được liên kết", "warn"); }
+    },
+    "use-theme": () => {
+      localStorage.setItem("kct_theme", d.id);
+      applyTheme();
+      render();
+      toast("Đã áp dụng giao diện " + THEMES[d.id].name, "ok");
+    },
     "clear-image": () => {
       pendingImage = "";
       const img = $("#imgPreview");
@@ -3091,6 +3455,7 @@ async function boot() {
     }
   });
   setInterval(tick, 1000);
+  document.addEventListener("visibilitychange", () => document.body.classList.toggle("paused", document.hidden));
   applyTheme();
   setInterval(() => {
     if (currentThemeId() !== document.body.dataset.theme) { applyTheme(); render(); }
