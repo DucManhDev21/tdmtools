@@ -765,6 +765,70 @@ body.drawer-open .drawer-nav a{animation:none!important}
 body.drawer-open #fx,body.paused #fx{display:none!important}
 @media (prefers-reduced-motion: reduce){#fx{display:none}}
 @media (max-width:600px){#fx i:nth-child(n+7){display:none}}
+
+/* ===== Chi tiết chuyển động (nhẹ, chỉ khi cuộn tới hoặc khi di chuột) ===== */
+/* Biểu tượng ngày lễ trôi nhẹ */
+.hp .motif.lg{animation:hpFloat 6s ease-in-out infinite!important;will-change:transform}
+@keyframes hpFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(3deg)}}
+/* Đường nối dòng thời gian tự vẽ ra */
+.tl-item::before{transform-origin:top center;transform:scaleY(0);transition:transform 1.1s var(--ease);transition-delay:calc(var(--i,0) * 180ms + 250ms)}
+.tl-item.in::before{transform:scaleY(1)}
+/* Biểu tượng và chấm mốc bật lên khi hiện */
+.rv.in .feature-ic,.rv.in .tl-dot,.rv.in .sw span{animation:popIn .8s var(--spring) both;animation-delay:calc(var(--i,0) * 90ms + 150ms)}
+@keyframes popIn{from{transform:scale(.55);opacity:0}to{transform:none;opacity:1}}
+/* Dấu trích dẫn và số thứ tự xuất hiện */
+.quote.in .qm{animation:qmIn 1s var(--spring) both .2s}
+@keyframes qmIn{from{transform:translateY(-14px) scale(.6);opacity:0}to{transform:none;opacity:.7}}
+.fact.in .fact-n{animation:popIn .7s var(--spring) both .25s}
+/* Màu phủ dần khi hiện */
+.sw span{transition:transform .4s var(--spring)}
+/* Nghiêng theo chuột cho thẻ chi tiết */
+.feature:hover,.quote:hover,.hl-card:hover{transform:perspective(900px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg)) translateY(-5px)}
+.fact:hover,.tl-body:hover{transform:perspective(900px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg)) translateX(4px)}
+.feature,.quote,.fact,.tl-body,.hl-card{transition:transform .45s var(--spring),border-color .3s,box-shadow .3s}
+/* Dòng gạch dưới tiêu đề hiện dần */
+.check-list li{transition:transform .3s var(--ease)}
+.check-list li:hover{transform:translateX(5px)}
+
+/* ===== Chi tiết ngày lễ: chuyển động liên tục ===== */
+/* Biểu tượng trong thẻ trôi lên xuống nhẹ, mỗi thẻ lệch nhịp */
+.hp .feature .feature-ic{animation:popIn .8s var(--spring) both calc(var(--i,0) * 90ms + 150ms),kBob 3.6s ease-in-out calc(var(--i,0) * 350ms + 1s) infinite}
+.hp .feature{position:relative;overflow:hidden}
+/* Vệt sáng quét qua mỗi thẻ */
+.hp .feature::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.08),transparent);transform:skewX(-18deg);animation:kSheen 6.5s ease-in-out calc(var(--i,0) * 700ms) infinite;pointer-events:none}
+/* Chấm mốc dòng thời gian phát sóng */
+.hp .tl-dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--accent);opacity:0;animation:kRing 2.6s ease-out calc(var(--i,0) * 400ms) infinite;pointer-events:none}
+/* Dấu trích dẫn lơ lửng */
+.hp .quote .qm{animation:qmIn 1s var(--spring) both .2s,kQm 4.2s ease-in-out 1.2s infinite}
+/* Số thứ tự thở nhẹ */
+.hp .fact .fact-n{animation:popIn .7s var(--spring) both .25s,kBreathe 3.2s ease-in-out 1s infinite}
+/* Ô màu có ánh sáng chạy ngang */
+.hp .sw span{position:relative;overflow:hidden;animation:popIn .8s var(--spring) both calc(var(--i,0) * 90ms + 150ms)}
+.hp .sw span::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:kSweep 3.8s ease-in-out infinite}
+.hp .sw:nth-child(2) span::after{animation-delay:.6s}
+.hp .sw:nth-child(3) span::after{animation-delay:1.2s}
+.hp .sw:nth-child(4) span::after{animation-delay:1.8s}
+/* Dấu tích trong danh sách chuẩn bị nhấp nháy nhẹ */
+.hp .check-list svg{animation:kPulse 2.4s ease-in-out infinite}
+.hp .check-list li:nth-child(2) svg{animation-delay:.4s}
+.hp .check-list li:nth-child(3) svg{animation-delay:.8s}
+/* Biểu tượng trên trang danh sách ngày lễ */
+.hl-card .motif.sm{animation:kBob 3.6s ease-in-out infinite!important}
+.hl-card:nth-child(2n) .motif.sm{animation-delay:.6s!important}
+/* Chữ số đếm ngược khẽ sáng lên */
+.hp .hp-count b{animation:kGlow 3s ease-in-out infinite}
+/* Tạm dừng khi mở menu, đổi tab, hoặc người dùng bật giảm chuyển động */
+body.drawer-open .hp *,body.paused .hp *{animation-play-state:paused!important}
+@media (prefers-reduced-motion: reduce){.hp *,.hl-card .motif.sm{animation:none!important}}
+
+@keyframes kBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes kSheen{0%,55%{transform:translateX(0) skewX(-18deg)}100%{transform:translateX(420%) skewX(-18deg)}}
+@keyframes kRing{0%{transform:scale(.85);opacity:.75}100%{transform:scale(1.9);opacity:0}}
+@keyframes kQm{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes kBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes kSweep{0%{transform:translateX(0) skewX(-18deg)}60%,100%{transform:translateX(330%) skewX(-18deg)}}
+@keyframes kPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@keyframes kGlow{0%,100%{text-shadow:0 0 0 rgba(245,201,138,0)}50%{text-shadow:0 0 14px rgba(245,201,138,.55)}}
 </style>
 </head>
 <body>
@@ -1341,7 +1405,7 @@ function observeReveal() {
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
   }
-  document.querySelectorAll("main .section-head, main .feature-grid, main .how, main .ctiles, main .faq, main .two-col, main .cta-band, main .tl-item, main .kp-grid, main .tips, main .lk-chips, main .contact > section")
+  document.querySelectorAll("main .section-head, main .feature-grid, main .how, main .ctiles, main .faq, main .two-col, main .cta-band, main .tl-item, main .kp-grid, main .tips, main .lk-chips, main .contact > section, main .quotes, main .facts, main .swatches-sm, main .hp-sec, main .check-list, main .feature, main .fact, main .quote")
     .forEach(el => {
       if (el.dataset.rv) return;
       el.dataset.rv = "1";
@@ -3582,6 +3646,7 @@ function toggleMusic() {
 }
 
 // Hiệu ứng nghiêng thẻ theo vị trí chuột
+const TILT_SEL = ".card,.feature,.quote,.fact,.tl-body,.hl-card,.ctile";
 function bindTilt() {
   let last = null, raf = false;
   document.addEventListener("pointermove", e => {
@@ -3590,7 +3655,7 @@ function bindTilt() {
     raf = true;
     requestAnimationFrame(() => {
       raf = false;
-      const c = last.target.closest && last.target.closest(".card");
+      const c = last.target.closest && last.target.closest(TILT_SEL);
       if (!c) return;
       const r = c.getBoundingClientRect();
       const x = (last.clientX - r.left) / r.width;
@@ -3600,7 +3665,7 @@ function bindTilt() {
     });
   }, { passive: true });
   document.addEventListener("pointerout", e => {
-    const c = e.target.closest && e.target.closest(".card");
+    const c = e.target.closest && e.target.closest(TILT_SEL);
     if (!c || c.contains(e.relatedTarget)) return;
     c.style.setProperty("--tx", "0deg");
     c.style.setProperty("--ty", "0deg");
