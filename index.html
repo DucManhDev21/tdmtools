@@ -829,6 +829,25 @@ body.drawer-open .hp *,body.paused .hp *{animation-play-state:paused!important}
 @keyframes kSweep{0%{transform:translateX(0) skewX(-18deg)}60%,100%{transform:translateX(330%) skewX(-18deg)}}
 @keyframes kPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 @keyframes kGlow{0%,100%{text-shadow:0 0 0 rgba(245,201,138,0)}50%{text-shadow:0 0 14px rgba(245,201,138,.55)}}
+
+/* ===== Cây thông, đèn lồng, dãy đèn: chuyển động ===== */
+.scene{display:block;height:auto;filter:drop-shadow(0 18px 28px rgba(0,0,0,.35))}
+.hp-motif .scene.lg{width:220px}
+.hol .scene.sm{width:150px;margin:0 0 10px}
+.scene .tw{animation:kTw 2.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+.scene .lt{animation:kSwing 3.8s ease-in-out infinite}
+.scene .tree-g{transform-origin:100px 186px;animation:kSway 6s ease-in-out infinite}
+.scene .star{transform-box:fill-box;transform-origin:center;animation:kStar 2.4s ease-in-out infinite}
+@keyframes kTw{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes kSwing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes kSway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@keyframes kStar{0%,100%{transform:scale(.92);opacity:.85}50%{transform:scale(1.1);opacity:1}}
+.lights{position:fixed;top:0;left:0;width:100%;height:36px;pointer-events:none;z-index:0}
+.lights .tw{animation:kTw 2.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+.lantern{animation:kSwing 4.5s ease-in-out infinite!important}
+body.drawer-open .scene *,body.paused .scene *{animation-play-state:paused!important}
+@media (prefers-reduced-motion: reduce){.scene *,.lights *,.lantern{animation:none!important}}
+@media (max-width:640px){.hp-motif .scene.lg{width:170px}}
 </style>
 </head>
 <body>
@@ -1562,7 +1581,7 @@ const THEMES = {
     ]
   },
   xmas: {
-    name: "Giáng sinh", date: "25/12 hằng năm, đêm 24/12 là Đêm Noel", decor: ["snow", "stars"], motif: "tree",
+    name: "Giáng sinh", date: "25/12 hằng năm, đêm 24/12 là Đêm Noel", decor: ["snow", "lights"], motif: "tree",
     greet: "Giáng sinh an lành",
     sub: now => `Đêm Noel ${now.getFullYear()} · Chúc bạn một mùa lễ ấm áp`,
     history: "Lễ Giáng sinh kỷ niệm ngày Chúa Giêsu ra đời theo truyền thống Kitô giáo. Từ khoảng thế kỷ IV, ngày 25/12 được chọn để tổ chức lễ. Ngày nay, Giáng sinh còn là dịp văn hóa và gia đình ở nhiều nơi trên thế giới, với đèn trang trí, nhạc lễ và những buổi tụ họp ấm cúng.",
@@ -2090,6 +2109,68 @@ function themePickerHTML() {
 }
 
 // Hiệu ứng nền theo chủ đề: tuyết, cánh hoa, tim, pháo giấy, sao, đèn lồng
+// ===================== CẢNH MINH HỌA NGÀY LỄ (CHUYỂN ĐỘNG) =====================
+// Cây thông lắc nhẹ, đèn nhấp nháy, ngôi sao phát sáng, quả trang trí và quà
+function sceneXmas(cls) {
+  const orn = [[100, 70, "#FF5A5A"], [84, 104, "#FFD36E"], [118, 108, "#6FB6FF"], [70, 136, "#FF5A5A"], [104, 140, "#FFD36E"], [136, 138, "#FF5A5A"], [90, 166, "#6FB6FF"], [120, 170, "#FFD36E"]];
+  const lights = [[100, 46], [80, 94], [124, 96], [60, 130], [98, 118], [140, 122], [112, 150], [80, 160], [126, 158], [50, 150], [150, 148], [100, 26]];
+  return `<svg class="scene ${cls}" viewBox="0 0 200 200" aria-hidden="true">
+    <defs>
+      <linearGradient id="gxTree" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3EDB8A"/><stop offset="1" stop-color="#0D5C35"/></linearGradient>
+      <radialGradient id="gxStar"><stop offset="0" stop-color="#FFF3B0"/><stop offset="1" stop-color="#FFC93C"/></radialGradient>
+    </defs>
+    <ellipse cx="100" cy="188" rx="64" ry="7" fill="#000" opacity=".35"/>
+    <g class="tree-g">
+      <rect x="92" y="164" width="16" height="22" rx="3" fill="#6B3E1F"/>
+      <path d="M100 18 L134 74 H66 Z M100 46 L146 118 H54 Z M100 82 L166 160 H34 Z" fill="url(#gxTree)"/>
+      ${orn.map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="5.5" fill="${c}"/><circle cx="${x - 1.5}" cy="${y - 1.5}" r="1.6" fill="#fff" opacity=".7"/>`).join("")}
+      ${lights.map(([x, y], i) => `<circle class="tw" cx="${x}" cy="${y}" r="2.2" fill="#FFF6C2" style="--d:${(i % 5) * 0.4}s"/>`).join("")}
+      <path class="star" d="M100 2 L104.5 11 L114 12 L107 18.5 L109 28 L100 23 L91 28 L93 18.5 L86 12 L95.5 11 Z" fill="url(#gxStar)"/>
+    </g>
+    <g><rect x="130" y="172" width="34" height="20" rx="2" fill="#FF6B6B"/><rect x="144" y="172" width="6" height="20" fill="#FFD36E"/><rect x="128" y="168" width="38" height="6" rx="2" fill="#FF8A8A"/></g>
+  </svg>`;
+}
+
+// Cành mai đung đưa, đèn lồng đỏ treo lắc lư lệch nhịp
+function sceneTet(cls) {
+  const lanterns = [[34, 62], [84, 80], [136, 76], [184, 64]];
+  const lt = lanterns.map(([x, y], i) => `
+    <g class="lt" style="transform-origin:${x}px 24px;animation-delay:${-i * 0.7}s">
+      <line x1="${x}" y1="24" x2="${x}" y2="${y - 22}" stroke="#6B3E1F" stroke-width="1.5"/>
+      <rect x="${x - 9}" y="${y - 24}" width="18" height="4" rx="1.5" fill="#F2C14E"/>
+      <ellipse cx="${x}" cy="${y}" rx="18" ry="22" fill="#D7261E"/>
+      <path d="M${x - 12} ${y - 6} Q${x} ${y + 2} ${x + 12} ${y - 6}" fill="none" stroke="#F2C14E" stroke-width="1.2" opacity=".8"/>
+      <rect x="${x - 9}" y="${y + 20}" width="18" height="4" rx="1.5" fill="#F2C14E"/>
+      <line x1="${x}" y1="${y + 24}" x2="${x}" y2="${y + 34}" stroke="#F2C14E" stroke-width="1.5"/>
+      <circle cx="${x}" cy="${y + 36}" r="2.5" fill="#FFD36E"/>
+    </g>`).join("");
+  const blooms = [[20, 20], [52, 12], [92, 10], [132, 12], [170, 16], [200, 22]].map(([x, y], i) =>
+    `<g class="tw" style="--d:${i * 0.3}s"><circle cx="${x}" cy="${y}" r="7" fill="#FFD84D" stroke="#E0A800" stroke-width="1"/><circle cx="${x}" cy="${y}" r="2" fill="#B57A00"/></g>`).join("");
+  return `<svg class="scene ${cls}" viewBox="0 0 220 200" aria-hidden="true">
+    <path d="M6 22 Q110 4 214 24" fill="none" stroke="#6B3E1F" stroke-width="4" stroke-linecap="round"/>
+    ${blooms}
+    ${lt}
+  </svg>`;
+}
+
+const SCENE = { xmas: sceneXmas, tet: sceneTet };
+function sceneHTML(id, cls = "") {
+  const f = SCENE[id];
+  return f ? f(cls) : "";
+}
+
+// Dãy đèn nhấp nháy chạy ngang đầu trang Giáng sinh
+function lightsHTML() {
+  const cols = ["#FFD36E", "#FF6B6B", "#7EE8A8", "#8AB4FF"];
+  let bulbs = "";
+  for (let i = 0; i < 24; i++) {
+    const x = 20 + i * 50;
+    const y = 18 + Math.sin(i * 0.6) * 4;
+    bulbs += `<circle class="tw" cx="${x}" cy="${y.toFixed(1)}" r="5" fill="${cols[i % 4]}" style="--d:${((i % 6) * 0.35).toFixed(2)}s"/>`;
+  }
+  return `<svg class="lights" viewBox="0 0 1200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q150 30 300 14 T600 14 T900 14 T1200 14" fill="none" stroke="#1d3d2a" stroke-width="2"/>${bulbs}</svg>`;
+}
+
 function motifTile(name, color) {
   const raw = ICON[name] || ICON.star;
   const inner = raw.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
@@ -2108,7 +2189,7 @@ function buildDecor(th, vars) {
     fx.innerHTML = "";
     return;
   }
-  host.style.backgroundImage = motifTile(th.motif, vars["--accent"]);
+  host.style.backgroundImage = "none";
   const kinds = th.decor || [];
   const R = (lo, hi) => lo + Math.random() * (hi - lo);
   const parts = [];
@@ -2123,11 +2204,9 @@ function buildDecor(th, vars) {
       parts.push(`<i class="pt" style="left:${R(0, 100).toFixed(1)}%;animation-duration:${R(12, 20).toFixed(1)}s;animation-delay:${(-R(0, 20)).toFixed(1)}s"></i>`);
     }
   }
+  if (kinds.includes("lights")) parts.push(lightsHTML());
   fx.innerHTML = parts.join("");
-  host.innerHTML = kinds.includes("lanterns")
-    ? `<div class="lantern" style="left:5%"><svg viewBox="0 0 60 80" aria-hidden="true"><line x1="30" y1="0" x2="30" y2="10" stroke="#F2C14E" stroke-width="2"/><rect x="18" y="8" width="24" height="6" rx="2" fill="#F2C14E"/><ellipse cx="30" cy="42" rx="24" ry="28" fill="#D7261E"/><rect x="18" y="68" width="24" height="6" rx="2" fill="#F2C14E"/><line x1="30" y1="74" x2="30" y2="80" stroke="#F2C14E" stroke-width="2"/></svg></div>
-       <div class="lantern" style="left:92%"><svg viewBox="0 0 60 80" aria-hidden="true"><line x1="30" y1="0" x2="30" y2="10" stroke="#F2C14E" stroke-width="2"/><rect x="18" y="8" width="24" height="6" rx="2" fill="#F2C14E"/><ellipse cx="30" cy="42" rx="24" ry="28" fill="#D7261E"/><rect x="18" y="68" width="24" height="6" rx="2" fill="#F2C14E"/><line x1="30" y1="74" x2="30" y2="80" stroke="#F2C14E" stroke-width="2"/></svg></div>`
-    : "";
+  host.innerHTML = "";
 }
 
 function applyTheme() {
@@ -2158,6 +2237,7 @@ function holidayHTML() {
     const greet = typeof th.greet === "function" ? th.greet(now) : th.greet;
     const sub = typeof th.sub === "function" ? th.sub(now) : th.sub;
     return `<section class="hol glass page">
+      ${sceneHTML(id, "sm")}
       <p class="eyebrow">Đang diễn ra · ${esc(th.name)}</p>
       <h2 class="hol-title grad">${esc(greet)}</h2>
       <p class="lead">${esc(sub)}</p>
@@ -2257,7 +2337,7 @@ function viewHolidayPage(id) {
     <nav class="crumbs page"><a href="#/le-hoi">Ngày lễ</a><span>/</span><span>${esc(th.name)}</span></nav>
 
     <section class="hp-hero glass page">
-      <div class="hp-motif"><span class="motif lg">${ICON[th.motif] || ICON.star}</span></div>
+      <div class="hp-motif">${sceneHTML(id, "lg") || `<span class="motif lg">${ICON[th.motif] || ICON.star}</span>`}</div>
       <div class="hp-copy">
         <p class="eyebrow">${isNow ? "Đang diễn ra" : "Ngày lễ"} · ${esc(th.date)}</p>
         <h1 class="grad">${esc(greet)}</h1>
