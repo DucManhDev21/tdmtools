@@ -742,6 +742,29 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 .tip-row span{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);font-weight:800;color:var(--accent);font-size:13px}
 .tip-row p{margin:0;color:var(--soft);line-height:1.6}
 @media (max-width:820px){.quick{grid-template-columns:1fr}}
+
+/* ===== Menu mượt: không làm mờ nền khi mở, tạm dừng nền khi mở menu ===== */
+.scrim{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(3,5,9,.62)!important}
+.drawer{box-shadow:none!important;will-change:transform}
+body.drawer-open .blobs,body.drawer-open #decor,body.drawer-open .cursor-glow,body.drawer-open .to-top,body.drawer-open .music-btn{display:none!important}
+.drawer-nav a{opacity:1;transform:none;animation:none!important}
+.drawer-nav a:hover{transform:translateX(4px)}
+body.drawer-open .drawer-nav a{animation:none!important}
+.swatches-sm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.swatches-sm .sw span{height:54px}
+.check-list li span{line-height:1.6}
+.hp .two-col{align-items:stretch}
+
+/* ===== Tuyết và cánh hoa rơi (nhẹ, chỉ dùng transform) ===== */
+#fx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#fx i{position:absolute;top:-24px;display:block;will-change:transform;animation-timing-function:linear;animation-iteration-count:infinite}
+#fx .fl{background:#fff;border-radius:50%;opacity:.75;animation-name:snowFall}
+#fx .pt{width:12px;height:8px;border-radius:80% 0 80% 0;background:var(--petal);opacity:.85;animation-name:petalFall}
+@keyframes snowFall{from{transform:translate3d(0,0,0)}to{transform:translate3d(28px,110vh,0)}}
+@keyframes petalFall{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(-80px,110vh,0) rotate(540deg)}}
+body.drawer-open #fx,body.paused #fx{display:none!important}
+@media (prefers-reduced-motion: reduce){#fx{display:none}}
+@media (max-width:600px){#fx i:nth-child(n+7){display:none}}
 </style>
 </head>
 <body>
@@ -764,6 +787,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 <div class="blobs" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
 
 <div id="decor" aria-hidden="true"></div>
+<div id="fx" aria-hidden="true"></div>
 
 <header class="topbar">
   <div class="wrap">
@@ -1682,6 +1706,269 @@ const THEMES = {
   }
 };
 
+const DETAIL = {
+  tet: {
+    timeline: [
+      ["Thời xa xưa", "Người Việt đón năm mới theo chu kỳ mùa vụ nông nghiệp, sau khi thu hoạch và trước khi bắt đầu vụ mới."],
+      ["Qua các triều đại", "Tết dần hình thành nhiều nghi lễ như cúng gia tiên, chúc tụng và các trò chơi dân gian đầu xuân."],
+      ["Thế kỷ XX", "Tết trở thành kỳ nghỉ dài trên cả nước, nhiều gia đình về quê đoàn tụ."],
+      ["Ngày nay", "Tết kết hợp với chợ hoa, hội xuân, triển lãm và các hoạt động văn hóa ở nhiều thành phố."]
+    ],
+    symbols: [
+      ["Bánh chưng vuông", "Hình vuông tượng trưng cho đất, nhân đậu và thịt là biểu tượng của sự no đủ."],
+      ["Hoa mai vàng", "Đại diện cho may mắn và tài lộc, thường thấy trong gia đình miền Nam."],
+      ["Hoa đào", "Biểu tượng của sự tươi mới và xua đuổi điều không tốt, thường thấy ở miền Bắc."],
+      ["Lì xì đỏ", "Màu đỏ mang ý nghĩa may mắn, phong bao chứa tiền mừng và lời chúc đầu năm."]
+    ],
+    activities: [
+      ["home", "Dọn nhà và sắm Tết", "Mua hoa, trái cây, mứt và chuẩn bị bàn thờ gia tiên."],
+      ["gift", "Gói bánh chưng", "Cả nhà cùng gói bánh vào những ngày giáp Tết, một việc gắn kết gia đình."],
+      ["users", "Đi chúc Tết", "Thăm ông bà, họ hàng và thầy cô trong những ngày đầu năm."],
+      ["book", "Xông đất đầu năm", "Người xông đất thường được chọn là người hiền hòa, vui tính, mang đến khởi đầu tốt lành."]
+    ],
+    checklist: ["Chuẩn bị phong bao lì xì và tiền mới.", "Mua hoa, trái cây và trà cho bàn thờ và khách đến chơi.", "Lên kế hoạch về quê hoặc đi chúc Tết họ hàng."],
+    faq: [
+      ["Vì sao ngày Tết không cố định trên lịch dương?", "Tết tính theo lịch âm nên mùng 1 thay đổi mỗi năm, thường rơi vào khoảng cuối tháng 1 đến giữa tháng 2 dương lịch."],
+      ["Vì sao nhiều gia đình kiêng quét nhà ngày mùng 1?", "Theo quan niệm dân gian, quét nhà ngày đầu năm dễ làm 'quét đi' tài lộc, nên nhiều người kiêng việc này."],
+      ["Lì xì bao nhiêu là phù hợp?", "Không có quy định cố định. Điều quan trọng là lời chúc và tấm lòng của người mừng tuổi."]
+    ]
+  },
+  xmas: {
+    timeline: [
+      ["Thế kỷ IV", "Ngày 25/12 bắt đầu được ghi nhận là ngày lễ Giáng sinh trong nhiều cộng đồng Kitô giáo."],
+      ["Thời Trung cổ", "Thánh ca, thánh lễ đêm Giáng sinh và hang đá dần phát triển ở châu Âu."],
+      ["Thế kỷ XIX", "Hình ảnh cây thông Noel, quà tặng và ông già Noel trở nên phổ biến ở nhiều nước."],
+      ["Ngày nay", "Giáng sinh là dịp của gia đình, văn hóa và những hoạt động thiện nguyện trên khắp thế giới."]
+    ],
+    symbols: [
+      ["Cây thông", "Xanh quanh năm, tượng trưng cho sự sống và niềm hy vọng giữa mùa đông."],
+      ["Ngôi sao", "Gắn với ngôi sao dẫn đường đến nơi Chúa ra đời theo Kinh Thánh."],
+      ["Hang đá", "Nhắc lại khung cảnh đêm Chúa giáng sinh trong máng cỏ."],
+      ["Quả cầu và chuông", "Biểu tượng của niềm vui, âm thanh chúc mừng và những điều ước."]
+    ],
+    activities: [
+      ["layers", "Trang trí cây thông", "Cả nhà cùng treo đèn, quả cầu và đặt ngôi sao lên đỉnh cây."],
+      ["gift", "Trao quà bí mật", "Mỗi người bốc thăm một người để tặng quà, tạo không khí vui vẻ."],
+      ["users", "Hát mừng Giáng sinh", "Hát thánh ca hoặc các bài hát mùa lễ cùng bạn bè và gia đình."],
+      ["mail", "Viết thiệp chúc", "Thiệp viết tay gửi đến những người quan trọng luôn được trân trọng."]
+    ],
+    checklist: ["Mua quà và chuẩn bị thiệp chúc.", "Trang trí nhà bằng đèn và cây thông nhỏ.", "Chuẩn bị bữa tối đoàn viên cho đêm 24/12."],
+    faq: [
+      ["Giáng sinh có phải ngày nghỉ lễ ở Việt Nam không?", "Giáng sinh không phải ngày nghỉ lễ chính thức ở Việt Nam. Nhiều người Công giáo tổ chức lễ, và nhiều nơi trang trí đèn rực rỡ."],
+      ["Vì sao gọi là Noel?", "Noel là cách gọi lễ Giáng sinh trong tiếng Pháp, dùng phổ biến ở nhiều nước châu Âu."],
+      ["Cây thông có ý nghĩa gì?", "Cây thông xanh quanh năm, tượng trưng cho sự sống và niềm hy vọng."]
+    ]
+  },
+  newyear: {
+    timeline: [
+      ["Năm 46 TCN", "Lịch Julius được đưa vào sử dụng, ngày đầu năm được đặt vào ngày 1 tháng 1."],
+      ["Năm 1582", "Giáo hoàng Gregory XIII ban hành lịch Gregory, nền tảng của lịch dương đang dùng phổ biến hiện nay."],
+      ["Thế kỷ XX", "Đêm giao thừa dương lịch trở thành dịp đếm ngược và bắn pháo hoa lớn ở nhiều thành phố."],
+      ["Ngày nay", "Các lễ hội đếm ngược được truyền hình trực tiếp, cùng hàng triệu người theo dõi trên thế giới."]
+    ],
+    symbols: [
+      ["Đồng hồ đếm ngược", "Biểu tượng của thời khắc giao thời và sự bắt đầu mới."],
+      ["Pháo hoa", "Tượng trưng cho niềm vui và sự chuyển giao sang năm mới."],
+      ["Kim tuyến", "Màu vàng bạc gợi sự lấp lánh và may mắn."],
+      ["Ly chúc mừng", "Nghi thức nâng ly chúc năm mới bình an và thành công."]
+    ],
+    activities: [
+      ["clock", "Đếm ngược cùng nhau", "Cả nhà hoặc bạn bè cùng đếm ngược đến thời khắc chuyển năm."],
+      ["check", "Viết mục tiêu cho năm", "Viết ra ba mục tiêu và đặt nhắc nhở để xem lại mỗi tháng."],
+      ["gift", "Gửi lời chúc", "Nhắn tin hoặc gọi điện chúc năm mới cho người thân và bạn bè."],
+      ["star", "Tổng kết năm cũ", "Nhìn lại những điều đã làm được trong năm, để biết rút kinh nghiệm cho năm sau."]
+    ],
+    checklist: ["Chọn danh sách mục tiêu cho năm mới.", "Chuẩn bị món ăn nhẹ và đồ uống cho buổi tiệc.", "Sắp xếp lịch nghỉ ngơi để đón 1/1 thoải mái."],
+    faq: [
+      ["Vì sao năm mới dương lịch bắt đầu ngày 1/1?", "Lịch Julius đã đặt ngày 1/1 là ngày đầu năm, và lịch Gregory tiếp tục quy ước này."],
+      ["Vì sao đêm 31/12 thường có pháo hoa?", "Pháo hoa là cách mọi người đánh dấu thời khắc chuyển giao năm, tạo không khí vui vẻ."],
+      ["Có nên đặt quyết tâm cho năm mới?", "Mục tiêu nhỏ, cụ thể và kiểm tra được thường dễ duy trì hơn."]
+    ]
+  },
+  valentine: {
+    timeline: [
+      ["Thế kỷ III", "Các truyền thuyết về Thánh Valentine xuất hiện, nhưng chi tiết về nhân vật này còn nhiều điều chưa rõ."],
+      ["Thời Trung cổ", "Ngày 14/2 dần gắn với tình yêu, với việc gửi thư và thơ tình trong các cộng đồng châu Âu."],
+      ["Thế kỷ XVIII – XIX", "Thiệp Valentine và socola được sản xuất phổ biến, trở thành món quà quen thuộc."],
+      ["Ngày nay", "Valentine được kỷ niệm ở nhiều nước, dành cho cả tình yêu, tình bạn và gia đình."]
+    ],
+    symbols: [
+      ["Trái tim", "Biểu tượng phổ biến nhất của tình yêu."],
+      ["Hoa hồng đỏ", "Gắn với tình yêu nồng nàn, số lượng hoa đôi khi mang một thông điệp riêng."],
+      ["Mũi tên Cupid", "Hình ảnh tượng trưng cho sự rung động đầu tiên trong tình yêu."],
+      ["Màu hồng", "Gợi sự dịu dàng, lãng mạn và ngọt ngào."]
+    ],
+    activities: [
+      ["heart", "Viết thư tay", "Một lá thư viết tay kể về kỷ niệm đẹp thường để lại ấn tượng lâu dài."],
+      ["users", "Đi chơi cùng bạn bè", "Valentine cũng là dịp tôn vinh tình bạn thân thiết."],
+      ["gift", "Chọn quà ý nghĩa", "Món quà nhỏ nhưng đúng sở thích đôi khi quý hơn món đắt tiền."],
+      ["flower", "Nấu bữa tối tại nhà", "Bữa ăn tự nấu với bàn ăn được bày trí đơn giản rất ấm áp."]
+    ],
+    checklist: ["Chọn quà hoặc thiệp phù hợp.", "Đặt chỗ trước nếu muốn đi ăn tối.", "Viết vài dòng cảm xúc thật lòng."],
+    faq: [
+      ["Valentine có nguồn gốc từ đâu?", "Có nhiều truyền thuyết về Thánh Valentine, nhưng nguồn gốc chính xác còn nhiều điều chưa rõ ràng."],
+      ["Vì sao hoa hồng đỏ được tặng nhiều?", "Hoa hồng đỏ gắn với tình yêu nồng nàn trong văn hóa phương Tây, nên được chọn phổ biến."],
+      ["Ngày này có chỉ dành cho các cặp đôi không?", "Không. Nhiều người dùng ngày này để gửi lời cảm ơn tới bạn bè và người thân."]
+    ]
+  },
+  womens: {
+    timeline: [
+      ["Đầu thế kỷ XX", "Phong trào đòi quyền bình đẳng, quyền bầu cử và điều kiện làm việc tốt hơn cho phụ nữ phát triển ở nhiều nước."],
+      ["Năm 1910", "Hội nghị phụ nữ quốc tế đề xuất một ngày quốc tế dành cho phụ nữ."],
+      ["Năm 1977", "Liên hợp quốc chính thức công nhận Ngày Quốc tế Phụ nữ 8/3."],
+      ["Ngày nay", "Ngày 8/3 được kỷ niệm ở nhiều quốc gia với các hoạt động tôn vinh phụ nữ."]
+    ],
+    symbols: [
+      ["Hoa mimosa", "Hoa vàng nhỏ, gắn với ngày 8/3 ở nhiều nước châu Âu và thường được tặng."],
+      ["Màu tím", "Tượng trưng cho công lý và phẩm giá, gắn với phong trào phụ nữ."],
+      ["Màu trắng", "Gợi sự tinh khiết, là một phần của bộ ba màu tím – trắng – xanh lá."],
+      ["Màu xanh lá", "Biểu tượng của hy vọng và sự tươi mới."]
+    ],
+    activities: [
+      ["flower", "Tặng hoa", "Hoa là món quà phổ biến để bày tỏ lòng biết ơn."],
+      ["users", "Gặp gỡ, giao lưu", "Các buổi tọa đàm và chia sẻ về vai trò của phụ nữ thường được tổ chức."],
+      ["heart", "Dành thời gian cho bản thân", "Nghỉ ngơi và làm điều mình thích cũng là cách tôn vinh chính mình."],
+      ["mail", "Viết lời cảm ơn", "Một lời cảm ơn chân thành có sức nặng lớn hơn người ta tưởng."]
+    ],
+    checklist: ["Chọn hoa hoặc món quà nhỏ.", "Viết một tấm thiệp cảm ơn.", "Lên kế hoạch cho một buổi gặp gỡ nhẹ nhàng."],
+    faq: [
+      ["Vì sao chọn ngày 8/3?", "Ngày 8/3 gắn với các phong trào đấu tranh của phụ nữ đầu thế kỷ XX và được Liên hợp quốc công nhận."],
+      ["Có nên tặng hoa không?", "Tặng hoa là lựa chọn phổ biến, nhưng quan trọng nhất là sự chân thành và điều người nhận thực sự thích."],
+      ["Ngày này có chỉ dành cho phụ nữ không?", "Đây là dịp để cả xã hội cùng ghi nhận vai trò và đóng góp của phụ nữ."]
+    ]
+  },
+  lao_dong: {
+    timeline: [
+      ["Năm 1886", "Phong trào đòi ngày làm việc 8 giờ bùng lên ở Mỹ, dẫn đến sự kiện Haymarket ở Chicago."],
+      ["Năm 1889", "Đại hội Quốc tế xã hội chủ nghĩa lần thứ hai đề xuất lấy 1/5 làm Ngày Quốc tế Lao động."],
+      ["Ngày 30/4/1975", "Quân và dân ta giải phóng hoàn toàn miền Nam, thống nhất đất nước."],
+      ["Hiện nay", "Hai ngày lễ nằm liền kề, thường trở thành kỳ nghỉ dài trong năm."]
+    ],
+    symbols: [
+      ["Cờ đỏ sao vàng", "Biểu tượng của Tổ quốc, được treo trong các dịp lễ lớn."],
+      ["Ngôi sao năm cánh", "Tượng trưng cho sự đoàn kết của các tầng lớp nhân dân."],
+      ["Màu đỏ", "Gắn với hy sinh và sức mạnh của cách mạng."],
+      ["Hình ảnh người lao động", "Biểu tượng của sức lao động và sự sáng tạo trong xây dựng đất nước."]
+    ],
+    activities: [
+      ["star", "Treo cờ Tổ quốc", "Cờ đỏ sao vàng được treo ở nhà và nơi công cộng để thể hiện lòng tự hào."],
+      ["users", "Tham gia diễu hành", "Nhiều địa phương tổ chức các buổi diễu hành và hoạt động văn hóa."],
+      ["book", "Đọc về lịch sử", "Tìm hiểu về những người đã hy sinh để đất nước thống nhất."],
+      ["gift", "Đi chơi dịp nghỉ dài", "Kỳ nghỉ là dịp để du lịch, về quê hoặc thăm gia đình."]
+    ],
+    checklist: ["Đặt phòng hoặc vé nếu đi xa.", "Kiểm tra lịch nghỉ và kế hoạch cho cả gia đình.", "Chuẩn bị đồ dã ngoại nếu đi picnic."],
+    faq: [
+      ["Vì sao 30/4 và 1/5 thường nghỉ liền nhau?", "Hai ngày lễ nằm cạnh nhau, nên nhiều nơi bố trí nghỉ liền để tạo kỳ nghỉ dài."],
+      ["Ý nghĩa của ngày 1/5 là gì?", "Ngày Quốc tế Lao động tôn vinh người lao động và các quyền lợi của họ trên toàn thế giới."],
+      ["Vì sao cờ được treo nhiều?", "Treo cờ thể hiện lòng tự hào dân tộc và sự tôn trọng các ngày lễ lớn."]
+    ]
+  },
+  children: {
+    timeline: [
+      ["Năm 1949", "Liên đoàn Dân chủ Phụ nữ Quốc tế đề xuất lấy 1/6 làm ngày dành cho thiếu nhi trên thế giới."],
+      ["Những năm sau đó", "Ngày Quốc tế Thiếu nhi dần được tổ chức ở nhiều nước với các hoạt động vui chơi và giáo dục."],
+      ["Năm 1989", "Công ước về Quyền trẻ em của Liên hợp quốc được thông qua."],
+      ["Hiện nay", "Ngày 1/6 là dịp người lớn quan tâm đến quyền học tập, vui chơi và an toàn của trẻ."]
+    ],
+    symbols: [
+      ["Bong bóng bay", "Gợi niềm vui, sự tự do và tuổi thơ."],
+      ["Cầu vồng", "Biểu tượng của hy vọng và sự tươi sáng."],
+      ["Cánh diều", "Gắn với hình ảnh tuổi thơ và những ước mơ bay cao."],
+      ["Quyển sách", "Tượng trưng cho tri thức và sự khám phá."]
+    ],
+    activities: [
+      ["zap", "Vui chơi ngoài trời", "Các trò chơi vận động và hoạt động tập thể rất được trẻ em yêu thích."],
+      ["book", "Kể chuyện và đọc sách", "Thư viện thường tổ chức giờ kể chuyện cho trẻ nhỏ."],
+      ["balloon", "Làm đồ thủ công", "Vẽ tranh, gấp giấy và làm đồ chơi từ vật liệu tái chế."],
+      ["users", "Đi chơi cùng gia đình", "Cha mẹ dành thời gian đi công viên, bảo tàng hoặc vườn thú cùng con."]
+    ],
+    checklist: ["Chuẩn bị quà nhỏ và thiệp chúc.", "Lên kế hoạch đi chơi ngoài trời an toàn.", "Dành thời gian lắng nghe ý kiến của trẻ."],
+    faq: [
+      ["Vì sao chọn ngày 1/6?", "Ngày 1/6 được đề xuất để tôn vinh trẻ em và quyền của các em trên toàn thế giới."],
+      ["Quà gì phù hợp cho trẻ?", "Sách, đồ chơi sáng tạo hoặc một buổi đi chơi cùng gia đình đều được trẻ yêu thích."],
+      ["Người lớn có thể làm gì?", "Lắng nghe, dành thời gian và tạo môi trường an toàn để trẻ vui chơi và học tập."]
+    ]
+  },
+  quocKhanh: {
+    timeline: [
+      ["19/8/1945", "Cách mạng Tháng Tám thành công, chính quyền về tay nhân dân trên cả nước."],
+      ["2/9/1945", "Tuyên ngôn Độc lập được đọc tại Quảng trường Ba Đình, khai sinh nước Việt Nam Dân chủ Cộng hòa."],
+      ["Năm 1975", "Đất nước thống nhất, ngày 2/9 tiếp tục là ngày lễ quốc gia."],
+      ["Hiện nay", "Ngày 2/9 được kỷ niệm trên cả nước với lễ chào cờ, diễu hành và các hoạt động văn hóa."]
+    ],
+    symbols: [
+      ["Cờ đỏ sao vàng", "Nền đỏ tượng trưng cho cách mạng, sao vàng năm cánh tượng trưng cho sự đoàn kết."],
+      ["Quảng trường Ba Đình", "Nơi Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập năm 1945."],
+      ["Trống đồng", "Biểu tượng văn hóa lâu đời, gắn với bản sắc dân tộc."],
+      ["Hoa sen", "Biểu tượng của sự thanh cao và bản sắc Việt Nam."]
+    ],
+    activities: [
+      ["star", "Treo cờ Tổ quốc", "Cờ đỏ sao vàng được treo ở nhà, cơ quan và đường phố."],
+      ["users", "Xem lễ và diễu hành", "Nhiều địa phương tổ chức các chương trình lễ và diễu hành."],
+      ["book", "Tìm hiểu lịch sử", "Đọc về Tuyên ngôn Độc lập và các sự kiện lịch sử năm 1945."],
+      ["zap", "Xem pháo hoa", "Pháo hoa là điểm nhấn của đêm lễ ở nhiều thành phố."]
+    ],
+    checklist: ["Kiểm tra lịch nghỉ lễ và chương trình địa phương.", "Chuẩn bị cờ hoặc trang trí nhà nếu muốn.", "Đi xem lễ sớm để tránh đông."],
+    faq: [
+      ["Ngày 2/9 khác gì với 19/8?", "19/8 là ngày Cách mạng Tháng Tám thành công, còn 2/9 là ngày Tuyên ngôn Độc lập được đọc."],
+      ["Vì sao có nhiều lá cờ đỏ sao vàng?", "Treo cờ thể hiện lòng tự hào dân tộc trong các ngày lễ lớn."],
+      ["Ngày 2/9 có phải ngày nghỉ không?", "Có. Lịch nghỉ cụ thể được thông báo mỗi năm."]
+    ]
+  },
+  halloween: {
+    timeline: [
+      ["Hàng nghìn năm trước", "Người Celt ở Ireland và Scotland tổ chức lễ Samhain, đánh dấu kết thúc mùa hè."],
+      ["Thế kỷ IX", "Giáo hội đặt Ngày Các Thánh (1/11), và đêm trước đó dần gắn với các phong tục của Halloween."],
+      ["Thế kỷ XIX", "Người nhập cư từ Ireland đưa phong tục khắc bí ngô và hóa trang sang Bắc Mỹ."],
+      ["Ngày nay", "Halloween là lễ hội phổ biến với hóa trang, trang trí và các trò chơi."]
+    ],
+    symbols: [
+      ["Bí ngô khắc", "Đèn Jack-o'-lantern theo truyền thuyết giúp xua đuổi các linh hồn."],
+      ["Mèo đen", "Hình ảnh gắn với huyền bí trong văn hóa dân gian."],
+      ["Con dơi", "Biểu tượng của đêm tối và sự bí ẩn."],
+      ["Màu cam và đen", "Hai màu đặc trưng, gợi không khí lễ hội kỳ bí."]
+    ],
+    activities: [
+      ["pumpkin", "Khắc bí ngô", "Chọn một quả bí ngô đẹp và khắc hình ngộ nghĩnh để trang trí."],
+      ["user", "Hóa trang", "Chọn trang phục và hóa trang cho cả gia đình hoặc nhóm bạn."],
+      ["gift", "Đi xin kẹo", "Trẻ em hóa trang đi xin kẹo ở các nhà được trang trí đẹp."],
+      ["users", "Xem phim kinh dị", "Một buổi xem phim ma cùng bạn bè thường được chọn dịp này."]
+    ],
+    checklist: ["Mua kẹo và đồ trang trí.", "Chọn trang phục an toàn cho trẻ nhỏ.", "Chuẩn bị đèn và bí ngô khắc."],
+    faq: [
+      ["Halloween có nguồn gốc từ đâu?", "Halloween bắt nguồn từ lễ Samhain của người Celt cổ, sau đó được kết hợp với Ngày Các Thánh."],
+      ["Vì sao khắc bí ngô?", "Theo truyền thuyết, đèn bí ngô giúp xua đuổi linh hồn, ngày nay trở thành nét trang trí đặc trưng."],
+      ["Trick or treat nghĩa là gì?", "Đây là câu nói của trẻ khi đi xin kẹo, có nghĩa là 'lừa hoặc cho'."]
+    ]
+  },
+  teachers: {
+    timeline: [
+      ["Thời xưa", "Người Việt coi trọng đạo làm thầy, với câu 'tôn sư trọng đạo' được truyền từ đời này sang đời khác."],
+      ["Năm 1982", "Ngày 20/11 được chọn làm Ngày Nhà giáo Việt Nam chính thức."],
+      ["Hàng năm", "Trường học tổ chức lễ tri ân, văn nghệ và các hoạt động chào mừng thầy cô."],
+      ["Hiện nay", "Ngày lễ là dịp học trò bày tỏ lòng biết ơn với những người đã dạy dỗ mình."]
+    ],
+    symbols: [
+      ["Phấn và bảng", "Hình ảnh quen thuộc của lớp học và nghề dạy học."],
+      ["Hoa tươi", "Món quà giản dị thể hiện lòng biết ơn của học trò."],
+      ["Cuốn sách", "Biểu tượng của tri thức và sự truyền dạy."],
+      ["Cây bút", "Gắn với những bài học và những dòng thư tri ân."]
+    ],
+    activities: [
+      ["gift", "Tặng quà thầy cô", "Hoa, thiệp và quà nhỏ thể hiện lòng biết ơn."],
+      ["mail", "Viết thư tri ân", "Một lá thư kể về kỷ niệm với thầy cô rất có ý nghĩa."],
+      ["users", "Gặp mặt lớp cũ", "Các lớp học thường tổ chức buổi gặp mặt để tri ân."],
+      ["book", "Vận dụng điều đã học", "Áp dụng điều đã học vào cuộc sống là cách tri ân thiết thực nhất."]
+    ],
+    checklist: ["Chọn quà hoặc viết thư tri ân.", "Đăng ký tham gia buổi gặp mặt của lớp.", "Ghi lại một kỷ niệm đáng nhớ với thầy cô."],
+    faq: [
+      ["Vì sao chọn ngày 20/11?", "Ngày 20/11 được chọn làm Ngày Nhà giáo Việt Nam để tôn vinh nghề dạy học."],
+      ["Tặng quà gì cho thầy cô là phù hợp?", "Hoa, thiệp viết tay hoặc lời cảm ơn chân thành thường được quý trọng."],
+      ["Học trò có thể làm gì ngoài tặng quà?", "Chăm chỉ học tập, giữ liên lạc và chia sẻ thành công với thầy cô đều là cách tri ân."]
+    ]
+  }
+};
+
 const dayOf = (y, m, d) => new Date(y, m - 1, d);
 
 // Tìm chủ đề đang áp dụng theo ngày hôm nay
@@ -1739,24 +2026,44 @@ function themePickerHTML() {
 }
 
 // Hiệu ứng nền theo chủ đề: tuyết, cánh hoa, tim, pháo giấy, sao, đèn lồng
-function buildDecor(kinds) {
+function motifTile(name, color) {
+  const raw = ICON[name] || ICON.star;
+  const inner = raw.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
+  const tile = `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180"><g fill="none" stroke="${color}" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" transform="translate(54 54) scale(1.5)">${inner}</g></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(tile)}")`;
+}
+
+// Nền hoa văn tĩnh theo chủ đề (không có hoạt hình nên không làm chậm máy)
+function buildDecor(th, vars) {
   const host = $("#decor");
-  if (!host) return;
-  const R = (a, b) => a + Math.random() * (b - a);
+  const fx = $("#fx");
+  if (!host || !fx) return;
+  if (!th.facts || !th.facts.length) {
+    host.style.backgroundImage = "none";
+    host.innerHTML = "";
+    fx.innerHTML = "";
+    return;
+  }
+  host.style.backgroundImage = motifTile(th.motif, vars["--accent"]);
+  const kinds = th.decor || [];
+  const R = (lo, hi) => lo + Math.random() * (hi - lo);
   const parts = [];
-  const add = (n, fn) => { for (let i = 0; i < n; i++) parts.push(fn()); };
-  if (kinds.includes("snow")) add(8, () => `<i class="fl" style="left:${R(0, 100).toFixed(1)}%;animation-duration:${R(9, 16).toFixed(1)}s;animation-delay:${(-R(0, 16)).toFixed(1)}s;width:${R(3, 7).toFixed(1)}px;height:${R(3, 7).toFixed(1)}px"></i>`);
-  if (kinds.includes("petals")) add(6, () => `<i class="pt" style="left:${R(0, 100).toFixed(1)}%;animation-duration:${R(10, 18).toFixed(1)}s;animation-delay:${(-R(0, 18)).toFixed(1)}s"></i>`);
-  if (kinds.includes("hearts")) add(5, () => `<i class="ht" style="left:${R(0, 100).toFixed(1)}%;animation-duration:${R(9, 15).toFixed(1)}s;animation-delay:${(-R(0, 15)).toFixed(1)}s">♥</i>`);
-  if (kinds.includes("confetti")) {
-    const cols = ["--accent", "--accent-2", "--warm", "--petal"];
-    add(9, () => `<i class="cf" style="left:${R(0, 100).toFixed(1)}%;animation-duration:${R(7, 13).toFixed(1)}s;animation-delay:${(-R(0, 13)).toFixed(1)}s;background:var(${cols[Math.floor(R(0, 4))]})"></i>`);
+  if (kinds.includes("snow")) {
+    for (let i = 0; i < 10; i++) {
+      const size = R(3, 6).toFixed(1);
+      parts.push(`<i class="fl" style="left:${R(0, 100).toFixed(1)}%;width:${size}px;height:${size}px;animation-duration:${R(10, 18).toFixed(1)}s;animation-delay:${(-R(0, 18)).toFixed(1)}s"></i>`);
+    }
   }
-  if (kinds.includes("stars")) add(8, () => `<i class="st" style="left:${R(0, 100).toFixed(1)}%;top:${R(0, 70).toFixed(1)}%;animation-delay:${(-R(0, 4)).toFixed(1)}s"></i>`);
-  if (kinds.includes("lanterns")) {
-    [[5, 0.6], [92, 2.1]].forEach(([l, d]) => parts.push(`<div class="lantern" style="left:${l}%;animation-delay:${-d}s"><svg viewBox="0 0 60 80" aria-hidden="true"><line x1="30" y1="0" x2="30" y2="10" stroke="#F2C14E" stroke-width="2"/><rect x="18" y="8" width="24" height="6" rx="2" fill="#F2C14E"/><ellipse cx="30" cy="42" rx="24" ry="28" fill="#D7261E"/><rect x="18" y="68" width="24" height="6" rx="2" fill="#F2C14E"/><line x1="30" y1="74" x2="30" y2="80" stroke="#F2C14E" stroke-width="2"/></svg></div>`));
+  if (kinds.includes("petals")) {
+    for (let i = 0; i < 6; i++) {
+      parts.push(`<i class="pt" style="left:${R(0, 100).toFixed(1)}%;animation-duration:${R(12, 20).toFixed(1)}s;animation-delay:${(-R(0, 20)).toFixed(1)}s"></i>`);
+    }
   }
-  host.innerHTML = parts.join("");
+  fx.innerHTML = parts.join("");
+  host.innerHTML = kinds.includes("lanterns")
+    ? `<div class="lantern" style="left:5%"><svg viewBox="0 0 60 80" aria-hidden="true"><line x1="30" y1="0" x2="30" y2="10" stroke="#F2C14E" stroke-width="2"/><rect x="18" y="8" width="24" height="6" rx="2" fill="#F2C14E"/><ellipse cx="30" cy="42" rx="24" ry="28" fill="#D7261E"/><rect x="18" y="68" width="24" height="6" rx="2" fill="#F2C14E"/><line x1="30" y1="74" x2="30" y2="80" stroke="#F2C14E" stroke-width="2"/></svg></div>
+       <div class="lantern" style="left:92%"><svg viewBox="0 0 60 80" aria-hidden="true"><line x1="30" y1="0" x2="30" y2="10" stroke="#F2C14E" stroke-width="2"/><rect x="18" y="8" width="24" height="6" rx="2" fill="#F2C14E"/><ellipse cx="30" cy="42" rx="24" ry="28" fill="#D7261E"/><rect x="18" y="68" width="24" height="6" rx="2" fill="#F2C14E"/><line x1="30" y1="74" x2="30" y2="80" stroke="#F2C14E" stroke-width="2"/></svg></div>`
+    : "";
 }
 
 function applyTheme() {
@@ -1768,7 +2075,7 @@ function applyTheme() {
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", vars["--bg"]);
   if (applyTheme.last !== id) {
     applyTheme.last = id;
-    buildDecor(th.decor);
+    buildDecor(th, vars);
   }
 }
 
@@ -1844,7 +2151,8 @@ function viewHolidays(id) {
 // Trang chi tiết một ngày lễ
 function viewHolidayPage(id) {
   const th = THEMES[id];
-  if (!th || id === "default") {
+  const D = DETAIL[id];
+  if (!th || id === "default" || !D) {
     return notice("Không tìm thấy ngày lễ", "Ngày lễ này chưa có trong lịch.", `<a class="btn btn-ghost" href="#/le-hoi">Xem các ngày lễ</a>`);
   }
   const now = new Date();
@@ -1852,15 +2160,35 @@ function viewHolidayPage(id) {
   const greet = typeof th.greet === "function" ? th.greet(now) : th.greet;
   const sub = typeof th.sub === "function" ? th.sub(now) : th.sub;
   const pal = PALETTE[id] || PALETTE.default;
-  const swatches = [["--accent", "Màu chủ đạo"], ["--accent-2", "Màu phụ"], ["--warm", "Ánh vàng"], ["--btn-b", "Màu nút"]]
-    .map(([k, l]) => `<div class="sw"><span style="background:${pal[k]}"></span><b>${l}</b><small>${pal[k]}</small></div>`).join("");
-  const cards = arr => arr.map((c, i) => `
+  const isNow = currentThemeId() === id;
+  const symIcons = ["eye", "star", "flower", "gift"];
+
+  const cards3 = arr => arr.map((c, i) => `
     <div class="feature glass" style="--i:${i}">
       <span class="feature-ic">${ICON[c[0]] || ICON.info}</span>
       <h3>${esc(c[1])}</h3>
       <p>${esc(c[2])}</p>
     </div>`).join("");
-  const isNow = currentThemeId() === id;
+  const cardsSym = arr => arr.map(([h, p], i) => `
+    <div class="feature glass" style="--i:${i}">
+      <span class="feature-ic">${ICON[symIcons[i % symIcons.length]]}</span>
+      <h3>${esc(h)}</h3>
+      <p>${esc(p)}</p>
+    </div>`).join("");
+  const cardsFood = arr => arr.map((c, i) => `
+    <div class="feature glass" style="--i:${i}">
+      <span class="feature-ic">${ICON.gift}</span>
+      <h3>${esc(c[0])}</h3>
+      <p>${esc(c[1])}</p>
+    </div>`).join("");
+  const timeline = D.timeline.map(([h, p], i) => `
+    <div class="tl-item" style="--i:${i}">
+      <div class="tl-dot">${i + 1}</div>
+      <div class="tl-body glass"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>
+    </div>`).join("");
+  const swatches = [["--accent", "Màu chủ đạo"], ["--accent-2", "Màu phụ"], ["--warm", "Ánh vàng"], ["--btn-b", "Màu nút"]]
+    .map(([k, l]) => `<div class="sw"><span style="background:${pal[k]}"></span><b>${l}</b><small>${pal[k]}</small></div>`).join("");
+
   return `<div class="hp">
     <nav class="crumbs page"><a href="#/le-hoi">Ngày lễ</a><span>/</span><span>${esc(th.name)}</span></nav>
 
@@ -1878,27 +2206,44 @@ function viewHolidayPage(id) {
       </div>
     </section>
 
-    <section class="glass pad page hp-sec">
-      <h2>Lịch sử và ý nghĩa</h2>
-      <p class="hp-text">${esc(th.history)}</p>
-    </section>
+    <section class="glass pad page hp-sec"><h2>Lịch sử và ý nghĩa</h2><p class="hp-text">${esc(th.history)}</p></section>
+
+    <div class="section-head"><h2>Dòng thời gian</h2></div>
+    <div class="timeline">${timeline}</div>
 
     <div class="section-head"><h2>Phong tục đáng nhớ</h2></div>
-    <div class="feature-grid">${cards(th.customs)}</div>
+    <div class="feature-grid">${cards3(th.customs)}</div>
 
-    <div class="section-head"><h2>Món ăn và hoạt động</h2></div>
-    <div class="feature-grid">${cards(th.foods)}</div>
+    <div class="section-head"><h2>Biểu tượng và ý nghĩa</h2></div>
+    <div class="feature-grid">${cardsSym(D.symbols)}</div>
+
+    <div class="section-head"><h2>Món ăn đặc trưng</h2></div>
+    <div class="feature-grid">${cardsFood(th.foods)}</div>
+
+    <div class="section-head"><h2>Hoạt động gợi ý</h2></div>
+    <div class="feature-grid">${cards3(D.activities)}</div>
+
+    <div class="two-col">
+      <section class="glass pad">
+        <h2>Chuẩn bị cho ngày lễ</h2>
+        <ul class="check-list">${D.checklist.map(x => `<li>${ICON.check}<span>${esc(x)}</span></li>`).join("")}</ul>
+      </section>
+      <section class="glass pad">
+        <h2>Bảng màu chủ đề</h2>
+        <div class="swatches-sm">${swatches}</div>
+      </section>
+    </div>
 
     <div class="section-head"><h2>Lời chúc</h2></div>
     <div class="quotes">${th.greetings.map((q, i) => `
       <blockquote class="quote glass" style="--i:${i}"><span class="qm">“</span><p>${esc(q)}</p></blockquote>`).join("")}</div>
 
-    <div class="section-head"><h2>Bảng màu chủ đề</h2></div>
-    <div class="swatches glass pad">${swatches}</div>
-
     <div class="section-head"><h2>Bạn có biết?</h2></div>
     <div class="facts">${th.facts.map((f, i) => `
       <div class="fact glass" style="--i:${i}"><span class="fact-n">${String(i + 1).padStart(2, "0")}</span><p>${esc(f)}</p></div>`).join("")}</div>
+
+    <div class="section-head"><h2>Câu hỏi thường gặp</h2></div>
+    <div class="faq">${D.faq.map(([q, a]) => `<details class="glass"><summary>${esc(q)}</summary><div class="ans">${esc(a)}</div></details>`).join("")}</div>
 
     <div class="section-head"></div>
     <div class="glass cta-band page">
